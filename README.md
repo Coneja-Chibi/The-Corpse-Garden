@@ -29,3 +29,9 @@ Some shall will thrive. Some will return to the grave. I just be tryin stuff. (T
 
 - [Exquisite Corpse - Egregore.json](<Exquisite Corpse - Egregore.json>)
 - [Egregore RegEx.json](<Egregore RegEx.json>)
+
+## The Garden
+
+Each preset has its own permanent folder. The newest preset also appears at the repository root; when a new preset arrives, the previous one's root copies are removed and its folder remains.
+
+- [Egregore](Egregore/) is the current new kid on the block.
