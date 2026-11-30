@@ -1,4 +1,4 @@
-﻿# Exquisite Corpses
+# The Corpse Garden
 
 For anyone using Gemini 4 right now who would like to try a new preset; test drive something I've been working on. (You can use it for other models too but I haven't tested that so good luck!)
 
