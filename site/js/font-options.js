@@ -1,8 +1,8 @@
 import { escapeHtml as h } from './domain/html.js';
 
 const fonts = [
-  ['Pixelify Sans', 'Rounded pixels; currently used.', 'Pixelify Sans'],
-  ['Silkscreen', 'Crisp, squared arcade lettering.', 'Silkscreen'],
+  ['Pixelify Sans', 'Rounded pixels.', 'Pixelify Sans'],
+  ['Silkscreen', 'Crisp, squared arcade lettering; currently used.', 'Silkscreen'],
   ['Jersey 10', 'Chunky, playful game lettering.', 'Jersey 10'],
   ['Jersey 15', 'Tall pixels with softer shapes.', 'Jersey 15'],
   ['Tiny5', 'Small, bold pixel-grid letters.', 'Tiny5'],

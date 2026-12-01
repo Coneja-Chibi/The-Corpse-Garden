@@ -32,11 +32,12 @@ ART
 Original generated backgrounds and the transparent sprite atlas are in
 site/assets/. Their generation prompts are recorded alongside them.
 Press Start 2P and IBM Plex Mono are bundled with their OFL license texts.
-The wooden signs use bundled Pixelify Sans from google/fonts/ofl/pixelifysans,
+The wooden signs use bundled Silkscreen from google/fonts/ofl/silkscreen,
 with its OFL license alongside the font. Other site typography is unchanged.
 font-options.html is a noindex comparison page for ten bundled sign fonts.
-Its additional font files and OFL licenses live in assets/font-options/ and
-are loaded only by that preview. Marking a favorite does not change the site.
+Its font files and OFL licenses live in assets/font-options/. Silkscreen is
+shared with the garden; the other options load only in the preview.
+Marking a favorite does not change the site.
 Existing Egregore/gallery/ screenshots remain unchanged source examples.
 
 LOCAL VERIFICATION
