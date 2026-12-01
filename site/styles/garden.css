@@ -23,15 +23,15 @@
 .world-title {
   position: absolute;
   z-index: 1;
-  top: 200px;
+  top: 175px;
   left: 150px;
   margin: 0;
-  padding: 38px 28px 30px;
+  padding: 30px 28px 24px;
   display: grid;
   place-items: center;
   text-align: center;
   width: 300px;
-  min-height: 175px;
+  min-height: 140px;
   background: url('../assets/ornate-sign.png') center/100% 100% no-repeat;
   color: #fff5dd;
   text-shadow: 2px 2px 0 var(--ink);
@@ -47,18 +47,30 @@
 }
 .world-title::before {
   left: 12%;
-  top: -35px;
-  height: 69px;
+  top: -10px;
+  height: 38px;
 }
 .world-title::after {
   right: 12%;
-  top: -46px;
-  height: 80px;
+  top: -21px;
+  height: 49px;
 }
 .world-title h1 {
   margin: 0;
-  font: 400 30px/1 var(--sign);
+  font: 500 30px/1.1 var(--sign);
   text-wrap: balance;
+}
+.world-title small {
+  position: absolute;
+  top: 130px;
+  left: 35px;
+  width: 230px;
+  min-height: 62px;
+  display: grid;
+  place-items: center;
+  padding: 20px 22px 12px;
+  background: url('../assets/hanging-sign.png') center/100% 100% no-repeat;
+  font: 400 14px/1.1 var(--sign);
 }
 .world-hud {
   position: absolute;
@@ -78,7 +90,7 @@
 }
 .world-plots {
   position: absolute;
-  bottom: 24px;
+  bottom: 10px;
   left: 20%;
   right: 4%;
   display: grid;
@@ -95,11 +107,6 @@
   flex-direction: column;
   text-decoration: none;
   min-width: 0;
-  transition: transform 0.16s steps(3, end);
-}
-.world-plot:hover,
-.world-plot:focus-visible {
-  transform: translateY(-7px);
 }
 .world-plot .sprite {
   width: 140px;
@@ -139,22 +146,25 @@
 }
 .plot-name {
   background: url('../assets/memorial-plaque.png') center/100% 100% no-repeat;
-  width: 210px;
+  width: 180px;
   max-width: 100%;
-  min-height: 96px;
+  min-height: 72px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 12px 30px 25px;
+  padding: 18px 22px 14px;
+  margin-top: -12px;
+  position: relative;
+  z-index: 2;
   color: var(--ink);
-  font: 9px/1.8 var(--pixel);
+  font: 8px/1.8 var(--pixel);
   text-align: center;
   white-space: normal;
 }
 .plot-name small {
   display: block;
-  font: 11px/1.8 var(--body);
+  font: 10px/1.6 var(--body);
 }
 .world-lantern {
   position: absolute;
@@ -271,19 +281,23 @@
     background-color: #8179a6;
   }
   .world-title {
-    top: 240px;
+    top: 225px;
     left: max(20px, calc((100% - 270px) / 2));
-    padding: 38px 25px 30px;
+    padding: 30px 25px 24px;
     width: min(270px, calc(100% - 40px));
-    min-height: 175px;
+    min-height: 140px;
   }
   .world-title::before {
-    top: -17px;
-    height: 51px;
+    top: -2px;
+    height: 30px;
   }
   .world-title::after {
-    top: -42px;
-    height: 76px;
+    top: -27px;
+    height: 55px;
+  }
+  .world-title small {
+    left: 20px;
+    min-height: 58px;
   }
   .garden-world::before {
     width: 1320px;
@@ -305,7 +319,7 @@
   .world-plots {
     left: 5%;
     right: 5%;
-    bottom: 18px;
+    bottom: 6px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px 15px;
   }
@@ -319,9 +333,9 @@
   }
   .plot-name {
     font-size: 8px;
-    width: 170px;
-    min-height: 80px;
-    padding: 8px 25px 20px;
+    width: 150px;
+    min-height: 72px;
+    padding: 16px 20px 12px;
   }
   .plot-name small {
     font-size: 9px;
