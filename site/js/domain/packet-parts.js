@@ -4,7 +4,7 @@ const asset = (label, file) => ({
 });
 export const packetParts = {
   paper: {
-    cream: asset("Cream parchment", "paper-cream"),
+    cream: asset("Cream parchment", "paper-cream-v2"),
     lavender: asset("Lavender lace", "paper-lavender"),
     sage: asset("Sage stationery", "paper-sage"),
   },

@@ -1,0 +1,15 @@
+{
+  "generator": "Built-in image_gen",
+  "assets": [
+    {
+      "file": "packet-kit/paper-cream-v2.png",
+      "prompt": "New blank seed packet body game sprite for The Corpse Garden cozy pixel-art farming-game website. One front-facing upright rectangular seed envelope, portrait 3:4, entire packet visible with 3% transparent margin. True transparent background outside; solid opaque warm pale parchment inside. Chunky crisp low-resolution square pixel clusters and dark plum 2-3 pixel outlines like handcrafted 16-bit farming-game inventory art. Muted cream, dusty lavender, soft rose, sage. Slight folded top seal integrated into body occupying only top 8%; simple double line border within outer 5%; bottom folded seam only bottom 5%. Tiny discreet lavender blossom corner ornaments, keep central 85% flat blank light cream for readable live HTML content. No printed text, lettering, words, picture, inset picture box, seeds, flower illustration, shadows outside silhouette, torn edges, realistic paper grain, perspective, tilt, texture noise or fine linework. Charming simple clear envelope silhouette, generous usable blank space, friendly cozy macabre garden atmosphere.",
+      "replaces": "packet-kit/paper-cream.png"
+    },
+    {
+      "file": "egregore-seeds-v2.png",
+      "prompt": "One small game inventory icon: a cluster of THREE cute round Egregore seeds for a cozy moonlit garden, not seedpods. Three little plump bean-shaped lavender-pink seeds with simple sleepy golden eyes, a single dark plum eyelid each, soft cream pixel highlights. One seed has a tiny curled sage sprout. Friendly, weird, sleepy little critters, matching a mauve three-eyed cartoon flower in a terracotta pot. Very chunky low resolution 16-bit farming-game pixel sprite, deliberate large square pixels, simple minimal 5-6 color shading, dark plum thick stepped outline, muted lavender, dusty rose, cream and amber. Clearly recognizable at 32px. Centered cluster with modest margin, square transparent canvas, true transparent background outside silhouette. No leaf engraving, veined shells, pinecones, pointed pods, realistic rendering, elaborate surface texture, glowing magic, background, frame, letters, labels, flower, pot or scattered debris.",
+      "replaces": ["egregore-seeds.png", "egregore-seeds-icon.png"]
+    }
+  ]
+}
