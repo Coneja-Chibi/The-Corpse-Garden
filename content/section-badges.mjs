@@ -1,0 +1,17 @@
+export default {
+  "Documentation": ["Reference", "Author's notes"],
+  "Initialization": ["Setup", "Reset variables"],
+  "Core Controls": ["Controls", "Agency & feedback"],
+  "The Board": ["Creative direction", "Personalities & disposition"],
+  "Core Preamble": ["Framework", "Writing rubric"],
+  "PSD Writing Competencies": ["Writing rules", "Prose & continuity"],
+  "Stackable Genres": ["Style", "Genre guidance"],
+  "Narrative Modifiers": ["Storytelling", "Narrative modes"],
+  "Writing Parameters": ["Preferences", "Tense, viewpoint & length"],
+  "Character Context": ["Chat context", "Character & persona"],
+  "Content Settings": ["Content guidance", "Mature themes"],
+  "World Information": ["Chat context", "Lore & world"],
+  "Session Transcript": ["Chat context", "Conversation history"],
+  "Final Assembly": ["Assembly", "Response format"],
+  "Default Template Slots": ["App integration", "Template slots"],
+};

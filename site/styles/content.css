@@ -207,6 +207,23 @@
 .source-section-body {
   padding: 0 0 18px;
 }
+.source-section-title {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  max-width: calc(100% - 20px);
+  vertical-align: middle;
+}
+.source-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.source-badges .badge {
+  font: 600 12px/1.5 var(--body);
+}
+.source-badges .badge + .badge { background: var(--cream); }
 .source-heading h5 {
   font: 600 16px/1.5 var(--body);
   margin: 0 0 12px;

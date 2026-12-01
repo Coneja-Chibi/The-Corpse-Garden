@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import explanations from "../content/option-explanations.mjs";
 import introductions from "../content/setup-introductions.mjs";
+import sectionBadges from "../content/section-badges.mjs";
 
 const cleanName = (name) => name.replace(/^[^\p{L}\p{N}]+/u, "").trim();
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
@@ -48,6 +49,7 @@ export function derivePreset(meta, presetBytes, regexBytes) {
       kind,
       explanation: explanations[p.identifier] || null,
       introduction: introductions[p.identifier] || null,
+      badges: kind === "section" ? sectionBadges[section] || [] : [],
       enabled: enabled.get(p.identifier) ?? false,
       content: p.content ?? "",
     };
