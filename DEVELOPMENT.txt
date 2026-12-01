@@ -55,7 +55,7 @@ the compact header. Mobile signs use two columns to keep the garden readable.
 Existing Egregore/gallery/ screenshots remain unchanged source examples.
 
 LOCAL VERIFICATION
-Thirteen Node checks cover customization/export fidelity, catalogue mismatch rejection,
+Fourteen Node checks cover customization/export fidelity, catalogue mismatch rejection,
 packet selections and escaping, alongside actual source derivation, malformed sources, safe slugs,
 Board limits, restored selections, route traversal rejection and HTML escaping.
 The built site was also exercised through Playwright at 1440px and 390px:
@@ -105,13 +105,19 @@ Packet titles now use the selected Silkscreen face so Egregore stays on one
 line at narrow inventory sizes; the former wrapping style was reproduced.
 
 CALLING CARDS AND MODEL BADGES
-The twelve Board personalities have individual seals and fictional stationer
-roles owned by domain/calling-cards.js. Their face shows a concise explanation;
-the disclosure retains the full explanation and resolved prompt. Other setup
-options reuse the compact stationery layout. Calling-card art and prompts live
-in assets/calling-card-prompts.json. CSS positions the twelve-cell seal atlas
-without editing the raster files. Calling-card styles have one owner in
+The twelve Board personalities each have a separate finished business-card
+image and role owned by domain/calling-cards.js. Their individual compositions,
+lettering and artwork live in assets/board-cards/, with generation prompts in
+that folder's prompts.json. Image typography has an equivalent accessible HTML
+label. A plain-language explanation appears beneath each image; the disclosure
+retains the full explanation, full artwork link and resolved prompt. Other
+setup options reuse the compact stationery layout. The earlier shared paper
+and seal atlas remain archived assets, and no longer supply Board member faces.
+Images are copied without raster edits. Calling-card styles have one owner in
 styles/calling-cards.css; scrollbars share styles/scrollbars.css.
+The asset regression checks all twelve canonical source members against twelve
+different PNG paths and file hashes. Browser checks decode every image, select
+members, inspect prompts and verify the third column and mobile layout.
 The tested-model list is structured data in content/presets.mjs and rendered
 by components/model-badges.js in the inventory and guide.
 Anonymous public reviews are requested but not enabled: backend account choice
