@@ -113,6 +113,7 @@
   height: 140px;
   position: relative;
   z-index: 1;
+  transform: translateY(9px);
   filter: drop-shadow(1px 0 0 var(--cream))
     drop-shadow(-1px 0 0 var(--cream))
     drop-shadow(0 -1px 0 var(--cream))
@@ -122,6 +123,16 @@
   position: relative;
   display: grid;
   place-items: end center;
+}
+.world-plot > span:first-child::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 62%;
+  height: 9px;
+  border-radius: 50%;
+  background: #2b1a2a;
+  opacity: .7;
 }
 .available-plot .sprite {
   width: 185px;
