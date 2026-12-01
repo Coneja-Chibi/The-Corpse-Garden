@@ -52,6 +52,30 @@ test("NPC goals have their own cards and scalar attention is labeled Focus", () 
   assert.equal((html.match(/Greek Chorus · Attention Ledger/g) || []).length, 1);
 });
 
+test("cognition marks the chosen hypothesis and preserves both score scales", () => {
+  for (const count of [2, 3]) for (let select = 0; select < count; select++) {
+    const hypotheses = Array.from({ length: count }, (_, i) => [`Hypothesis ${i}`, i + 2, i - 1, "evidence anchor", "belief anchor"]);
+    for (const fields of [
+      { hypotheses, select },
+      { select, hypotheses },
+      { hypotheses, bias: "Prior experience", select },
+    ]) {
+      const html = applyDisplayRegex(`<think>${JSON.stringify({ cognition: { Ivo: fields } })}</think>`, scripts);
+      const chosen = /class="mq-hypothesis-selected"><span class="mq-current-belief">Current belief<\/span><div class="mq-hypothesis"><strong class="mq-hypothesis-title">([^<]+)</.exec(html)?.[1];
+      assert.equal(chosen, `Hypothesis ${select}`);
+      assert.equal((html.match(/class="mq-hypothesis-selected"/g) || []).length, 1);
+      assert.ok(!html.includes("Selected Index (0-based)"));
+      assert.match(html, /Fits their beliefs/);
+      assert.match(html, /width:calc\(\(-1 \+ 10\) \* 5%\)/);
+    }
+  }
+  const unresolved = applyDisplayRegex('<think>{"cognition":{"Ivo":{"hypotheses":[["First",2,-10],["Second",4,10]]}}}</think>', scripts);
+  assert.ok(!unresolved.includes('class="mq-hypothesis-selected"'));
+  assert.match(unresolved, /width:calc\(\(-10 \+ 10\) \* 5%\)/);
+  const invalid = applyDisplayRegex('<think>{"cognition":{"Ivo":{"hypotheses":[["First",2,-10],["Second",4,10]],"select":7}}}</think>', scripts);
+  assert.ok(!invalid.includes('class="mq-hypothesis-selected"'));
+});
+
 test("every published example is the same raw fixture transformed by the original rules", () => {
   const { prompts, displayPreviews } = derivePreset(definitions[0], presetBytes, regexBytes);
   assert.ok(displayPreviews.length > 50);

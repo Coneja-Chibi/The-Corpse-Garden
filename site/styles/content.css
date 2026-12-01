@@ -73,6 +73,17 @@
 .guide-step .download-actions {
   margin-top: 25px;
 }
+.guide-screenshot { margin: 24px 0; }
+.guide-screenshot img {
+  display: block;
+  max-width: 100%;
+  max-height: 560px;
+  object-fit: contain;
+  object-position: left;
+  border: 1px solid var(--line);
+}
+.guide-screenshot figcaption { max-width: 75ch; margin-top: 12px; font-size: 13px; }
+.guide-screenshot .fine { display: block; margin-top: 6px; }
 .guide-step details {
   border-top: 1px dashed #b79a87;
   padding: 18px 0;
@@ -291,6 +302,16 @@
 .growing-notes {
   max-width: 950px;
 }
+.token-estimate {
+  padding: 18px;
+  margin: 24px 0;
+  border: 1px solid var(--line);
+  background: var(--cream);
+}
+.token-estimate h4 { margin: 0; font: 600 15px/1.5 var(--body); }
+.token-estimate-value { margin: 12px 0; font: 600 24px/1.5 var(--body); }
+.frontend-links { margin: 24px 0; font-size: 13px; }
+.frontend-links p { margin-top: 10px; }
 .growing-notes > p {
   margin: 20px 0;
 }

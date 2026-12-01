@@ -1,3 +1,4 @@
+import { growingNotes } from "../components/growing-notes.js";
 import { originalBlocks } from "../components/original-blocks.js";
 import { loadCustomization } from "./customization-source.js";
 import { resolvedPreview } from "../components/resolved-preview.js";
@@ -50,7 +51,13 @@ export function createLibrary(root, preset, { signal, modal, customization }) {
   }
   function refreshChoices() {
     const target = panel.querySelector('[data-resolved-preview]');
-    if (!target || !customization.model || signal.aborted) return;
+    if (!customization.model || signal.aborted) return;
+    const estimate = panel.querySelector('[data-token-estimate]');
+    if (estimate) {
+      try { estimate.textContent = 'About ' + customization.model.estimateTokens().toLocaleString() + ' tokens'; }
+      catch { estimate.textContent = 'Estimate unavailable for these choices.'; }
+    }
+    if (!target) return;
     try {
       target.innerHTML = resolvedPreview(customization.model.resolvedPreview());
     } catch {
@@ -69,8 +76,15 @@ export function createLibrary(root, preset, { signal, modal, customization }) {
       panel.innerHTML = `<div class="plant-ingredient-grid"><div class="panel">${ingredientList(preset, preset.ingredients[0].id)}</div><aside class="panel ingredient-detail" aria-live="polite">${ingredientDetail(preset.ingredients[0])}</aside></div>`;
     else if (tab === 'gallery') gallery();
     else if (tab === 'source') source();
-    else
-      panel.innerHTML = `<article class="panel growing-notes"><h3>Supplied edition</h3><p>${h(preset.notes)}</p><p>Each Grave Plot is its own experiment. No preset guarantees perfect continuity, knowledge separation, or instruction following.</p><dl><div><dt>Temperature</dt><dd>${preset.settings.temperature}</dd></div><div><dt>Top P</dt><dd>${preset.settings.topP}</dd></div><div><dt>Maximum output setting</dt><dd>${preset.settings.maxOutput}</dd></div></dl><details><summary>Verify your downloads</summary><p>SHA-256 hashes of the original source files:</p><label>Preset</label><code>${h(preset.downloads.preset.sha256)}</code><label>Display regex</label><code>${h(preset.downloads.regex.sha256)}</code></details><a href="#/guide">Open the growing guide ↗</a></article>`;
+    else {
+      panel.innerHTML = growingNotes(preset);
+      loadCustomization(preset, customization, signal).then(() => {
+        if (selected === 'notes') refreshChoices();
+      }).catch(() => {
+        if (!signal.aborted && selected === 'notes')
+          panel.querySelector('[data-token-estimate]').textContent = 'The preset could not load. Reopen this tab to try again.';
+      });
+    }
   }
   root.addEventListener(
     'click',

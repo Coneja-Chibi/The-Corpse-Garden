@@ -45,3 +45,7 @@ Reply examples use fictional fixtures in `content/display-examples.mjs`. The bui
 The greenhouse wall and clear window share the glazing dimensions and gradients in `tokens.css`. The glass texture contains no frame lines. `features/greenhouse.js` aligns the window grid to the wall origin and updates it when their layout changes.
 
 Example panels start expanded for quick inspection. The source display regex keeps NPC focus separate from the Greek Chorus attention ledger and lays out NPC objectives as responsive character cards; downloaded regex and generated examples use the same rules.
+
+Growing notes estimates the current resolved preset size with a rough four-characters-per-token approximation. It excludes character, lore and conversation content. The guide includes screenshots captured from SillyTavern 1.19.1 using an isolated demo data root on port 8871; no API connection or personal chat data was used. RoleCall and SillyTavern links share the frontend-links component.
+
+Cognition display marks the selected hypothesis as Current belief, distinguishes evidence (0 to 10) from personal plausibility (-10 to +10), and preserves unselected or unresolved hypotheses. The build-generated cognition, Greek Chorus and NPC objective examples were compared against the running SillyTavern 1.19.1 regex engine and matched after removing the website's expanded disclosure state.

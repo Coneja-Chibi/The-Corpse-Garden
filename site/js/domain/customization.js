@@ -139,6 +139,7 @@ export function createCustomization(source, prompts) {
     prompts,
     selected: (id) => enabled.get(id) === true,
     resolvedPreview: () => resolvedPresetPreview(orderedPrompts, model.selected),
+    estimateTokens: () => Math.ceil(model.resolvedPreview().reduce((total, block) => total + block.text.length, 0) / 4),
     preview(id) {
       const group = findGroup(id),
         option = group?.options.find((item) => item.id === id);

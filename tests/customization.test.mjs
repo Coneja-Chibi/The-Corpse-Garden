@@ -41,6 +41,19 @@ test("actual source categories drive setup and unchanged defaults round-trip sem
   ]);
   assert.deepEqual(model.export(), source);
 });
+
+test("token estimates follow selected resolved instructions and reset with the preset", async () => {
+  const { source, prompts } = await fixture();
+  const model = createCustomization(source, prompts);
+  const baseline = model.estimateTokens();
+  assert.ok(baseline > 0);
+  model.set("genre_cozy", true);
+  assert.ok(model.estimateTokens() > baseline);
+  model.reset();
+  assert.equal(model.estimateTokens(), baseline);
+  model.set("psd_echo", false);
+  assert.ok(model.estimateTokens() < baseline);
+});
 test("custom export changes only selected order flags and preserves all source fields", async () => {
   const { source, prompts } = await fixture();
   source.futureExtension = { unknown: ["preserve", "verbatim value"] };
