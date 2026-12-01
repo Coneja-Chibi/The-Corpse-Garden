@@ -113,11 +113,17 @@ label. A plain-language explanation appears beneath each image; the disclosure
 retains the full explanation, full artwork link and resolved prompt. Other
 setup options reuse the compact stationery layout. The earlier shared paper
 and seal atlas remain archived assets, and no longer supply Board member faces.
+The active set uses sleek pixel typography, limited palettes and one primary
+motif per member. The earlier realistic/ornate set is preserved outside the
+published site at art-archive/board-cards-ornate/. Active filenames end in
+-sleek.png so cached older images cannot replace the new designs.
 Images are copied without raster edits. Calling-card styles have one owner in
 styles/calling-cards.css; scrollbars share styles/scrollbars.css.
 The asset regression checks all twelve canonical source members against twelve
 different PNG paths and file hashes. Browser checks decode every image, select
 members, inspect prompts and verify the third column and mobile layout.
+Interior-alpha checks reject accidental transparent stains on card faces;
+the Archivist's intentionally cut-out upper tab is outside its writing area.
 The tested-model list is structured data in content/presets.mjs and rendered
 by components/model-badges.js in the inventory and guide.
 Anonymous public reviews are requested but not enabled: backend account choice

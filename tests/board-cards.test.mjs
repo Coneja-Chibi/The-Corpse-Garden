@@ -24,7 +24,7 @@ test("each source Board member has a separate generated business-card image", as
     hashes = new Set();
   for (const member of members) {
     const card = boardCards[member.id];
-    assert.match(card.art, /^assets\/board-cards\/[a-z]+\.png$/);
+    assert.match(card.art, /^assets\/board-cards\/[a-z]+(?:-[a-z]+)*\.png$/);
     paths.add(card.art);
     const bytes = await readFile(
       new URL(`../site/${card.art}`, import.meta.url),
