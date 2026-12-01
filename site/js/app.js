@@ -52,7 +52,7 @@ function render() {
     const library = createLibrary(main, preset, {
       signal: controller.signal, modal, customization: state,
     });
-    mountCustomizer(main, preset, state, controller.signal, library.refreshChoices);
+    mountCustomizer(main, preset, state, controller.signal, library.refreshChoices, modal);
   } else main.innerHTML = noticeMarkup("This plot is unmarked.");
   current = route;
   document.title =

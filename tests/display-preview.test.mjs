@@ -1,0 +1,64 @@
+import { replyPreview } from "../site/js/components/reply-preview.js";
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { applyDisplayRegex, optionDisplayExample, displayDocument } from "../scripts/display-preview.mjs";
+import { derivePreset } from "../scripts/catalogue.mjs";
+import definitions from "../content/presets.mjs";
+import { optionCard } from "../site/js/components/option-card.js";
+import { createCustomization } from "../site/js/domain/customization.js";
+
+const presetBytes = await readFile(new URL("../Exquisite Corpse - Egregore.json", import.meta.url));
+const regexBytes = await readFile(new URL("../Egregore RegEx.json", import.meta.url));
+const scripts = JSON.parse(regexBytes);
+const source = JSON.parse(presetBytes);
+
+test("replacement semantics preserve full matches, captures and literal dollars in file order", () => {
+  const script = { disabled: false, placement: [2], markdownOnly: true, substituteRegex: 0,
+    trimStrings: [], minDepth: null, maxDepth: null, findRegex: "/(a)(b)/g", replaceString: "$0:$2:$1:$$" };
+  assert.equal(applyDisplayRegex("ab", [script]), "ab:b:a:$$");
+  assert.equal(applyDisplayRegex("ab", [script, { ...script, findRegex: "/b:a/", replaceString: "next" }]), "ab:next:$$");
+  assert.equal(applyDisplayRegex("ab", [{ ...script, disabled: true }]), "ab");
+  assert.throws(() => applyDisplayRegex("ab", [{ ...script, trimStrings: ["a"] }]), /Unsupported/);
+  assert.throws(() => applyDisplayRegex("a".repeat(10001), scripts), /too large/);
+});
+
+test("actual Greek Chorus fixtures produce the original dashboard, labels and meters", () => {
+  const option = source.prompts.find(p => p.identifier === "psd_ensemble_chorus");
+  const example = optionDisplayExample(option, scripts);
+  assert.match(example.raw, /"occ":\["Sorting seed packets",7\]/);
+  assert.ok(!example.raw.includes('"NPCs"'));
+  assert.match(example.html, /mq-board-assessment/);
+  assert.match(example.html, /Greek Chorus/);
+  assert.match(example.html, /class="mq-weight"/);
+  assert.match(example.html, /width:calc\(7 \* 10%\)/);
+  assert.match(example.html, /width:calc\(3 \* 10%\)/);
+  assert.ok(!example.html.includes("MQ_EC_JSON_BEGIN"));
+  assert.ok(!example.html.includes("<think>"));
+  assert.equal(optionDisplayExample(source.prompts.find(p => p.identifier === "psd_craft"), scripts), null);
+});
+
+test("every published example is the same raw fixture transformed by the original rules", () => {
+  const { prompts, displayPreviews } = derivePreset(definitions[0], presetBytes, regexBytes);
+  assert.ok(displayPreviews.length > 50);
+  for (const prompt of prompts.filter(p => p.displayExample)) {
+    const { raw, url } = prompt.displayExample;
+    const artifact = displayPreviews.find(p => p.url === url);
+    assert.equal(artifact.html, displayDocument(applyDisplayRegex(raw, scripts)), prompt.id);
+    assert.ok(!artifact.html.includes("MQ_EC_JSON_BEGIN"), prompt.id);
+    assert.match(artifact.html, /default-src 'none'/);
+  }
+  const model = createCustomization(source, prompts);
+  const group = model.steps.flatMap(s => s.groups).find(g => g.options.some(o => o.id === "psd_ensemble_chorus"));
+  const option = group.options.find(o => o.id === "psd_ensemble_chorus");
+  const html = optionCard(option, group, model);
+  assert.match(html, /data-open-reply/);
+  const preview = replyPreview(option);
+  assert.match(preview, /Raw reply/);
+  assert.match(preview, /Formatted reply/);
+  assert.match(preview, /sandbox title=/);
+  assert.ok(!preview.includes("allow-scripts"));
+  const bad = structuredClone(prompts);
+  bad.find(p => p.id === option.id).displayExample.url = "https://example.com/untrusted";
+  assert.throws(() => createCustomization(source, bad), /reply example/);
+});

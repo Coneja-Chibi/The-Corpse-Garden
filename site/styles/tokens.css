@@ -37,6 +37,16 @@
   --night: #282237;
   --line: #604358;
   --cream: #fff6e4;
+  --badge-notes: var(--lavender);
+  --badge-setup: var(--sage);
+  --badge-choices: #edd291;
+  --badge-cast: var(--rose);
+  --badge-writing: #c6b9e6;
+  --badge-story: #efc2a1;
+  --badge-world: #b8d6e5;
+  --greenhouse-frame: #899578;
+  --greenhouse-frame-shadow: #58664d;
+  --greenhouse-frame-light: #d6ddbc;
   --pixel: Pixel, monospace;
   --sign: Silkscreen, monospace;
   --body: Mono, monospace;

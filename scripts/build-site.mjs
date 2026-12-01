@@ -25,10 +25,15 @@ await mkdir(output, { recursive: true });
 await cp(path.join(root, 'site'), output, { recursive: true });
 for (const dir of ['data', 'downloads', 'gallery'])
   await mkdir(path.join(output, dir), { recursive: true });
-for (const { meta, preset, regex, entry, prompts } of entries) {
+for (const { meta, preset, regex, entry, prompts, displayPreviews } of entries) {
   await writeFile(path.join(output, entry.downloads.preset.url), preset);
   await writeFile(path.join(output, entry.downloads.regex.url), regex);
   await writeFile(path.join(output, entry.sourceUrl), JSON.stringify(prompts));
+  for (const preview of displayPreviews) {
+    const destination = path.join(output, preview.url);
+    await mkdir(path.dirname(destination), { recursive: true });
+    await writeFile(destination, preview.html);
+  }
   for (const [file] of meta.gallery) {
     const destination = path.join(output, 'gallery', meta.id, file);
     await mkdir(path.dirname(destination), { recursive: true });

@@ -2,7 +2,7 @@ import { loadCustomization } from "./customization-source.js";
 import { customizerView } from "../components/customizer.js";
 import { boardDisplay } from "../domain/board.js";
 
-export function mountCustomizer(root, preset, state, signal, onChange = () => {}) {
+export function mountCustomizer(root, preset, state, signal, onChange = () => {}, modal) {
   const panel = root.querySelector("[data-customizer]");
   const revision = (state.revision = (state.revision || 0) + 1);
   const current = () => !signal.aborted && state.revision === revision;
@@ -61,6 +61,13 @@ export function mountCustomizer(root, preset, state, signal, onChange = () => {}
         return;
       }
       if (!state.model) return;
+      const reply = event.target.closest("[data-open-reply]");
+      if (reply) {
+        const option = state.model.steps.flatMap(step => step.groups)
+          .flatMap(group => group.options).find(option => option.id === reply.dataset.openReply);
+        if (option?.displayExample) modal.reply(option);
+        return;
+      }
       if (event.target.closest("[data-custom-next]")) {
         state.error = state.model.validate(state.model.steps[state.index]);
         if (!state.error) state.index++;

@@ -1,5 +1,6 @@
 .plant-page {
-  background: #ddd4e7;
+  background: linear-gradient(#fff6e42b, #fff6e42b),
+    url("../assets/greenhouse-wall.png") top left / 840px 840px repeat;
 }
 .garden-breadcrumb {
   display: flex;
@@ -26,6 +27,7 @@
   justify-content: space-between;
   gap: 25px;
   padding: 25px var(--space);
+  background: color-mix(in srgb, var(--cream) 85%, transparent);
 }
 .greenhouse-heading h1 {
   font-size: clamp(23px, 2.6vw, 36px);
@@ -134,8 +136,9 @@
   font-size: 11px;
 }
 .plant-limitation {
+  background: var(--paper);
+  padding: 10px 12px;
   font-size: 11px;
-  padding: 20px 0 0;
   color: var(--muted);
 }
 .personality-panel {

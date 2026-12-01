@@ -7,8 +7,7 @@
 .greenhouse-window::before {
   content: "";
   position: absolute;
-  inset: 6% 8% 9%;
-  border-radius: 45% 45% 0 0;
+  inset: 4% 6% 26%;
   background: #8075aa url("../assets/greenhouse-garden.png") center/cover
     no-repeat;
   z-index: -1;
@@ -16,8 +15,13 @@
 .greenhouse-window::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background: url("../assets/greenhouse-frame.png") center/100% 100% no-repeat;
+  inset: 4% 6% 26%;
+  border: 7px solid var(--greenhouse-frame);
+  outline: 2px solid var(--greenhouse-frame-shadow);
+  box-shadow: inset 2px 2px 0 var(--greenhouse-frame-light), 3px 3px 0 var(--greenhouse-frame-shadow);
+  background:
+    linear-gradient(to right, transparent calc(50% - 2px), var(--greenhouse-frame) calc(50% - 2px), var(--greenhouse-frame) calc(50% + 2px), transparent calc(50% + 2px)) 0 0 / 33.333% 100%,
+    linear-gradient(to bottom, transparent calc(50% - 2px), var(--greenhouse-frame) calc(50% - 2px), var(--greenhouse-frame) calc(50% + 2px), transparent calc(50% + 2px));
   pointer-events: none;
   z-index: 1;
 }

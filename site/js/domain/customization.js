@@ -56,6 +56,12 @@ export function createCustomization(source, prompts) {
       typeof prompt.group !== "string"
     )
       throw Error("The setup catalogue does not match this preset.");
+    const example = prompt.displayExample;
+    if (example != null && (
+      typeof example.raw !== "string" || example.raw.length > 10000 ||
+      typeof example.url !== "string" ||
+      !/^previews\/[a-z][a-z0-9-]*\/[a-zA-Z0-9_-]+-[a-f0-9]{64}\.html$/.test(example.url)))
+      throw Error("The reply example has an unsupported format.");
     if (
       !editableSections.has(prompt.section) ||
       prompt.kind !== "option" ||
@@ -83,6 +89,7 @@ export function createCustomization(source, prompts) {
         name: prompt.name,
         content: prompt.content,
         explanation: prompt.explanation,
+        displayExample: prompt.displayExample,
       });
   }
   const steps = [...sections].flatMap(([section, groups], sectionIndex) =>

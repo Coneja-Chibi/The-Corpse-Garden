@@ -29,7 +29,7 @@ export function originalBlocks(prompts, query) {
       return `${header}<details class="prompt-block"><summary>${h(prompt.name)} · ${prompt.enabled ? "Enabled" : "Disabled"}</summary><pre>${h(prompt.content || "(Empty template slot)")}</pre></details>`;
     }).join("");
     const badges = (marker?.badges || []).map(label => `<span class="badge">${h(label)}</span>`).join("");
-    return `<details class="source-section"${query ? " open" : ""}><summary><span class="source-section-title"><h4>${h(section)}</h4><span class="source-badges">${badges}</span></span></summary><div class="source-section-body">${readme(marker)}${blocks}</div></details>`;
+    return `<details class="source-section"${query ? " open" : ""}><summary><span class="source-section-title"><h4>${h(section)}</h4><span class="source-badges" data-tone="${h(marker?.badgeTone || "notes")}">${badges}</span></span></summary><div class="source-section-body">${readme(marker)}${blocks}</div></details>`;
   }).join("");
   return { html, count: matches.length };
 }

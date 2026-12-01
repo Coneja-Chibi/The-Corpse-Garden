@@ -221,9 +221,43 @@
   gap: 6px;
 }
 .source-badges .badge {
+  position: relative;
   font: 600 12px/1.5 var(--body);
+  color: var(--ink);
+  background: var(--badge-color, var(--badge-notes));
+  padding-right: 20px;
+  border-radius: 3px;
+  box-shadow: 2px 2px 0 var(--line);
 }
-.source-badges .badge + .badge { background: var(--cream); }
+.source-badges[data-tone="setup"] { --badge-color: var(--badge-setup); }
+.source-badges[data-tone="choices"] { --badge-color: var(--badge-choices); }
+.source-badges[data-tone="cast"] { --badge-color: var(--badge-cast); }
+.source-badges[data-tone="writing"] { --badge-color: var(--badge-writing); }
+.source-badges[data-tone="story"] { --badge-color: var(--badge-story); }
+.source-badges[data-tone="world"] { --badge-color: var(--badge-world); }
+.source-badges .badge + .badge {
+  background: color-mix(in srgb, var(--badge-color, var(--badge-notes)), var(--cream) 55%);
+}
+.source-badges .badge::after {
+  content: "";
+  position: absolute;
+  right: 5px;
+  top: 4px;
+  width: 8px;
+  height: 8px;
+  background: var(--ink);
+  clip-path: polygon(50% 0, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%, 0 50%, 35% 35%);
+  opacity: .25;
+  animation: badge-sparkle 7s ease-in-out infinite;
+}
+.source-badges .badge + .badge::after { animation-delay: -3s; }
+@keyframes badge-sparkle {
+  0%, 70%, 100% { opacity: .25; transform: scale(.7); }
+  82% { opacity: .8; transform: scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .source-badges .badge::after { animation: none; }
+}
 .source-heading h5 {
   font: 600 16px/1.5 var(--body);
   margin: 0 0 12px;

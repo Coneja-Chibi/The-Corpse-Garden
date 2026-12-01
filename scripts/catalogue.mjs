@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import explanations from "../content/option-explanations.mjs";
 import introductions from "../content/setup-introductions.mjs";
 import sectionBadges from "../content/section-badges.mjs";
+import { optionDisplayExample, displayDocument } from "./display-preview.mjs";
 
 const cleanName = (name) => name.replace(/^[^\p{L}\p{N}]+/u, "").trim();
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
@@ -24,6 +25,7 @@ export function derivePreset(meta, presetBytes, regexBytes) {
   const enabled = new Map(order.map((p) => [p.identifier, p.enabled === true]));
   let section = "General",
     group = "";
+  const displayPreviews = [];
   const prompts = preset.prompts.map((p) => {
     if (
       typeof p.identifier !== "string" ||
@@ -41,6 +43,16 @@ export function derivePreset(meta, presetBytes, regexBytes) {
       group = "";
     }
     if (kind === "group") group = cleanName(p.name.slice(1, -1));
+    let displayExample = null;
+    if (explanations[p.identifier]) {
+      const example = optionDisplayExample(p, regex);
+      if (example) {
+        if (!/^[a-zA-Z0-9_-]+$/.test(p.identifier)) throw Error("Unsafe display preview identifier.");
+        const url = `previews/${meta.id}/${p.identifier}-${hash(example.html)}.html`;
+        displayExample = { raw: example.raw, url };
+        displayPreviews.push({ url, html: displayDocument(example.html) });
+      }
+    }
     return {
       id: p.identifier,
       name: cleanName(p.name),
@@ -49,9 +61,11 @@ export function derivePreset(meta, presetBytes, regexBytes) {
       kind,
       explanation: explanations[p.identifier] || null,
       introduction: introductions[p.identifier] || null,
-      badges: kind === "section" ? sectionBadges[section] || [] : [],
+      badges: kind === "section" ? sectionBadges[section]?.labels || [] : [],
+      badgeTone: kind === "section" ? sectionBadges[section]?.tone || "notes" : null,
       enabled: enabled.get(p.identifier) ?? false,
       content: p.content ?? "",
+      displayExample,
     };
   });
   const personalities = prompts
@@ -114,5 +128,5 @@ export function derivePreset(meta, presetBytes, regexBytes) {
       alt,
     })),
   };
-  return { entry, prompts };
+  return { entry, prompts, displayPreviews };
 }
