@@ -15,6 +15,8 @@ const sprites = new Set([
   'water',
   'lantern',
   'seeds',
+  'golem-grave',
+  'controller-grave',
 ]);
 export function sprite(name, extra = '') {
   if (!sprites.has(name) || !/^[a-z -]*$/.test(extra))

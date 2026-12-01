@@ -1,0 +1,18 @@
+{
+  "generator": "Built-in image_gen",
+  "reference": "Original moonlit-nursery.png background and garden-sprites.png atlas",
+  "assets": [
+    {
+      "file": "moonlit-nursery-v2.png",
+      "prompt": "Edit the pixel-art website background. Preserve exact 3:1 wide composition, greenhouse left, flowering trees at edges, mossy low wall, wrought iron gate right, dirt foreground, warm lantern, crisp retro cozy pixel art and lavender palette. Remove all three background gravestones, replacing with uninterrupted mossy brick wall and flowers. Make sky prettier with lavender twilight, peach-pink luminous wispy pixel cloud bands, tiny star clusters and larger twinkling stars, dreamy glow around existing crescent moon. Keep central left legible for cream heading. No text or interface."
+    },
+    {
+      "file": "golem-grave.png",
+      "prompt": "Standalone transparent game sprite matching original atlas style and palette: fancy small gravestone with cute stone golem sculpted into upper half, chunky square head and shoulders, sleepy amber eyes, chest rune, moss, lavender-grey stone, curling decorative borders, ivy and pink flowers at foot. Crisp cozy macabre pixel art, dark plum outlines, front view slightly top down, isolated full monument with modest transparent padding. No text, other sprites, background, checkerboard or freestanding robot."
+    },
+    {
+      "file": "controller-grave.png",
+      "prompt": "Standalone transparent game sprite matching original atlas style and palette: ornate little lavender-grey gravestone memorializing a fictional broken game controller, fancy arch and spiral finials. Inset relief of original fantasy gamepad with directional pad and rose amber buttons, jagged center crack, disconnected curling cord, no real brand or logo. Moss, ivy and tiny pink flowers at base. Crisp cozy macabre pixel art, dark plum outlines, front view slightly top down, full isolated monument with modest transparent padding. No text, other sprites, background, checkerboard or floating controller."
+    }
+  ]
+}
