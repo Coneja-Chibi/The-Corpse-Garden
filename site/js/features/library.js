@@ -54,8 +54,10 @@ export function createLibrary(root, preset, { signal, modal, customization }) {
     if (!customization.model || signal.aborted) return;
     const estimate = panel.querySelector('[data-token-estimate]');
     if (estimate) {
-      try { estimate.textContent = 'About ' + customization.model.estimateTokens().toLocaleString() + ' tokens'; }
-      catch { estimate.textContent = 'Estimate unavailable for these choices.'; }
+      try {
+        const result = customization.model.countTokens(customization.tokenizer);
+        estimate.textContent = (result.approximate ? 'About ' : '') + result.count.toLocaleString() + ' tokens';
+      } catch (error) { estimate.textContent = error.message; }
     }
     if (!target) return;
     try {
@@ -77,7 +79,7 @@ export function createLibrary(root, preset, { signal, modal, customization }) {
     else if (tab === 'gallery') gallery();
     else if (tab === 'source') source();
     else {
-      panel.innerHTML = growingNotes(preset);
+      panel.innerHTML = growingNotes(preset, customization.tokenizer);
       loadCustomization(preset, customization, signal).then(() => {
         if (selected === 'notes') refreshChoices();
       }).catch(() => {
@@ -124,6 +126,16 @@ export function createLibrary(root, preset, { signal, modal, customization }) {
       if (zoom) modal.image(preset.gallery[Number(zoom.dataset.enlarge)]);
 
       if (event.target.closest('[data-library-retry]')) source();
+    },
+    { signal },
+  );
+  root.addEventListener(
+    'change',
+    (event) => {
+      if (event.target.matches('[data-tokenizer]')) {
+        customization.tokenizer = event.target.value;
+        refreshChoices();
+      }
     },
     { signal },
   );

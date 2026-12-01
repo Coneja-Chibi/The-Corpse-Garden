@@ -42,17 +42,34 @@ test("actual source categories drive setup and unchanged defaults round-trip sem
   assert.deepEqual(model.export(), source);
 });
 
-test("token estimates follow selected resolved instructions and reset with the preset", async () => {
+test("stored tokenizer counts follow selected instructions and reset with the preset", async () => {
   const { source, prompts } = await fixture();
   const model = createCustomization(source, prompts);
-  const baseline = model.estimateTokens();
+  const baseline = model.countTokens().count;
   assert.ok(baseline > 0);
+  assert.equal(model.countTokens().approximate, false);
+  assert.throws(() => model.countTokens("unknown"), /supported tokenizer/);
   model.set("genre_cozy", true);
-  assert.ok(model.estimateTokens() > baseline);
+  assert.ok(model.countTokens().count > baseline);
   model.reset();
-  assert.equal(model.estimateTokens(), baseline);
+  assert.equal(model.countTokens().count, baseline);
   model.set("psd_echo", false);
-  assert.ok(model.estimateTokens() < baseline);
+  assert.ok(model.countTokens().count < baseline);
+});
+
+test("every setup choice has stored counts without shipping a runtime tokenizer", async () => {
+  const { source, prompts } = await fixture();
+  const model = createCustomization(source, prompts);
+  for (const step of model.steps) for (const group of step.groups) for (const option of group.options) {
+    model.reset();
+    if (group.required && group.mode === "single" && model.selected(option.id)) continue;
+    if (group.mode === "three" && !model.selected(option.id))
+      model.set(group.options.find(item => model.selected(item.id)).id, false);
+    assert.equal(model.set(option.id, !model.selected(option.id)), null);
+    for (const tokenizer of ["claude", "o200k_base", "cl100k_base"])
+      assert.ok(model.countTokens(tokenizer).count > 0, option.id);
+    assert.ok(model.resolvedPreview().every(block => block.parts.join("") === block.text), option.id);
+  }
 });
 test("custom export changes only selected order flags and preserves all source fields", async () => {
   const { source, prompts } = await fixture();

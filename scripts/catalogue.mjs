@@ -3,6 +3,7 @@ import explanations from "../content/option-explanations.mjs";
 import introductions from "../content/setup-introductions.mjs";
 import sectionBadges from "../content/section-badges.mjs";
 import { optionDisplayExample, displayDocument } from "./display-preview.mjs";
+import { addTokenCounts } from "./token-counts.mjs";
 
 const cleanName = (name) => name.replace(/^[^\p{L}\p{N}]+/u, "").trim();
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
@@ -88,6 +89,7 @@ export function derivePreset(meta, presetBytes, regexBytes) {
         /mq_board_disposition::/.test(p.content) && p.content.length < 1200,
     )
     .map((p) => ({ id: p.id, name: p.name, enabled: p.enabled }));
+  addTokenCounts(preset, prompts);
   const slug = meta.id;
   const { source, regexSource, gallery, ingredients, ...editorial } = meta;
   const entry = {

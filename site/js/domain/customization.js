@@ -1,5 +1,6 @@
 import { toggleMind } from "./board.js";
 import { optionPromptPreview, resolvedPresetPreview } from "./prompt-preview.js";
+import { tokenizers } from "./tokenizers.js";
 
 const editableSections = new Set([
   "Core Controls",
@@ -44,7 +45,7 @@ export function createCustomization(source, prompts) {
       throw Error("The preset has an invalid prompt order.");
     enabled.set(item.identifier, item.enabled);
   }
-  const sections = new Map();
+  const sections = new Map(), tokenCounts = new Map();
   for (const prompt of prompts) {
     const raw = sourcePrompts.get(prompt.id);
     if (
@@ -62,6 +63,20 @@ export function createCustomization(source, prompts) {
       typeof example.url !== "string" ||
       !/^previews\/[a-z][a-z0-9-]*\/[a-zA-Z0-9_-]+-[a-f0-9]{64}\.html$/.test(example.url)))
       throw Error("The reply example has an unsupported format.");
+    if (prompt.tokenCounts !== undefined) {
+      if (!Array.isArray(prompt.tokenCounts) || prompt.tokenCounts.length > 2000)
+        throw Error("Invalid stored token counts.");
+      for (const row of prompt.tokenCounts) {
+        if (!Array.isArray(row) || row.length !== tokenizers.length + 1 ||
+            typeof row[0] !== "string" || row[0].length > 200000 ||
+            row.slice(1).some(count => !Number.isSafeInteger(count) || count < 0 || count > 200000))
+          throw Error("Invalid stored token counts.");
+        const previous = tokenCounts.get(row[0]);
+        if (previous && previous.some((count, i) => count !== row[i + 1]))
+          throw Error("Conflicting stored token counts.");
+        tokenCounts.set(row[0], row.slice(1));
+      }
+    }
     if (
       !editableSections.has(prompt.section) ||
       prompt.kind !== "option" ||
@@ -139,7 +154,24 @@ export function createCustomization(source, prompts) {
     prompts,
     selected: (id) => enabled.get(id) === true,
     resolvedPreview: () => resolvedPresetPreview(orderedPrompts, model.selected),
-    estimateTokens: () => Math.ceil(model.resolvedPreview().reduce((total, block) => total + block.text.length, 0) / 4),
+    countTokens(tokenizer = tokenizers[0].id) {
+      const index = tokenizers.findIndex(item => item.id === tokenizer);
+      if (index < 0) throw Error("Choose a supported tokenizer.");
+      let count = 0, approximate = false;
+      for (const block of model.resolvedPreview()) {
+        const whole = tokenCounts.get(block.text);
+        if (whole) count += whole[index];
+        else {
+          approximate = true;
+          for (const part of block.parts) {
+            const stored = tokenCounts.get(part);
+            if (!stored) throw Error("Token data is missing. Refresh to load the latest preset.");
+            count += stored[index];
+          }
+        }
+      }
+      return { count, approximate };
+    },
     preview(id) {
       const group = findGroup(id),
         option = group?.options.find((item) => item.id === id);

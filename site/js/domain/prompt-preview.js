@@ -29,14 +29,33 @@ function tokens(text) {
   return output;
 }
 
-export function resolvePrompt(text, variables = new Map(), depth = 0) {
+const names = { user: "[player name]", char: "[character name]" };
+const randomLabel = (choices) => `[random choice: ${choices.slice(0, 4).join(" / ")}${choices.length > 4 ? ` / ${choices.length - 4} more` : ""}]`;
+
+export function promptLiterals(text, depth = 0) {
+  if (depth > 40) throw Error("Prompt nesting is too deep.");
+  return tokens(text).flatMap(token => {
+    if (token.text !== undefined) return [token.text];
+    if (Object.hasOwn(names, token.macro)) return [names[token.macro]];
+    const [command, key, ...parts] = token.macro.split("::");
+    if (command === "setvar" && key && parts.length) return promptLiterals(parts.join("::"), depth + 1);
+    if (command === "random" && key) return [randomLabel([key, ...parts])];
+    return [];
+  });
+}
+
+export function resolvePrompt(text, variables = new Map(), depth = 0, trace = null) {
   if (depth > 40) throw Error("Prompt nesting is too deep.");
   const stack = [];
   let output = "",
     active = true;
-  const append = (value) => {
+  const append = (value, parts = [value]) => {
     if (output.length + value.length > 200000) throw Error("Resolved preview is too large.");
     output += value;
+    if (trace && value) {
+      if (trace.parts.length + parts.length > 10000) throw Error("Too many preview fragments.");
+      trace.parts.push(...parts);
+    }
   };
   for (const token of tokens(text)) {
     if (token.text !== undefined) {
@@ -76,45 +95,56 @@ export function resolvePrompt(text, variables = new Map(), depth = 0) {
     if (macro === "trim") continue;
     if (["description", "persona", "personality", "scenario", "mesExamples"].includes(macro)) continue;
     if (macro === "user" || macro === "char") {
-      append(macro === "user" ? "[player name]" : "[character name]");
+      append(names[macro]);
       continue;
     }
     const [command, key, ...parts] = macro.split("::");
     if (command === "setvar" && key && parts.length) {
-      variables.set(key, resolvePrompt(parts.join("::"), variables, depth + 1));
+      const nested = trace ? { parts: [], variables: trace.variables } : null;
+      variables.set(key, resolvePrompt(parts.join("::"), variables, depth + 1, nested));
+      if (trace) trace.variables.set(key, nested.parts);
       continue;
     }
     if (command === "deletevar" && key && !parts.length) {
       variables.delete(key);
+      trace?.variables.delete(key);
       continue;
     }
     if (command === "getvar" && key && !parts.length) {
-      append(variables.get(key) || "");
+      const value = variables.get(key) || "";
+      append(value, trace?.variables.get(key) || [value]);
       continue;
     }
     if (command === "random" && key) {
       const choices = [key, ...parts];
-      append(`[random choice: ${choices.slice(0, 4).join(" / ")}${choices.length > 4 ? ` / ${choices.length - 4} more` : ""}]`);
+      append(randomLabel(choices));
       continue;
     }
     throw Error(`Unsupported preview macro: ${command}`);
   }
   if (stack.length) throw Error("Unclosed preview condition.");
+  if (trace) {
+    while (trace.parts.length && !trace.parts[0].trimStart()) trace.parts.shift();
+    if (trace.parts.length) trace.parts[0] = trace.parts[0].trimStart();
+    while (trace.parts.length && !trace.parts.at(-1).trimEnd()) trace.parts.pop();
+    if (trace.parts.length) trace.parts[trace.parts.length - 1] = trace.parts.at(-1).trimEnd();
+  }
   return output.trim();
 }
 
 export function resolvedPresetPreview(prompts, selected) {
   if (prompts.length > 2000) throw Error("Too many preview blocks.");
-  const variables = new Map(), blocks = [];
+  const variables = new Map(), variableParts = new Map(), blocks = [];
   let inputLength = 0, outputLength = 0;
   for (const prompt of prompts) {
     if (!selected(prompt.id)) continue;
     inputLength += prompt.content.length;
     if (inputLength > 200000) throw Error("Prompt preview is too large.");
-    const text = resolvePrompt(prompt.content, variables);
+    const trace = { parts: [], variables: variableParts };
+    const text = resolvePrompt(prompt.content, variables, 0, trace);
     outputLength += text.length;
     if (outputLength > 200000) throw Error("Resolved preview is too large.");
-    if (text) blocks.push({ id: prompt.id, name: prompt.name, section: prompt.section, text });
+    if (text) blocks.push({ id: prompt.id, name: prompt.name, section: prompt.section, text, parts: trace.parts });
   }
   return blocks;
 }

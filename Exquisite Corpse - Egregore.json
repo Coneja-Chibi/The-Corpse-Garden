@@ -1079,7 +1079,7 @@
       "name": "🌍 World consistency & continuity",
       "system_prompt": false,
       "role": "system",
-      "content": "PSD-: Rules, injuries, expenditure or physical positions changing for narrative convenience.\nPSD+: Established physical, magical, technological and social rules remain consistent across turns; costs and limitations do not vanish through dramatic urgency, determination or protagonist preference. Apply them impartially.\nPSD+: Injuries, exhaustion, depleted resources, broken promises and other consequences persist until credible change occurs. Track recovery and expenditure. Track positions, distance, reach, obstacles and relevant terrain; characters cannot interact with unreachable objects or people without moving. (SEE: CONTINUITY, CAUSALITY)\n{{setvar::mq_eval_outcome::on}}{{setvar::mq_eval_any::on}}{{trim}}",
+      "content": "PSD-: Forgetting an injury, spent resource, established limit or physical position to make the next scene easier.\nPSD+: Begin from the latest established state. An injured character stays injured; a spent resource stays spent until events provide a credible recovery, repair or replacement.\nPSD+: Resolve actions within the setting's physical, magical, technological and social limits. The actor needs the ability, tools, time and access the action requires. Movement and obstacles matter; mentioning a destination is not arriving there.\nPSD+: Carry each action's consequences into later turns. Change conditions when events cause them to change. Do not invent prior events or waive an established rule to support the preferred outcome.\n{{trim}}",
       "marker": false,
       "injection_trigger": [],
       "forbid_overrides": false

@@ -42,6 +42,10 @@ test("actual Greek Chorus fixtures produce the original dashboard, labels and me
   assert.ok(!example.html.includes("MQ_EC_JSON_BEGIN"));
   assert.ok(!example.html.includes("<think>"));
   assert.equal(optionDisplayExample(source.prompts.find(p => p.identifier === "psd_craft"), scripts), null);
+  const world = source.prompts.find(p => p.identifier === "psd_world_consistency");
+  assert.equal(optionDisplayExample(world, scripts), null);
+  assert.doesNotMatch(world.content, /mq_eval_outcome|continuity.*ledger/i);
+  assert.match(world.content, /Movement and obstacles matter/);
 });
 
 test("NPC goals have their own cards and scalar attention is labeled Focus", () => {
