@@ -1,6 +1,7 @@
 .plant-page {
-  background: linear-gradient(#fff6e42b, #fff6e42b),
-    url("../assets/greenhouse-wall.png") top left / 840px 840px repeat;
+  background-color: var(--lavender);
+  background-image: var(--greenhouse-glazing), url("../assets/greenhouse-glass.png");
+  background-size: var(--greenhouse-pane-width) var(--greenhouse-pane-height), var(--greenhouse-pane-width) var(--greenhouse-pane-height), 840px 840px;
 }
 .garden-breadcrumb {
   display: flex;

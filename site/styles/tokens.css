@@ -47,6 +47,9 @@
   --greenhouse-frame: #899578;
   --greenhouse-frame-shadow: #58664d;
   --greenhouse-frame-light: #d6ddbc;
+  --greenhouse-pane-width: 160px;
+  --greenhouse-pane-height: 240px;
+  --greenhouse-glazing: linear-gradient(90deg, var(--greenhouse-frame-shadow) 0 1px, var(--greenhouse-frame) 1px 5px, var(--greenhouse-frame-light) 5px 6px, transparent 6px), linear-gradient(180deg, var(--greenhouse-frame-shadow) 0 1px, var(--greenhouse-frame) 1px 5px, var(--greenhouse-frame-light) 5px 6px, transparent 6px);
   --pixel: Pixel, monospace;
   --sign: Silkscreen, monospace;
   --body: Mono, monospace;

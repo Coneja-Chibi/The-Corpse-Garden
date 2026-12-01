@@ -8,6 +8,7 @@ import { mountCustomizer } from "./features/customizer.js";
 import { boardDisplay } from "./domain/board.js";
 import { createLibrary } from "./features/library.js";
 import { createModal } from "./features/modal.js";
+import { mountGreenhouse } from "./features/greenhouse.js";
 
 const main = document.querySelector("#main");
 const modal = createModal(document.querySelector("#modal"));
@@ -48,6 +49,7 @@ function render() {
   else if (route.type === "plant") {
     if (!customizations.has(preset.id)) customizations.set(preset.id, {});
     main.innerHTML = greenhouse(preset, boardDisplay(preset));
+    mountGreenhouse(main, controller.signal);
     const state = customizations.get(preset.id);
     const library = createLibrary(main, preset, {
       signal: controller.signal, modal, customization: state,
