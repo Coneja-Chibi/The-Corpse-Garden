@@ -4,7 +4,7 @@
 .garden-world {
   position: relative;
   min-height: 660px;
-  background: #847aaa url('../assets/moonlit-nursery-v2.png') center bottom/auto
+  background: #847aaa url('../assets/moonlit-nursery-v2.png') left bottom/auto
     100% no-repeat;
   image-rendering: pixelated;
   border-bottom: 5px solid #171624;
@@ -13,20 +13,26 @@
 .world-title {
   position: relative;
   z-index: 1;
-  padding: 36px var(--space);
+  margin: 24px var(--space) 0;
+  padding: 108px 42px 26px;
+  width: min(560px, calc(100% - 2 * var(--space)));
+  min-height: 350px;
+  background: url('../assets/hanging-sign.png') center/100% 100% no-repeat;
   color: #fff5dd;
-  max-width: 710px;
-  text-shadow: 3px 3px 0 #423351;
+  text-shadow: 2px 2px 0 var(--ink);
 }
 .world-title h1 {
-  margin: 20px 0;
+  margin: 12px 0;
+  font-size: clamp(22px, 2.2vw, 28px);
+  line-height: 1.45;
+}
+.world-title .eyebrow {
+  font-size: 8px;
+  letter-spacing: 0;
 }
 .world-title > p:last-child {
-  background: #32283c;
-  padding: 8px 13px;
-  display: inline-block;
-  font-size: 13px;
-  text-shadow: none;
+  margin: 0;
+  font-size: 11px;
 }
 .world-hud {
   position: absolute;
@@ -72,6 +78,27 @@
 .world-plot .sprite {
   width: 140px;
   height: 140px;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(1px 0 0 var(--cream))
+    drop-shadow(-1px 0 0 var(--cream))
+    drop-shadow(0 -1px 0 var(--cream))
+    drop-shadow(3px 4px 0 var(--ink));
+}
+.world-plot > span:first-child {
+  position: relative;
+  display: grid;
+  place-items: end center;
+}
+.world-plot > span:first-child::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 85%;
+  height: 12px;
+  background: var(--ink);
+  border: 2px solid var(--paper-shade);
+  box-shadow: 4px 5px 0 #171624;
 }
 .available-plot .sprite {
   width: 185px;
@@ -114,8 +141,9 @@
     0 0 0 2px #e4b486;
 }
 .dormant-plot .plot-name {
-  background: #d7c7cb;
-  color: #4d3b51;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 #171624, 0 0 0 2px var(--paper-shade);
 }
 .world-lantern {
   position: absolute;
@@ -227,23 +255,25 @@
 @media (max-width: 700px) {
   .garden-world {
     min-height: 880px;
-    background-position: 47% bottom;
-    background-size: auto 660px;
+    background-position: left bottom;
+    background-size: auto 100%;
     background-color: #8179a6;
   }
   .world-title {
-    padding: 28px 20px;
+    margin: 78px 12px 0;
+    padding: 82px 24px 22px;
+    width: calc(100% - 24px);
+    min-height: 260px;
   }
   .world-title .eyebrow {
-    max-width: 220px;
+    font-size: 7px;
   }
   .world-title h1 {
-    font-size: 23px;
-    margin-top: 28px;
+    font-size: clamp(16px, 4.6vw, 23px);
+    margin-top: 12px;
   }
   .world-title > p:last-child {
-    font-size: 11px;
-    max-width: 235px;
+    font-size: 10px;
   }
   .world-hud {
     right: 14px;
