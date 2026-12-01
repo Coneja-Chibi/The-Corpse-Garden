@@ -13,6 +13,12 @@ const regexBytes = await readFile(new URL("../Egregore RegEx.json", import.meta.
 const scripts = JSON.parse(regexBytes);
 const source = JSON.parse(presetBytes);
 
+test("reply documents start with every example disclosure expanded", () => {
+  const document = displayDocument('<details class="outer"><summary>Assessment</summary><details class="inner"><summary>Objectives</summary>Example</details></details>');
+  assert.equal((document.match(/<details open\b/g) || []).length, 2);
+  assert.ok(!/<details(?! open\b)/.test(document));
+});
+
 test("replacement semantics preserve full matches, captures and literal dollars in file order", () => {
   const script = { disabled: false, placement: [2], markdownOnly: true, substituteRegex: 0,
     trimStrings: [], minDepth: null, maxDepth: null, findRegex: "/(a)(b)/g", replaceString: "$0:$2:$1:$$" };
@@ -36,6 +42,14 @@ test("actual Greek Chorus fixtures produce the original dashboard, labels and me
   assert.ok(!example.html.includes("MQ_EC_JSON_BEGIN"));
   assert.ok(!example.html.includes("<think>"));
   assert.equal(optionDisplayExample(source.prompts.find(p => p.identifier === "psd_craft"), scripts), null);
+});
+
+test("NPC goals have their own cards and scalar attention is labeled Focus", () => {
+  const raw = '<think>{"NPCs":{"Ivo":{"want":"Find the missing seed","attention":"The empty packet"}},"attention":{"Mara":{"occ":["Sorting seeds",7],"rsp":"rtn"}}}</think>';
+  const html = applyDisplayRegex(raw, scripts);
+  assert.match(html, /class="mq-section mq-npc-objectives"/);
+  assert.match(html, /<strong>Focus:<\/strong> The empty packet/);
+  assert.equal((html.match(/Greek Chorus · Attention Ledger/g) || []).length, 1);
 });
 
 test("every published example is the same raw fixture transformed by the original rules", () => {

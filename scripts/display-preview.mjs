@@ -38,5 +38,6 @@ export function optionDisplayExample(option, scripts) {
 }
 
 export function displayDocument(html) {
+  html = html.replace(/<details(?=[\s>])/g, "<details open");
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Egregore display example</title><style>body{margin:0;padding:12px;background:#24212b;color:#e9e4ed;font:15px/1.6 Arial,sans-serif;overflow-wrap:anywhere}summary{min-height:24px}:focus-visible{outline:2px solid #dcc7f3;outline-offset:2px}</style></head><body>${html}</body></html>`;
 }

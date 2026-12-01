@@ -48,9 +48,10 @@ export function derivePreset(meta, presetBytes, regexBytes) {
       const example = optionDisplayExample(p, regex);
       if (example) {
         if (!/^[a-zA-Z0-9_-]+$/.test(p.identifier)) throw Error("Unsafe display preview identifier.");
-        const url = `previews/${meta.id}/${p.identifier}-${hash(example.html)}.html`;
+        const previewHtml = displayDocument(example.html);
+        const url = `previews/${meta.id}/${p.identifier}-${hash(previewHtml)}.html`;
         displayExample = { raw: example.raw, url };
-        displayPreviews.push({ url, html: displayDocument(example.html) });
+        displayPreviews.push({ url, html: previewHtml });
       }
     }
     return {

@@ -82,7 +82,7 @@
   cursor: pointer;
 }
 dialog[data-kind="reply"] { width: min(960px, calc(100% - 24px)); }
-dialog[data-kind="reply"] .reply-preview iframe { height: min(65vh, 680px); }
+dialog[data-kind="reply"] .reply-preview iframe { height: min(60vh, 480px); }
 dialog[data-kind="reply"] .reply-preview pre { max-height: 65vh; }
 .reply-preview-modes {
   display: flex;

@@ -1475,6 +1475,24 @@
     "maxDepth": null
   },
   {
+    "id": "6abb6355-f678-4e5c-b177-461fe60db7e5",
+    "scriptName": "Egregore - NPC focus label",
+    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"attention\"(?=\\s*:\\s*\")(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "replaceString": "\"Focus\"",
+    "trimStrings": [],
+    "placement": [
+      2,
+      6
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
     "id": "5ec270cf-722b-4627-a67d-17d819212cf0",
     "scriptName": "🪦 Egregore · Label attention",
     "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"attention\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
@@ -3419,10 +3437,28 @@
     "maxDepth": null
   },
   {
+    "id": "2072e86a-8e5d-4e5d-847c-522b4f651e9f",
+    "scriptName": "Egregore - NPC objective cards",
+    "findRegex": "/<details class=\"mq-section\"><summary>🎭 NPC Objectives</summary>/g",
+    "replaceString": "<details class=\"mq-section mq-npc-objectives\"><summary>🎭 NPC Objectives</summary>",
+    "trimStrings": [],
+    "placement": [
+      2,
+      6
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
     "id": "78c01cc7-a5fd-430f-a738-632f458b9963",
     "scriptName": "🪦 Egregore · Assessment dashboard",
     "findRegex": "/MQ_EC_JSON_BEGIN_5c7d__([\\s\\S]*?)__MQ_EC_JSON_END_5c7d/g",
-    "replaceString": "\n\n<details class=\"mq-board-assessment\"><summary>🪦 <strong>Egregore · Assessment</strong></summary><div class=\"mq-content\">$1</div><style>.mq-board-assessment,.mq-board-invocation{box-sizing:border-box;max-width:100%;min-width:0;margin:.5em 0;overflow-wrap:anywhere;font-style:normal}.mq-board-assessment *,.mq-board-invocation *{box-sizing:border-box;min-width:0}.mq-board-assessment>summary,.mq-board-invocation>summary{cursor:pointer;padding:.55em .65em;font-weight:700}.mq-board-assessment .mq-section{margin:.35em 0;padding:0;border:0;border-top:1px solid rgba(150,150,150,.28);border-radius:0;max-width:100%}.mq-board-assessment .mq-section>summary{padding:.55em .65em;cursor:pointer;font-weight:650}.mq-board-assessment .mq-section-body{padding:.35em .4em .55em;display:grid;gap:.25em;min-width:0}.mq-board-assessment .mq-group{margin:0;padding:.35em 0;min-width:0;border:0;border-radius:0}.mq-board-assessment .mq-group-title{font-weight:650;margin:.15em 0 .25em}.mq-board-assessment .mq-group-body{padding:0;margin:0;min-width:0}.mq-board-assessment .mq-group-body>.mq-group{border-top:1px solid rgba(150,150,150,.22);margin:.35em 0 0;padding-top:.45em}.mq-board-assessment .mq-section-body>.mq-group{background:transparent;border:0;border-bottom:1px solid rgba(150,150,150,.20);border-radius:0;padding:.55em .15em}.mq-board-assessment .mq-row,.mq-board-assessment .mq-item,.mq-board-assessment .mq-choice{padding:.12em 0;line-height:1.45}.mq-board-assessment .mq-item:before{content:\"• \";opacity:.75}.mq-board-assessment .mq-holders{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25em .45em;margin:.2em 0}.mq-board-assessment .mq-holders .mq-item{display:inline;padding:.05em .35em;border:1px solid rgba(150,150,150,.28);border-radius:4px}.mq-board-assessment .mq-holders .mq-item:before{content:none}.mq-board-assessment .mq-weight{margin:.3em 0 .45em;min-width:0}.mq-board-assessment .mq-weight-label{display:flex;flex-wrap:wrap;gap:.25em .4em;align-items:baseline;line-height:1.35}.mq-board-assessment .mq-score{margin-inline-start:auto;white-space:nowrap;font-variant-numeric:tabular-nums;opacity:.85}.mq-board-assessment .mq-track{display:block;height:6px;width:100%;background:rgba(150,150,150,.26);border-radius:8px;overflow:hidden;margin-top:.25em}.mq-board-assessment .mq-fill{display:block;height:100%;max-width:100%;background:#9b83d0;border-radius:8px}.mq-board-assessment .mq-compare{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mq-board-assessment .mq-compare .mq-track:nth-child(2) .mq-fill{background:#c59063}.mq-board-assessment .mq-selected{color:inherit;border-left:3px solid #83a88b;padding-left:.45em}.mq-board-assessment .mq-positive{color:#82bd93}.mq-board-assessment .mq-negative{color:#e8a09b}.mq-board-invocation .mq-invocation-body{padding:.45em .65em;line-height:1.5}.mq-board-assessment .mq-section-body>.mq-row{margin:0}@media(max-width:640px){.mq-board-assessment>summary,.mq-board-invocation>summary{padding:.35em .3em}.mq-board-assessment .mq-section{margin:.3em 0;border-radius:5px}.mq-board-assessment .mq-section>summary{padding:.45em .35em}.mq-board-assessment .mq-section-body{padding:.25em .35em;gap:.25em}.mq-board-assessment .mq-section-body>.mq-group{padding:.4em .35em}.mq-board-assessment .mq-group{padding:.2em 0}.mq-board-assessment .mq-weight-label{display:block}.mq-board-assessment .mq-score{margin-inline-start:.35em}.mq-board-assessment .mq-track{height:5px}.mq-board-invocation .mq-invocation-body{padding:.35em .3em}}.mq-board-assessment .mq-group-title{letter-spacing:.015em}.mq-board-assessment .mq-choice{padding:.3em .45em}.mq-board-assessment .mq-selected{background:#83a88b16;border-radius:0 4px 4px 0}.mq-board-assessment .mq-section-body>.mq-group:last-child{border-bottom:0}.mq-board-assessment .mq-section-body>.mq-group:has(>.mq-group-title + .mq-group-body > .mq-row){padding:.35em .15em}.mq-board-assessment .mq-group-title{font-size:.95em}.mq-board-assessment .mq-row strong{font-weight:650}</style></details>\n\n",
+    "replaceString": "\n\n<details class=\"mq-board-assessment\"><summary>🪦 <strong>Egregore · Assessment</strong></summary><div class=\"mq-content\">$1</div><style>.mq-board-assessment,.mq-board-invocation{box-sizing:border-box;max-width:100%;min-width:0;margin:.5em 0;overflow-wrap:anywhere;font-style:normal}.mq-board-assessment *,.mq-board-invocation *{box-sizing:border-box;min-width:0}.mq-board-assessment>summary,.mq-board-invocation>summary{cursor:pointer;padding:.55em .65em;font-weight:700}.mq-board-assessment .mq-section{margin:.35em 0;padding:0;border:0;border-top:1px solid rgba(150,150,150,.28);border-radius:0;max-width:100%}.mq-board-assessment .mq-section>summary{padding:.55em .65em;cursor:pointer;font-weight:650}.mq-board-assessment .mq-section-body{padding:.35em .4em .55em;display:grid;gap:.25em;min-width:0}.mq-board-assessment .mq-group{margin:0;padding:.35em 0;min-width:0;border:0;border-radius:0}.mq-board-assessment .mq-group-title{font-weight:650;margin:.15em 0 .25em}.mq-board-assessment .mq-group-body{padding:0;margin:0;min-width:0}.mq-board-assessment .mq-group-body>.mq-group{border-top:1px solid rgba(150,150,150,.22);margin:.35em 0 0;padding-top:.45em}.mq-board-assessment .mq-section-body>.mq-group{background:transparent;border:0;border-bottom:1px solid rgba(150,150,150,.20);border-radius:0;padding:.55em .15em}.mq-board-assessment .mq-row,.mq-board-assessment .mq-item,.mq-board-assessment .mq-choice{padding:.12em 0;line-height:1.45}.mq-board-assessment .mq-item:before{content:\"• \";opacity:.75}.mq-board-assessment .mq-holders{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25em .45em;margin:.2em 0}.mq-board-assessment .mq-holders .mq-item{display:inline;padding:.05em .35em;border:1px solid rgba(150,150,150,.28);border-radius:4px}.mq-board-assessment .mq-holders .mq-item:before{content:none}.mq-board-assessment .mq-weight{margin:.3em 0 .45em;min-width:0}.mq-board-assessment .mq-weight-label{display:flex;flex-wrap:wrap;gap:.25em .4em;align-items:baseline;line-height:1.35}.mq-board-assessment .mq-score{margin-inline-start:auto;white-space:nowrap;font-variant-numeric:tabular-nums;opacity:.85}.mq-board-assessment .mq-track{display:block;height:6px;width:100%;background:rgba(150,150,150,.26);border-radius:8px;overflow:hidden;margin-top:.25em}.mq-board-assessment .mq-fill{display:block;height:100%;max-width:100%;background:#9b83d0;border-radius:8px}.mq-board-assessment .mq-compare{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mq-board-assessment .mq-compare .mq-track:nth-child(2) .mq-fill{background:#c59063}.mq-board-assessment .mq-selected{color:inherit;border-left:3px solid #83a88b;padding-left:.45em}.mq-board-assessment .mq-positive{color:#82bd93}.mq-board-assessment .mq-negative{color:#e8a09b}.mq-board-invocation .mq-invocation-body{padding:.45em .65em;line-height:1.5}.mq-board-assessment .mq-section-body>.mq-row{margin:0}@media(max-width:640px){.mq-board-assessment>summary,.mq-board-invocation>summary{padding:.35em .3em}.mq-board-assessment .mq-section{margin:.3em 0;border-radius:5px}.mq-board-assessment .mq-section>summary{padding:.45em .35em}.mq-board-assessment .mq-section-body{padding:.25em .35em;gap:.25em}.mq-board-assessment .mq-section-body>.mq-group{padding:.4em .35em}.mq-board-assessment .mq-group{padding:.2em 0}.mq-board-assessment .mq-weight-label{display:block}.mq-board-assessment .mq-score{margin-inline-start:.35em}.mq-board-assessment .mq-track{height:5px}.mq-board-invocation .mq-invocation-body{padding:.35em .3em}}.mq-board-assessment .mq-group-title{letter-spacing:.015em}.mq-board-assessment .mq-choice{padding:.3em .45em}.mq-board-assessment .mq-selected{background:#83a88b16;border-radius:0 4px 4px 0}.mq-board-assessment .mq-section-body>.mq-group:last-child{border-bottom:0}.mq-board-assessment .mq-section-body>.mq-group:has(>.mq-group-title + .mq-group-body > .mq-row){padding:.35em .15em}.mq-board-assessment .mq-group-title{font-size:.95em}.mq-board-assessment .mq-row strong{font-weight:650}.mq-board-assessment .mq-npc-objectives>.mq-section-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;padding:12px 2px}.mq-board-assessment .mq-npc-objectives>.mq-section-body>.mq-group:has(>.mq-group-title + .mq-group-body > .mq-row){border:1px solid #bda8cd44;border-radius:8px;padding:16px;background:linear-gradient(140deg,#bda8cd12,#bda8cd04)}.mq-board-assessment .mq-npc-objectives>.mq-section-body>.mq-group>.mq-group-title{font:600 1.2em/1.4 Georgia,serif;color:#e6d3f6;margin:0 0 12px}.mq-board-assessment .mq-npc-objectives .mq-row{padding:8px 0;line-height:1.6}.mq-board-assessment .mq-npc-objectives .mq-row strong{display:block;color:#c4afd6;font-size:.78em;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px}.mq-board-assessment .mq-npc-objectives>.mq-section-body>.mq-group:last-child{border:1px solid #bda8cd44}</style></details>\n\n",
     "trimStrings": [],
     "placement": [
       2,
