@@ -3,6 +3,15 @@
   "reference": "Original moonlit-nursery.png background and garden-sprites.png atlas",
   "assets": [
     {
+      "file": "moonlit-nursery-v3.png",
+      "prompt": "Precise background edit: remove only the left tree completely, including trunk, upper-left blossom branches, foliage and hanging lantern. Replace with uninterrupted matching lavender peach cloud starry sky and garden plants/ground behind trunk. Preserve greenhouse fully, wall, flowers, soil, crescent moon, right tree and gate. Same 3:1 pixel-art background. No gravestones, no new tree at left, no text or interface."
+    },
+    {
+      "file": "sign-tree.png",
+      "prompt": "Single separate tree asset matching left tree style of original garden, transparent background. Full crooked dark-plum cherry blossom tree, trunk on left third of wide 3:2 canvas, spreading upper branches, dusty pink blossoms, sage leaf tufts, complete roots. Strong roughly horizontal bare branch extends right across upper third, empty transparent space below for HTML sign. Airy sparse crown, crisp chunky cozy farming-game pixel art, lavender bark highlights, warm dusk light. No sign, chains, lantern, scenery, text or checkerboard.",
+      "refinement": "Keep exact tree, branches, flowers, foliage and roots. Remove all background and glow/haze. Outside crisp pixel edges must be fully transparent alpha zero, no semi-transparent soft halo, no shadows or backdrop. Preserve composition."
+    },
+    {
       "file": "hanging-sign.png",
       "prompt": "Create one original pixel art hanging wooden signboard asset for a cozy macabre farming game website. Wide landscape 2:1 canvas. Entire sign and two short hanging chains visible, isolated on genuine transparent background. Dark plum outlined rectangular wooden board made of three broad horizontal walnut planks, lighter dusty rose wood edges, tiny brass nails at corners, subtle pixel wood grain concentrated at edges. Two dark brass chains extend from the two upper corners to top of image, for hanging from a flowering tree branch. Big FLAT dark muted plum-brown center blank for highly legible cream website heading added in HTML; NO letters, no text, no symbols, no decorations across center. Small restrained moss tufts at lower corners. Crisp chunky 16 bit pixel art, visible square pixels, muted mauve lavender wood tones and parchment gold fittings, no blurry gradients, no scenery, no checkerboard. Board fills width with modest transparent margin, chains occupy upper 15%, board occupies lower 80%. Elegant cozy gothic game prop."
     },
