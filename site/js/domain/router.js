@@ -1,8 +1,8 @@
-export function parseRoute(hash,ids){
-  const route=hash.replace(/^#\/?/,'');
-  if(!route||route==='garden')return {type:'garden'};
-  if(route==='guide'||route==='about')return {type:route};
-  const match=/^plant\/([a-z][a-z0-9-]*)$/.exec(route);
-  if(match&&ids.includes(match[1]))return {type:'plant',id:match[1]};
-  return {type:'missing'};
+export function parseRoute(hash, ids) {
+  const route = hash.replace(/^#\/?/, '');
+  if (!route || route === 'garden') return { type: 'garden' };
+  if (route === 'guide' || route === 'about') return { type: route };
+  const match = /^plant\/([a-z][a-z0-9-]*)$/.exec(route);
+  if (match && ids.includes(match[1])) return { type: 'plant', id: match[1] };
+  return { type: 'missing' };
 }

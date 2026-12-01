@@ -1,9 +1,20 @@
-export function toggleMind(current,id,allowed){
-  if(!allowed.includes(id))return {minds:current,error:'Unknown personality.'};
-  if(current.includes(id))return {minds:current.filter(item=>item!==id)};
-  if(current.length>=3)return {minds:current,error:'Your packet has three minds. Unselect one before adding another.'};
-  return {minds:[...current,id]};
+export function toggleMind(current, id, allowed) {
+  if (!allowed.includes(id))
+    return { minds: current, error: 'Unknown personality.' };
+  if (current.includes(id))
+    return { minds: current.filter((item) => item !== id) };
+  if (current.length >= 3)
+    return {
+      minds: current,
+      error: 'Your packet has three minds. Unselect one before adding another.',
+    };
+  return { minds: [...current, id] };
 }
-export function restoreMinds(value,allowed,fallback){
-  return Array.isArray(value)&&value.length<=3&&new Set(value).size===value.length&&value.every(id=>allowed.includes(id))?value:fallback;
+export function restoreMinds(value, allowed, fallback) {
+  return Array.isArray(value) &&
+    value.length <= 3 &&
+    new Set(value).size === value.length &&
+    value.every((id) => allowed.includes(id))
+    ? value
+    : fallback;
 }

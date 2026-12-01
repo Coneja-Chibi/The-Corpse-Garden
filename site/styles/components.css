@@ -1,0 +1,242 @@
+.sprite {
+  width: 62px;
+  height: 62px;
+}
+.site-nav nav {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  font-size: 13px;
+}
+.site-nav nav a {
+  text-decoration: none;
+  padding: 9px 0;
+}
+.site-nav nav a[aria-current='page'] {
+  box-shadow: 0 2px 0 var(--rose);
+  color: #f4c8cd;
+}
+.site-footer {
+  padding: 28px var(--space);
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  border-top: 2px solid #72607d;
+  color: #e0cde1;
+  max-width: 1800px;
+  margin: auto;
+}
+.eyebrow {
+  font: 10px/1.9 var(--pixel);
+  letter-spacing: 1px;
+}
+.lead {
+  font-size: 16px;
+}
+.fine {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.section-label {
+  font: 10px/1.8 var(--pixel);
+  margin-bottom: 18px;
+}
+.panel {
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 2px solid var(--paper-shade);
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+.pixel-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 13px 20px;
+  background: var(--rose);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  text-decoration: none;
+  font: 11px/1.8 var(--pixel);
+  color: var(--ink);
+}
+.pixel-button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+.secondary-link,
+.small-link {
+  font-size: 13px;
+}
+.text-button {
+  background: none;
+  border: 0;
+  padding: 8px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 12px;
+}
+.download-actions {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.download-meta {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 15px;
+  line-height: 1.9;
+}
+.badge {
+  display: inline-flex;
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  font: 9px/1.6 var(--pixel);
+  background: var(--sage);
+}
+.sprite {
+  display: inline-block;
+  flex: none;
+  width: 96px;
+  height: 96px;
+  background-image: url('../assets/garden-sprites.png');
+  background-size: 400% 200%;
+  image-rendering: pixelated;
+  background-repeat: no-repeat;
+  vertical-align: middle;
+}
+.flower {
+  background-position: 0 0;
+}
+.bud {
+  background-position: 33.333% 0;
+}
+.sprout {
+  background-position: 66.666% 0;
+}
+.packet {
+  background-position: 100% 0;
+}
+.grave {
+  background-position: 0 100%;
+}
+.water {
+  background-position: 33.333% 100%;
+}
+.lantern {
+  background-position: 66.666% 100%;
+}
+.seeds {
+  background-position: 100% 100%;
+}
+.seed-packet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: 6px 7px 0 #37273160;
+  max-width: 280px;
+  width: 100%;
+  color: var(--ink);
+  padding: 0 18px 16px;
+  transform: rotate(-3deg);
+}
+.packet-seam {
+  height: 20px;
+  background: var(--rose);
+  width: calc(100% + 36px);
+  border-bottom: 3px solid var(--ink);
+  margin-bottom: 18px;
+  box-shadow: inset 0 5px 0 #f4c6c4;
+}
+.packet-kicker {
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+.packet-title {
+  font: 17px/1.8 var(--pixel);
+  margin: 8px 0;
+}
+.packet-art {
+  width: 100%;
+  aspect-ratio: 1.25;
+  background: #ddd0e0;
+  border: 2px solid var(--line);
+  display: grid;
+  place-items: center;
+  background-image: radial-gradient(#b8a0bf 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+.packet-art .sprite {
+  width: 175px;
+  height: 175px;
+}
+.packet-caption {
+  font-size: 10px;
+  margin: 14px 0;
+  text-align: center;
+}
+.packet-bottom {
+  font: 8px/1.8 var(--pixel);
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  width: 100%;
+  text-align: center;
+}
+.ingredient {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 9px 12px;
+  background: transparent;
+  border: 2px solid transparent;
+  min-height: 68px;
+}
+.ingredient > .sprite {
+  width: 45px;
+  height: 45px;
+}
+.ingredient small {
+  display: block;
+  font-size: 11px;
+  margin-top: 2px;
+}
+.ingredient-arrow {
+  margin-left: auto;
+  font-size: 22px;
+}
+.ingredient.selected {
+  background: #ead1cd;
+  border-color: var(--line);
+  box-shadow: 2px 2px 0 #b48b99;
+}
+.ingredient:hover {
+  background: #eddfce;
+}
+.detail-art > .sprite {
+  width: 136px;
+  height: 136px;
+}
+.ingredient-detail h3 {
+  margin: 12px 0;
+}
+.ingredient-detail p:last-child {
+  max-width: 510px;
+}

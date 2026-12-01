@@ -1,3 +1,26 @@
-@font-face{font-family:Pixel;src:url('../assets/press-start-2p.ttf');font-display:swap}
-@font-face{font-family:Mono;src:url('../assets/ibm-plex-mono.ttf');font-display:swap}
-:root{--ink:#352735;--muted:#694b60;--paper:#f8ecd3;--paper-shade:#dfc3a2;--rose:#e7a6b2;--lavender:#b6a0cf;--sage:#abc0a0;--night:#282237;--line:#604358;--cream:#fff6e4;--pixel:Pixel,monospace;--body:Mono,monospace;--shadow:5px 5px 0 #352735;--space:clamp(20px,4vw,64px)}
+@font-face {
+  font-family: Pixel;
+  src: url('../assets/press-start-2p.ttf');
+  font-display: swap;
+}
+@font-face {
+  font-family: Mono;
+  src: url('../assets/ibm-plex-mono.ttf');
+  font-display: swap;
+}
+:root {
+  --ink: #352735;
+  --muted: #694b60;
+  --paper: #f8ecd3;
+  --paper-shade: #dfc3a2;
+  --rose: #e7a6b2;
+  --lavender: #b6a0cf;
+  --sage: #abc0a0;
+  --night: #282237;
+  --line: #604358;
+  --cream: #fff6e4;
+  --pixel: Pixel, monospace;
+  --body: Mono, monospace;
+  --shadow: 5px 5px 0 #352735;
+  --space: clamp(20px, 4vw, 64px);
+}
