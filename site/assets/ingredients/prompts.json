@@ -1,0 +1,52 @@
+{
+  "generator": "Built-in image_gen",
+  "transparent_background": true,
+  "preparation": "Generated originals preserved; website copies resized to 320 by 320 pixels for the 56px list and 160px detail displays.",
+  "assets": [
+    {
+      "file": "board.png",
+      "original": "exec-8ad99e20-5074-4416-9fc7-a588c6412ad2.png",
+      "prompt": "Use case: stylized-concept. Asset: one custom transparent pixel-art ingredient illustration for The Corpse Garden's Egregore greenhouse website. Subject: Three distinct tiny literary masks growing as three blossoms from one potted plant, with a small triangular prism nestled among its roots. The three personalities belong to one collective. Style: lovingly hand-placed crisp pixel clusters, cozy gothic botanical game inventory art, dark plum outlines, muted rose, sage green, parchment gold and lavender, subtle shaded volume. One centered compact silhouette, generous transparent padding, readable at 48px and attractive at 160px. Square canvas. No words, labels, lettering, UI, border, checkerboard or background scenery. This is a single isolated object vignette, not a sheet of icons."
+    },
+    {
+      "file": "chorus.png",
+      "original": "exec-c595be5f-5197-4270-8ed8-d11df6aac2c0.png",
+      "prompt": "Use case: stylized-concept. Asset: one custom transparent pixel-art ingredient illustration for The Corpse Garden's Egregore greenhouse website. Subject: A tiny greenhouse stage with three theatrical flower faces: one speaking, one tending its own leaf, one turned away listening elsewhere. Independent attention rather than everyone talking. Style: lovingly hand-placed crisp pixel clusters, cozy gothic botanical game inventory art, dark plum outlines, muted rose, sage green, parchment gold and lavender, subtle shaded volume. One centered compact silhouette, generous transparent padding, readable at 48px and attractive at 160px. Square canvas. No words, labels, lettering, UI, border, checkerboard or background scenery. This is a single isolated object vignette, not a sheet of icons."
+    },
+    {
+      "file": "corpse.png",
+      "original": "exec-7be62823-907f-4d83-b128-6242e97b4f8d.png",
+      "prompt": "Use case: stylized-concept. Asset: one custom transparent pixel-art ingredient illustration for The Corpse Garden's Egregore greenhouse website. Subject: A whimsical stitched botanical manuscript: three mismatched paper panels sewn into one living flower, with a little quill and a fresh unexpected sprout. Collaborative authorship and reconsidering a story. Style: lovingly hand-placed crisp pixel clusters, cozy gothic botanical game inventory art, dark plum outlines, muted rose, sage green, parchment gold and lavender, subtle shaded volume. One centered compact silhouette, generous transparent padding, readable at 48px and attractive at 160px. Square canvas. No words, labels, lettering, UI, border, checkerboard or background scenery. This is a single isolated object vignette, not a sheet of icons."
+    },
+    {
+      "file": "secrets.png",
+      "original": "exec-0ec5f381-afe4-4c41-8f20-1c7c74c4f86b.png",
+      "prompt": "Use case: stylized-concept. Asset: one custom transparent pixel-art ingredient illustration for The Corpse Garden's Egregore greenhouse website. Subject: A little locked glass terrarium holding a glowing secret seed, an opaque inner compartment and a small bunny-shaped key. Knowledge remains with the right character. Style: lovingly hand-placed crisp pixel clusters, cozy gothic botanical game inventory art, dark plum outlines, muted rose, sage green, parchment gold and lavender, subtle shaded volume. One centered compact silhouette, generous transparent padding, readable at 48px and attractive at 160px. Square canvas. No words, labels, lettering, UI, border, checkerboard or background scenery. This is a single isolated object vignette, not a sheet of icons."
+    },
+    {
+      "file": "cognition.png",
+      "original": "exec-c10c1272-6a1f-4d19-9efc-a992572ca981.png",
+      "prompt": "Use case: stylized-concept. Asset: one custom transparent pixel-art ingredient illustration for The Corpse Garden's Egregore greenhouse website. Subject: Two differently shaped botanical magnifying lenses beside two distinct budding plants, seeing the same small mysterious seed differently. Individual thinking and incomplete conclusions. Style: lovingly hand-placed crisp pixel clusters, cozy gothic botanical game inventory art, dark plum outlines, muted rose, sage green, parchment gold and lavender, subtle shaded volume. One centered compact silhouette, generous transparent padding, readable at 48px and attractive at 160px. Square canvas. No words, labels, lettering, UI, border, checkerboard or background scenery. This is a single isolated object vignette, not a sheet of icons."
+    },
+    {
+      "file": "history.png",
+      "original": "exec-159cba69-d162-44fa-b2c1-582e76d96c81.png",
+      "prompt": "Use case: stylized-concept. Asset: one custom transparent pixel-art ingredient illustration for The Corpse Garden's Egregore greenhouse website. Subject: A small antique botanical notebook with pressed flowers, a curling root bookmark and aged page layers. Long-past story events being recovered. Style: lovingly hand-placed crisp pixel clusters, cozy gothic botanical game inventory art, dark plum outlines, muted rose, sage green, parchment gold and lavender, subtle shaded volume. One centered compact silhouette, generous transparent padding, readable at 48px and attractive at 160px. Square canvas. No words, labels, lettering, UI, border, checkerboard or background scenery. This is a single isolated object vignette, not a sheet of icons."
+    },
+    {
+      "file": "pacing.png",
+      "original": "exec-9570de0d-0670-48b6-a4f0-5f22bda40ae7.png",
+      "prompt": "Use case: stylized-concept. Asset: one custom transparent pixel-art ingredient illustration for The Corpse Garden's Egregore greenhouse website. Subject: An ornate little hourglass containing seeds instead of sand, a slow-growing vine wrapping its base. Patient narrative growth. Style: lovingly hand-placed crisp pixel clusters, cozy gothic botanical game inventory art, dark plum outlines, muted rose, sage green, parchment gold and lavender, subtle shaded volume. One centered compact silhouette, generous transparent padding, readable at 48px and attractive at 160px. Square canvas. No words, labels, lettering, UI, border, checkerboard or background scenery. This is a single isolated object vignette, not a sheet of icons."
+    },
+    {
+      "file": "direction.png",
+      "original": "exec-bd6b0c45-175c-4a07-b0d3-05fad48aae4e.png",
+      "prompt": "Use case: stylized-concept. Asset: one custom transparent pixel-art ingredient illustration for The Corpse Garden's Egregore greenhouse website. Subject: A small botanical compass with a quill pointer, surrounded by two paper ribbons and a gently bending sprout. Adjusting the story's creative direction. Style: lovingly hand-placed crisp pixel clusters, cozy gothic botanical game inventory art, dark plum outlines, muted rose, sage green, parchment gold and lavender, subtle shaded volume. One centered compact silhouette, generous transparent padding, readable at 48px and attractive at 160px. Square canvas. No words, labels, lettering, UI, border, checkerboard or background scenery. This is a single isolated object vignette, not a sheet of icons."
+    },
+    {
+      "file": "psds.png",
+      "original": "exec-9e89b1cf-ad91-4f41-b1e3-a51f4053b3f8.png",
+      "prompt": "Use case: stylized-concept. Asset: one custom transparent pixel-art ingredient illustration for The Corpse Garden's Egregore greenhouse website. Subject: A charming miniature seed library with several differently colored seed packets and a tiny stack of story books. Mix-and-match writing preferences and genres. Style: lovingly hand-placed crisp pixel clusters, cozy gothic botanical game inventory art, dark plum outlines, muted rose, sage green, parchment gold and lavender, subtle shaded volume. One centered compact silhouette, generous transparent padding, readable at 48px and attractive at 160px. Square canvas. No words, labels, lettering, UI, border, checkerboard or background scenery. This is a single isolated object vignette, not a sheet of icons."
+    }
+  ]
+}

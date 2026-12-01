@@ -241,7 +241,7 @@ details p {
   .ingredient-detail .detail-art {
     float: right;
   }
-  .ingredient-detail .detail-art > .sprite {
+  .ingredient-detail .detail-art > .ingredient-art {
     width: 85px;
     height: 85px;
   }

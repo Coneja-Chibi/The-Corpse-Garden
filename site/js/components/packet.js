@@ -19,10 +19,10 @@ export function ingredientList(preset, active) {
   return preset.ingredients
     .map(
       (i) =>
-        `<button class="ingredient ${active === i.id ? "selected" : ""}" data-ingredient="${h(i.id)}" aria-pressed="${active === i.id}">${sprite(i.icon)}<span>${h(i.name)}<small>${h(i.short)}</small></span><span class="ingredient-arrow" aria-hidden="true">›</span></button>`,
+        `<button class="ingredient ${active === i.id ? "selected" : ""}" data-ingredient="${h(i.id)}" aria-pressed="${active === i.id}"><img class="ingredient-art" src="${h(i.art)}" width="56" height="56" alt=""><span>${h(i.name)}${i.favorite ? '<span class="ingredient-pick"><span aria-hidden="true">★</span> Author\'s pick</span>' : ""}<small>${h(i.short)}</small></span><span class="ingredient-arrow" aria-hidden="true">›</span></button>`,
     )
     .join("");
 }
 export function ingredientDetail(ingredient) {
-  return `<div class="detail-art">${sprite(ingredient.icon)}</div><p class="eyebrow">INSIDE THE PACKET</p><h3>${h(ingredient.name)}</h3><p>${h(ingredient.description)}</p>`;
+  return `<div class="detail-art"><img class="ingredient-art" src="${h(ingredient.art)}" width="160" height="160" alt=""></div><p class="eyebrow">INSIDE THE PACKET</p><h3>${h(ingredient.name)}</h3>${ingredient.favorite ? '<p class="ingredient-pick"><span aria-hidden="true">★</span> Author\'s pick</p>' : ""}<p>${h(ingredient.description)}</p><section class="ingredient-origin"><h4>Why I made it</h4><p>${h(ingredient.origin)}</p></section>`;
 }

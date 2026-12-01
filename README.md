@@ -23,6 +23,16 @@ Exquisite Corpse is my new experimental preset series! Unlike my more thematical
 - :books: **Modular PSDs & Genres:** Customizable writing standards and stackable genre guidance. (Major part of the preset.)
 - :tools:  **Some Other Shit Prontly:** Idk go check it out :D
 
+### Where these ideas came from
+
+The Board comes from one of my original Hawthorne ideas, mixed with my old Parallax chain of thought and the collective voice of the Board from Control. Greek Chorus was made specifically because Gemini 4 has an annoying habit of making everyone chime in.
+
+Exquisite Corpse is an experiment in authorial self-reflection: can a model tackle the roots of a story's problems as they appear? In my case, that root is more often than not boredom.
+
+Information Economy refines one of my old BunnyMo knowledge trackers. Without it, Gemini 4 seems to leak secrets to everyone, including characters who did not learn them and should not know them. This one works REALLY well for me, so it gets the author's-pick star on the site.
+
+The website's ingredient descriptions and personal notes live in `content/presets.mjs`. Each ingredient has its own generated botanical illustration in `site/assets/ingredients/`; the generation prompts are recorded with the assets. The remaining origins follow my feature notes above, including the limitations of Historical Scratchpad and Adaptive Direction.
+
 Some shall will thrive. Some will return to the grave. I just be tryin stuff. (This one has ideas I will CERTAINLY) be building central presets around.)
 
 ## Downloads
