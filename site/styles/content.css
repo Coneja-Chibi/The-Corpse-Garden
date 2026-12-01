@@ -191,11 +191,21 @@
 .source-heading {
   margin: 28px 0 18px;
 }
-.source-heading h4 {
-  font: 600 20px/1.5 var(--body);
+.source-section {
   border-bottom: 2px solid var(--line);
-  padding-bottom: 12px;
-  margin: 0 0 16px;
+  margin: 12px 0;
+}
+.source-section > summary {
+  padding: 18px 0;
+  cursor: pointer;
+}
+.source-section > summary h4 {
+  display: inline;
+  font: 600 20px/1.5 var(--body);
+  margin: 0;
+}
+.source-section-body {
+  padding: 0 0 18px;
 }
 .source-heading h5 {
   font: 600 16px/1.5 var(--body);

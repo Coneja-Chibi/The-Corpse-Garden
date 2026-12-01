@@ -6,6 +6,7 @@ import { derivePreset } from '../scripts/catalogue.mjs';
 import { toggleMind, restoreMinds } from '../site/js/domain/board.js';
 import { parseRoute } from '../site/js/domain/router.js';
 import { escapeHtml } from '../site/js/domain/html.js';
+import { createHash } from 'node:crypto';
 
 test('the actual preset derives Board options and original file integrity', async () => {
   const meta = definitions[0];
@@ -14,6 +15,8 @@ test('the actual preset derives Board options and original file integrity', asyn
     readFile(new URL('../' + meta.regexSource, import.meta.url)),
   ]);
   const { entry, prompts } = derivePreset(meta, preset, regex);
+  const metadataHash = createHash('sha256').update(JSON.stringify(prompts)).digest('hex');
+  assert.equal(entry.sourceUrl, `data/${meta.id}-prompts-${metadataHash}.json`);
   assert.equal(entry.promptCount, JSON.parse(preset).prompts.length);
   assert.equal(entry.regexCount, JSON.parse(regex).length);
   assert.equal(entry.downloads.preset.bytes, preset.length);

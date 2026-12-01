@@ -10,7 +10,6 @@ export function createLibrary(root, preset, { signal, modal, customization }) {
     prompts = null,
     sourceMode = 'resolved',
     query = '',
-    limit = 25,
     galleryIndex = 0;
   const tabs = [...root.querySelectorAll('[data-library-tab]')];
   function gallery() {
@@ -18,12 +17,11 @@ export function createLibrary(root, preset, { signal, modal, customization }) {
     panel.innerHTML = `<div class="gallery-layout"><aside class="panel"><p class="eyebrow">REAL PRESET SCREENSHOTS</p><h3>In the wild</h3><div class="gallery-choices">${preset.gallery.map((image, i) => `<button data-gallery="${i}" aria-pressed="${i === galleryIndex}">${h(image.title)}</button>`).join('')}</div><p class="fine">From the repository's Egregore gallery. These are output and editor examples, not generated previews.</p></aside><figure class="panel gallery-figure"><figcaption>${h(item.title)}</figcaption><button data-enlarge="${galleryIndex}" aria-label="Enlarge ${h(item.title)}"><img src="${h(item.url)}" alt="${h(item.alt)}" loading="lazy" decoding="async"></button><span class="fine">Select the image to enlarge it.</span></figure></div>`;
   }
   function showPrompts() {
-    const { html, count } = originalBlocks(prompts, query, limit);
+    const { html, count } = originalBlocks(prompts, query);
     panel.querySelector('#source-count').textContent =
-      `${count} matching blocks ? showing ${Math.min(limit, count)}`;
+      `${count} matching blocks`;
     panel.querySelector('#prompt-results').innerHTML = html ||
       '<p>No blocks match. Try a shorter name or phrase.</p>';
-    panel.querySelector('[data-more-prompts]').hidden = count <= limit;
   }
   async function source() {
     panel.innerHTML =
@@ -32,7 +30,7 @@ export function createLibrary(root, preset, { signal, modal, customization }) {
       const model = await loadCustomization(preset, customization, signal);
       prompts = model.prompts;
       if (signal.aborted || selected !== 'source') return;
-      panel.innerHTML = `<article class="panel source-library"><div class="preview-modes" role="group" aria-label="Preset view"><button class="pixel-button" data-source-mode="resolved" aria-controls="resolved-view">Resolved prompt</button><button class="pixel-button" data-source-mode="original" aria-controls="original-view">Original blocks</button></div><div id="resolved-view"><h3>Resolved prompt</h3><p class="fine">These instructions follow your current setup choices. Your chat app adds character, persona and conversation context. Names and random choices are shown as labels.</p><div data-resolved-preview></div></div><div id="original-view"><h3>Original blocks</h3><p class="fine">Read-only source. Enabled states here reflect the original download.</p><label for="prompt-search">Find an original prompt block</label><input type="search" id="prompt-search" placeholder="Try secrets, pacing, or a genre..." autocomplete="off"><p id="source-count" class="fine" role="status"></p><div id="prompt-results"></div><button class="pixel-button" data-more-prompts>Show 25 more</button></div></article>`;
+      panel.innerHTML = `<article class="panel source-library"><div class="preview-modes" role="group" aria-label="Preset view"><button class="pixel-button" data-source-mode="resolved" aria-controls="resolved-view">Resolved prompt</button><button class="pixel-button" data-source-mode="original" aria-controls="original-view">Original blocks</button></div><div id="resolved-view"><h3>Resolved prompt</h3><p class="fine">These instructions follow your current setup choices. Your chat app adds character, persona and conversation context. Names and random choices are shown as labels.</p><div data-resolved-preview></div></div><div id="original-view"><h3>Original blocks</h3><p class="fine">Read-only source. Enabled states here reflect the original download.</p><label for="prompt-search">Find an original prompt block</label><input type="search" id="prompt-search" placeholder="Try secrets, pacing, or a genre..." autocomplete="off"><p id="source-count" class="fine" role="status"></p><div id="prompt-results"></div></div></article>`;
       switchSourceMode();
       refreshChoices();
       panel.querySelector('#prompt-search').value = query;
@@ -110,10 +108,7 @@ export function createLibrary(root, preset, { signal, modal, customization }) {
       }
       const zoom = event.target.closest('[data-enlarge]');
       if (zoom) modal.image(preset.gallery[Number(zoom.dataset.enlarge)]);
-      if (event.target.closest('[data-more-prompts]')) {
-        limit += 25;
-        showPrompts();
-      }
+
       if (event.target.closest('[data-library-retry]')) source();
     },
     { signal },
@@ -123,7 +118,6 @@ export function createLibrary(root, preset, { signal, modal, customization }) {
     (event) => {
       if (event.target.id === 'prompt-search') {
         query = event.target.value;
-        limit = 25;
         showPrompts();
       }
     },

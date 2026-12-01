@@ -105,7 +105,7 @@ export function derivePreset(meta, presetBytes, regexBytes) {
         sha256: hash(regexBytes),
       },
     },
-    sourceUrl: `data/${slug}-prompts.json`,
+    sourceUrl: `data/${slug}-prompts-${hash(JSON.stringify(prompts))}.json`,
     gallery: gallery.map(([file, title, alt]) => ({
       url: `gallery/${slug}/${file}`,
       title,

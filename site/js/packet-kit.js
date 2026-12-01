@@ -7,7 +7,7 @@ const preview = document.querySelector("#packet-preview");
 const status = document.querySelector("#kit-status");
 
 async function start() {
-  const response = await fetch("data/catalogue.json");
+  const response = await fetch("data/catalogue.json", { cache: "no-cache" });
   if (!response.ok) throw Error("The preset catalogue could not load.");
   const catalogue = await response.json();
   const preset = catalogue[0];

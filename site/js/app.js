@@ -95,7 +95,7 @@ window.addEventListener("hashchange", () => {
   if (catalogue.length) render();
 });
 try {
-  const response = await fetch("data/catalogue.json");
+  const response = await fetch("data/catalogue.json", { cache: "no-cache" });
   if (!response.ok) throw Error("Catalogue unavailable");
   const data = await response.json();
   if (
