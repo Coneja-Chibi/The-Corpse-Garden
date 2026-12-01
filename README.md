@@ -36,4 +36,6 @@ The packet customizer presents one source category per page, with a short guide 
 
 Preset preview offers **Resolved prompt** and **Original blocks** views. The resolved view uses the current setup selections and the preset's prompt order, omitting empty macro blocks. It formats instructions for reading, including labeled Board profiles. Chat context is supplied by the chat app; player names, character names and random choices remain labeled placeholders. Original blocks show the unchanged source and its original enabled states. Downloaded customizations change only editable prompt switches.
 
+In Original blocks, section and category markers appear as headings with short README guides. Actual instructions remain expandable. Search results retain their section and category headings for context.
+
 Run `npm run check` to test and build the site, then `npm run preview` to view the build locally.

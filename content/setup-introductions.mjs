@@ -1,5 +1,29 @@
 // Category guides keyed to the source preset's own section and group markers.
 export default {
+  "f308e899-75ea-5c61-8d23-183ac5f04a0d":
+    "Read the author's introduction to Exquisite Corpse and Egregore. This documentation explains the experiment and its main features; it is reference material rather than a writing instruction.",
+  "9fb8802f-4116-50a8-91b6-6e11916c0092":
+    "This section clears the preset's temporary variables before applying the selected options. Keep initialization ahead of the option blocks so choices from an earlier assembly do not carry over.",
+  "bc163caf-1d47-59af-9a67-031fbeaf57d4":
+    "The Board combines three literary personalities with one collective disposition. The profiles below describe their individual instincts; the resolver brings the selected profiles together into the writing instructions.",
+  "38093676-911f-5bcd-9226-eb0b6e29d7c8":
+    "The resolver assembles your selected personalities and disposition into one Board instruction. Its source contains variable lookups; the Resolved prompt view shows the resulting text for your current choices.",
+  "3ced8f16-78ab-57ca-8c77-da7b394d9d70":
+    "The preamble establishes Egregore's creative-writing framework and explains how its Prose Standard Directives are weighted. Later instructions refer back to these shared terms.",
+  "4455ea03-e243-5c0c-b8a3-1dc13808d66e":
+    "Prose Standard Directives describe the writing habits you want the model to follow or avoid. Browse the categories below for continuity, character behavior, creative direction, prose, dialogue and self-assessment.",
+  "64fc8023-26d5-5454-9ed1-217aa14858b7":
+    "These options set broad preferences for tense, viewpoint, reply length and narrative bias. The optional anchor adds a source of inspiration. Each category can retain its supplied default.",
+  "b5a0cba8-80d7-504a-8853-90cc4a171d20":
+    "Your chat app fills these blocks with the player persona, character description and any supplied scenario or voice examples. The website has no chat-specific character data, so its resolved preview uses labeled names.",
+  "efa2d7ec-6425-5ced-8d45-8d14c385bd69":
+    "This section surrounds the world information supplied by your chat app. The template slots are filled at chat time; the website does not invent lore entries for the preview.",
+  "51c7c4d1-8749-59a5-b705-936e4b937b09":
+    "These blocks frame the conversation history that your chat app inserts. They tell the model where previous events begin and end; no personal chat history is loaded into this website.",
+  "879e7389-140f-59fa-b5ce-858273f7d7c8":
+    "Final assembly collects the selected writing parameters and sets the response format. These blocks describe how the Board invocation and the next creative-writing submission should be presented.",
+  "eeabcbfa-4096-5c98-bc5b-acb36a12ecf1":
+    "These are the chat app's standard template slots. Some are empty in the preset because their contents come from the active character or conversation, rather than fixed Egregore instructions.",
   "f54fa378-2e4c-5f0e-bde5-b6f78ec9a2cd":
     "Start with who writes your character and how you give feedback. These controls set the division of work between you and the AI, before you choose the story's writing style.",
   "70949b71-4f0c-569f-b788-980f11985c0d":

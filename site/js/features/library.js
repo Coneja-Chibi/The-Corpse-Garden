@@ -1,3 +1,4 @@
+import { originalBlocks } from "../components/original-blocks.js";
 import { loadCustomization } from "./customization-source.js";
 import { resolvedPreview } from "../components/resolved-preview.js";
 import { escapeHtml as h } from '../domain/html.js';
@@ -17,31 +18,12 @@ export function createLibrary(root, preset, { signal, modal, customization }) {
     panel.innerHTML = `<div class="gallery-layout"><aside class="panel"><p class="eyebrow">REAL PRESET SCREENSHOTS</p><h3>In the wild</h3><div class="gallery-choices">${preset.gallery.map((image, i) => `<button data-gallery="${i}" aria-pressed="${i === galleryIndex}">${h(image.title)}</button>`).join('')}</div><p class="fine">From the repository's Egregore gallery. These are output and editor examples, not generated previews.</p></aside><figure class="panel gallery-figure"><figcaption>${h(item.title)}</figcaption><button data-enlarge="${galleryIndex}" aria-label="Enlarge ${h(item.title)}"><img src="${h(item.url)}" alt="${h(item.alt)}" loading="lazy" decoding="async"></button><span class="fine">Select the image to enlarge it.</span></figure></div>`;
   }
   function showPrompts() {
-    const list = prompts.filter((p) =>
-      `${p.name} ${p.section} ${p.content}`
-        .toLowerCase()
-        .includes(query.toLowerCase()),
-    );
-    const results = panel.querySelector('#prompt-results');
+    const { html, count } = originalBlocks(prompts, query, limit);
     panel.querySelector('#source-count').textContent =
-      `${list.length} matching blocks · showing ${Math.min(limit, list.length)}`;
-    results.innerHTML = '';
-    for (const prompt of list.slice(0, limit)) {
-      const item = document.createElement('details');
-      item.className = 'prompt-block';
-      const summary = document.createElement('summary');
-      summary.textContent = `${prompt.name} · ${prompt.enabled ? 'Enabled' : 'Disabled'}`;
-      const group = document.createElement('p');
-      group.className = 'fine';
-      group.textContent = prompt.section;
-      const pre = document.createElement('pre');
-      pre.textContent = prompt.content || '(Empty template or section marker)';
-      item.append(summary, group, pre);
-      results.append(item);
-    }
-    if (!list.length)
-      results.textContent = 'No blocks match. Try a shorter name or phrase.';
-    panel.querySelector('[data-more-prompts]').hidden = list.length <= limit;
+      `${count} matching blocks ? showing ${Math.min(limit, count)}`;
+    panel.querySelector('#prompt-results').innerHTML = html ||
+      '<p>No blocks match. Try a shorter name or phrase.</p>';
+    panel.querySelector('[data-more-prompts]').hidden = count <= limit;
   }
   async function source() {
     panel.innerHTML =

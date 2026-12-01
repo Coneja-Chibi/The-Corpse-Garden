@@ -188,6 +188,30 @@
   margin: 13px 0;
   background: #f4e5cf;
 }
+.source-heading {
+  margin: 28px 0 18px;
+}
+.source-heading h4 {
+  font: 600 20px/1.5 var(--body);
+  border-bottom: 2px solid var(--line);
+  padding-bottom: 12px;
+  margin: 0 0 16px;
+}
+.source-heading h5 {
+  font: 600 16px/1.5 var(--body);
+  margin: 0 0 12px;
+}
+.source-readme {
+  border-left: 3px solid var(--line);
+  padding: 8px 16px;
+  max-width: 85ch;
+  font: 13px/1.8 var(--body);
+}
+.source-readme strong {
+  font-size: 12px;
+  color: var(--muted);
+}
+.source-readme p { margin: 6px 0 0; }
 .prompt-block summary {
   font-size: 13px;
 }
