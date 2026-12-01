@@ -23,7 +23,7 @@
   font: 12px/1.5 var(--body);
 }
 .packet-title {
-  font: 14px/1.4 var(--pixel);
+  font: 700 16px/1.4 var(--sign);
   overflow-wrap: anywhere;
 }
 .packet-art {

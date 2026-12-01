@@ -10,10 +10,89 @@
   margin: 18px 0;
 }
 .customizer-options {
-  max-height: 460px;
-  overflow: auto;
   margin: 20px -6px 0;
   padding: 6px;
+}
+[data-customizer][data-active="true"] {
+  grid-column: 1 / -1;
+  container-type: inline-size;
+}
+.greenhouse-grid:has([data-active="true"]) {
+  grid-template-columns: 0.8fr 2.35fr;
+}
+.greenhouse-grid:has([data-active="true"]) .seed-inventory {
+  grid-row: auto;
+}
+.option-grid {
+  display: grid;
+  gap: 16px;
+}
+.option-card {
+  border: 2px solid var(--line);
+  background: #fff8e8;
+  min-width: 0;
+}
+.option-card:has(input:checked) {
+  border-color: #684574;
+  background: #e6dced;
+}
+.option-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px;
+  cursor: pointer;
+}
+.option-choice input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin-top: 2px;
+  accent-color: #65446e;
+}
+.option-copy,
+.option-explanation {
+  display: block;
+}
+.option-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.option-state {
+  font-size: 12px;
+  color: var(--muted);
+}
+.option-explanation {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.option-card .customizer-source {
+  margin: 0 20px 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.preview-note {
+  font-size: 12px;
+  margin: 12px 0;
+}
+@container (min-width: 700px) {
+  .option-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+@media (max-width: 700px) {
+  .greenhouse-grid:has([data-active="true"]) {
+    grid-template-columns: 1fr;
+  }
+  .option-choice {
+    padding: 14px;
+  }
 }
 .customizer-options fieldset {
   padding: 12px;
@@ -51,13 +130,20 @@
   text-decoration: underline;
 }
 .customizer-source pre {
-  max-height: 180px;
+  max-height: 360px;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
   overflow: auto;
   padding: 12px;
   background: #eee1d3;
 }
 .customizer-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  padding: 14px 0;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
   display: flex;
   justify-content: space-between;
   align-items: center;

@@ -1,4 +1,5 @@
 import { toggleMind } from "./board.js";
+import { optionPromptPreview } from "./prompt-preview.js";
 
 const editableSections = new Set([
   "Core Controls",
@@ -64,13 +65,25 @@ export function createCustomization(source, prompts) {
       continue;
     if (!enabled.has(prompt.id))
       throw Error("A setup option is missing from the prompt order.");
+    if (
+      typeof prompt.explanation !== "string" ||
+      prompt.explanation.length < 30
+    )
+      throw Error(
+        `A plain-language explanation is missing for ${prompt.name}.`,
+      );
     if (!sections.has(prompt.section)) sections.set(prompt.section, new Map());
     const groups = sections.get(prompt.section),
       label = prompt.group || "Options";
     if (!groups.has(label)) groups.set(label, []);
     groups
       .get(label)
-      .push({ id: prompt.id, name: prompt.name, content: prompt.content });
+      .push({
+        id: prompt.id,
+        name: prompt.name,
+        content: prompt.content,
+        explanation: prompt.explanation,
+      });
   }
   const steps = [...sections].map(([title, groups], sectionIndex) => ({
     title,
@@ -108,6 +121,12 @@ export function createCustomization(source, prompts) {
   const model = {
     steps,
     selected: (id) => enabled.get(id) === true,
+    preview(id) {
+      const group = findGroup(id),
+        option = group?.options.find((item) => item.id === id);
+      if (!option) throw Error("Unknown setup option.");
+      return optionPromptPreview(prompts, option, model.selected);
+    },
     set(id, checked) {
       const group = findGroup(id);
       if (!group || typeof checked !== "boolean")

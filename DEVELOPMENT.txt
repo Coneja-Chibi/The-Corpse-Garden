@@ -55,7 +55,7 @@ the compact header. Mobile signs use two columns to keep the garden readable.
 Existing Egregore/gallery/ screenshots remain unchanged source examples.
 
 LOCAL VERIFICATION
-Ten Node checks cover customization/export fidelity, catalogue mismatch rejection,
+Thirteen Node checks cover customization/export fidelity, catalogue mismatch rejection,
 packet selections and escaping, alongside actual source derivation, malformed sources, safe slugs,
 Board limits, restored selections, route traversal rejection and HTML escaping.
 The built site was also exercised through Playwright at 1440px and 390px:
@@ -82,3 +82,22 @@ The former 10px kicker/8px footer failed a browser legibility regression.
 The corrected layout passed text-size and non-overlap checks at 1440px and
 729px in the greenhouse and 390px in the packet kit. The greenhouse retains
 its existing compact, icon-only inventory on mobile.
+
+SETUP OPTION CARDS
+content/option-explanations.mjs owns the plain-language summaries for all 120
+editable options. The build attaches these to source-derived prompt metadata;
+missing descriptions fail model validation. Active setup expands into a full
+width card layout, with a separate resolved-prompt disclosure on each card.
+Card selection uses native checkboxes/radios and shows textual selection state.
+domain/prompt-preview.js resolves the preset's supported value macros and
+conditional blocks as data. It never evaluates scripts or changes the export.
+Previews show the option's contribution, including its applicable resolver,
+not a complete chat request. Parameter choices affect relevant previews; names
+and random selections remain explicit placeholders. Unsupported macros fail
+instead of pretending to resolve. Source instructions are escaped in the UI.
+Checks cover all option descriptions/previews, Control User and dependent
+handoff behavior, source resolver branches, random placeholders, malformed
+macros, size limits, escaping and unchanged export after previewing.
+Browser checks cover all 120 cards at 1440, 729 and 390px, plus actual export.
+Packet titles now use the selected Silkscreen face so Egregore stays on one
+line at narrow inventory sizes; the former wrapping style was reproduced.

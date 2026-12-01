@@ -1,0 +1,95 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import definitions from "../content/presets.mjs";
+import explanations from "../content/option-explanations.mjs";
+import { derivePreset } from "../scripts/catalogue.mjs";
+import { createCustomization } from "../site/js/domain/customization.js";
+import { resolvePrompt } from "../site/js/domain/prompt-preview.js";
+import { optionCard } from "../site/js/components/option-card.js";
+
+async function fixture() {
+  const preset = await readFile(
+    new URL("../Exquisite Corpse - Egregore.json", import.meta.url),
+  );
+  const regex = await readFile(
+    new URL("../Egregore RegEx.json", import.meta.url),
+  );
+  const prompts = derivePreset(definitions[0], preset, regex).prompts;
+  return createCustomization(JSON.parse(preset), prompts);
+}
+
+test("every actual setup option has an explanation and a resolved preview without changing export", async () => {
+  const model = await fixture(),
+    before = model.export();
+  const options = model.steps.flatMap((step) =>
+    step.groups.flatMap((group) => group.options),
+  );
+  assert.equal(options.length, 120);
+  assert.deepEqual(
+    new Set(options.map((option) => option.id)),
+    new Set(Object.keys(explanations)),
+  );
+  for (const option of options) {
+    assert.ok(option.explanation.length >= 60, option.id);
+    const preview = model.preview(option.id);
+    assert.ok(preview.length > 20, option.id);
+    assert.ok(!preview.includes("{{"), option.id);
+  }
+  assert.deepEqual(model.export(), before);
+});
+
+test("switch previews show the source's resulting instructions and follow current writing choices", async () => {
+  const model = await fixture();
+  assert.match(model.preview("mq_control_user"), /full_control/);
+  assert.match(
+    model.preview("mq_board_patient"),
+    /The Patient \| The unripe event/,
+  );
+  assert.doesNotMatch(model.preview("mq_board_patient"), /The Adversary \|/);
+  assert.match(model.preview("genre_cozy"), /Cozy \| Small stakes/);
+  assert.match(
+    model.preview("mq_sc_dialogue"),
+    /Competing conversational intentions/,
+  );
+  assert.match(model.preview("mq_board_disp_fond"), /Favors the Examiner/);
+  assert.match(model.preview("psd_handoff"), /End your turn/);
+  model.set("mq_control_user", true);
+  assert.match(model.preview("psd_handoff"), /You can direct \[player name\]/);
+  assert.doesNotMatch(model.preview("psd_handoff"), /End your turn/);
+  model.set("mq_tense_past", true);
+  assert.match(model.preview("mq_pov_1st"), /tense = "past"/);
+  assert.match(model.preview("mq_pov_1st"), /narrate as "I\."/);
+  assert.match(model.preview("mq_len_long"), /500-900 words/);
+  assert.match(model.preview("mq_anchor_on"), /\[random choice:/);
+});
+
+test("preview parsing is bounded, rejects unsupported behavior and keeps markup as data", async () => {
+  const variables = new Map();
+  assert.equal(
+    resolvePrompt("{{setvar::x::on}}{{if .x}}yes{{else}}no{{/if}}", variables),
+    "yes",
+  );
+  assert.equal(
+    resolvePrompt(
+      "{{if .absent}}{{setvar::x::changed}}{{else}}no{{/if}}",
+      variables,
+    ),
+    "no",
+  );
+  assert.equal(variables.get("x"), "on");
+  assert.throws(() => resolvePrompt("{{execute::alert(1)}}"), /Unsupported/);
+  assert.throws(() => resolvePrompt("{{if .x}}unclosed"), /Unclosed/);
+  assert.throws(() => resolvePrompt("x".repeat(200001)), /too large/);
+  const model = await fixture(),
+    group = model.steps[0].groups[0];
+  const option = { ...group.options[0], explanation: "<script>bad()</script>" };
+  const html = optionCard(option, group, {
+    ...model,
+    preview: () => '<img onerror="bad()">',
+  });
+  assert.ok(!html.includes("<script>"));
+  assert.ok(!html.includes("<img "));
+  assert.match(html, /&lt;script&gt;/);
+  assert.match(html, /&lt;img/);
+});

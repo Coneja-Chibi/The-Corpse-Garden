@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import explanations from "../content/option-explanations.mjs";
 
 const cleanName = (name) => name.replace(/^[^\p{L}\p{N}]+/u, "").trim();
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
@@ -44,6 +45,7 @@ export function derivePreset(meta, presetBytes, regexBytes) {
       section,
       group,
       kind,
+      explanation: explanations[p.identifier] || null,
       enabled: enabled.get(p.identifier) ?? false,
       content: p.content ?? "",
     };

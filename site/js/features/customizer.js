@@ -45,8 +45,15 @@ export function mountCustomizer(root, preset, state, signal) {
       display.dispositionName;
   };
   const draw = () => {
+    panel.dataset.active = state.active ? "true" : "false";
     panel.innerHTML = customizerView(state);
     sync();
+  };
+  const focusStep = () => {
+    panel
+      .querySelector("#customizer-step-title")
+      ?.focus({ preventScroll: true });
+    panel.scrollIntoView({ block: "start", behavior: "instant" });
   };
   if (state.active) draw();
   async function start() {
@@ -55,7 +62,7 @@ export function mountCustomizer(root, preset, state, signal) {
     state.error = null;
     if (state.model) {
       draw();
-      panel.scrollIntoView({ block: "start", behavior: "instant" });
+      focusStep();
       return;
     }
     loading = true;
@@ -81,10 +88,7 @@ export function mountCustomizer(root, preset, state, signal) {
       state.model = model;
       state.index = 0;
       draw();
-      panel.scrollIntoView({ block: "start", behavior: "instant" });
-      panel
-        .querySelector("#customizer-step-title")
-        ?.focus({ preventScroll: true });
+      focusStep();
     } catch (error) {
       if (current()) {
         state.error = error.message;
@@ -106,15 +110,14 @@ export function mountCustomizer(root, preset, state, signal) {
         state.error = state.model.validate(state.model.steps[state.index]);
         if (!state.error) state.index++;
         draw();
-        panel
-          .querySelector("#customizer-step-title")
-          ?.focus({ preventScroll: true });
+        focusStep();
       }
       if (event.target.closest("[data-custom-back]")) {
         state.notice = null;
         state.index = Math.max(0, state.index - 1);
         state.error = null;
         draw();
+        focusStep();
       }
       if (event.target.closest("[data-custom-reset]")) {
         state.notice = null;
@@ -122,6 +125,7 @@ export function mountCustomizer(root, preset, state, signal) {
         state.index = 0;
         state.error = null;
         draw();
+        focusStep();
       }
       if (event.target.closest("[data-download-custom]")) {
         try {
