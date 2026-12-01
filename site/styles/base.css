@@ -76,14 +76,16 @@ a:hover {
   margin: auto;
   min-height: 65vh;
 }
+#main:has(.garden-page) {
+  max-width: none;
+}
 .site-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 30px;
-  padding: 25px var(--space);
+  gap: 20px;
+  padding: 10px var(--space);
   background: #30283d;
-  border-bottom: 3px solid #171624;
   color: var(--cream);
 }
 .garden-brand {
@@ -91,12 +93,16 @@ a:hover {
   align-items: center;
   gap: 12px;
   text-decoration: none;
-  font: 14px/1.8 var(--pixel);
+  font: 12px/1.6 var(--pixel);
+}
+.garden-brand > .sprite {
+  width: 40px;
+  height: 40px;
 }
 .garden-brand small {
   display: block;
   font: 11px/1.6 var(--body);
-  margin-top: 7px;
+  margin-top: 2px;
 }
 .garden-brand > .bloom-stage .flower {
   animation: bloom 0.55s steps(5, end) both;
@@ -182,21 +188,23 @@ details p {
 }
 @media (max-width: 640px) {
   .site-nav {
-    padding: 20px;
-    display: block;
+    padding: 10px 16px;
+    flex-wrap: wrap;
+    gap: 8px;
   }
   .garden-brand {
     font-size: 12px;
   }
   .garden-brand > .sprite {
-    width: 48px;
-    height: 48px;
+    width: 32px;
+    height: 32px;
   }
-  .site-nav nav {
-    margin-top: 17px;
+  .site-nav > nav {
+    width: 100%;
+    margin-top: 0;
     justify-content: space-between;
     gap: 10px;
-    font-size: 11px;
+    font-size: 10px;
     flex-wrap: wrap;
   }
   .site-footer {

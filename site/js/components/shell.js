@@ -1,6 +1,6 @@
 import { sprite, escapeHtml as h } from '../domain/html.js';
 export function header(active) {
-  return `<header class="site-nav"><a class="garden-brand" href="#/garden">${sprite('sprout')}<span>the corpse<br>garden<small>peculiar presets by coneja-chibi</small></span></a><nav aria-label="Main navigation">${[
+  return `<header class="site-nav"><a class="garden-brand" href="#/garden">${sprite('sprout')}<span>the corpse garden<small>peculiar presets by coneja-chibi</small></span></a><nav aria-label="Main navigation">${[
     ['garden', 'The garden'],
     ['guide', 'Growing guide'],
     ['about', 'Field notes'],

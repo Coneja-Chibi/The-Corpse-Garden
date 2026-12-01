@@ -3,6 +3,10 @@
   "reference": "Original moonlit-nursery.png background and garden-sprites.png atlas",
   "assets": [
     {
+      "file": "ornate-sign.png",
+      "prompt": "Redesign wooden board into fancy ornate fantasy garden sign. Remove all chains. Wide 2:1 silhouette, true transparent background, tiny 3% margin. Dark walnut/plum wood face, elegantly scalloped curved silhouette, carved rosewood curling floral scrollwork corners, fine antique gold inlay edging, small carved cherry blossoms, two brass suspension eyelets at upper corners. Cozy gothic 16-bit pixel art, refined boutique woodcraft rather than plain rectangular planks. Center 80% blank dark wood for HTML title; subtle wood grain only at edges. No text, symbols, chains, backdrop, glow or checkerboard. Symmetrical ornate frame, restrained edge decorations."
+    },
+    {
       "file": "moonlit-nursery-v3.png",
       "prompt": "Precise background edit: remove only the left tree completely, including trunk, upper-left blossom branches, foliage and hanging lantern. Replace with uninterrupted matching lavender peach cloud starry sky and garden plants/ground behind trunk. Preserve greenhouse fully, wall, flowers, soil, crescent moon, right tree and gate. Same 3:1 pixel-art background. No gravestones, no new tree at left, no text or interface."
     },

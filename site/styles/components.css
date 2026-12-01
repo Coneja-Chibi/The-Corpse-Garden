@@ -16,6 +16,13 @@
   box-shadow: 0 2px 0 var(--rose);
   color: #f4c8cd;
 }
+@media (max-width: 640px) {
+  .site-nav nav {
+    font-size: 10px;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+}
 .site-footer {
   padding: 28px var(--space);
   display: flex;
