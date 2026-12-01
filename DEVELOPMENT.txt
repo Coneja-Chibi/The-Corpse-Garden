@@ -15,6 +15,12 @@ site/js/views owns page composition; components owns reusable markup.
 site/js/features owns the Board preview, prompt/gallery library and image modal.
 site/js/app.js owns navigation and aborts view-specific async work on departure.
 site/styles is split into tokens, shared controls, garden, greenhouse and content.
+Packet image choices are owned by site/js/domain/packet-parts.js and composed
+once by components/packet.js with styles/packet.css. packet-kit.html provides
+an isolated mixer, editable text, individual PNG downloads and versioned JSON
+choice exports. It never mutates the preset catalogue or source downloads.
+The greenhouse scene layers its garden backdrop, transparent window frame,
+potting table and flower in styles/greenhouse-scene.css.
 
 Imported prompt and regex contents are data, never executable scripts.
 The searchable prompt library uses textContent for raw instructions.
@@ -52,4 +58,9 @@ disposition choices, reset defaults, all ingredient/gallery/source/notes tabs,
 gallery expansion and Escape, source search, guide anchors, field notes,
 download-byte identity, missing routes, reduced motion and no page overflow.
 The browser run reported no JavaScript or CSP errors.
+Two additional Node checks cover packet asset selections, prototype-key
+rejection, all 27 combinations and escaped text. The kit was browser-tested
+at 1440px and 390px for all combinations, solid paper centers, transparent
+frames, changed artwork/text and saved choice JSON. Greenhouse watering and
+the larger navigation lettering are checked in the actual browser as well.
 Local screenshots and the full report are in ignored artifacts/.

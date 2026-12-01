@@ -12,7 +12,7 @@
   text-decoration: none;
   padding: 9px 0;
 }
-.site-nav nav a[aria-current='page'] {
+.site-nav nav a[aria-current="page"] {
   box-shadow: 0 2px 0 var(--rose);
   color: #f4c8cd;
 }
@@ -119,7 +119,7 @@
   flex: none;
   width: 96px;
   height: 96px;
-  background-image: url('../assets/garden-sprites.png');
+  background-image: url("../assets/garden-sprites.png");
   background-size: 400% 200%;
   image-rendering: pixelated;
   background-repeat: no-repeat;
@@ -148,62 +148,6 @@
 }
 .seeds {
   background-position: 100% 100%;
-}
-.seed-packet {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  position: relative;
-  background: var(--paper);
-  border: 3px solid var(--ink);
-  box-shadow: 6px 7px 0 #37273160;
-  max-width: 280px;
-  width: 100%;
-  color: var(--ink);
-  padding: 0 18px 16px;
-  transform: rotate(-3deg);
-}
-.packet-seam {
-  height: 20px;
-  background: var(--rose);
-  width: calc(100% + 36px);
-  border-bottom: 3px solid var(--ink);
-  margin-bottom: 18px;
-  box-shadow: inset 0 5px 0 #f4c6c4;
-}
-.packet-kicker {
-  font-size: 9px;
-  letter-spacing: 1px;
-}
-.packet-title {
-  font: 17px/1.8 var(--pixel);
-  margin: 8px 0;
-}
-.packet-art {
-  width: 100%;
-  aspect-ratio: 1.25;
-  background: #ddd0e0;
-  border: 2px solid var(--line);
-  display: grid;
-  place-items: center;
-  background-image: radial-gradient(#b8a0bf 1px, transparent 1px);
-  background-size: 8px 8px;
-}
-.packet-art .sprite {
-  width: 175px;
-  height: 175px;
-}
-.packet-caption {
-  font-size: 10px;
-  margin: 14px 0;
-  text-align: center;
-}
-.packet-bottom {
-  font: 8px/1.8 var(--pixel);
-  border-top: 1px solid var(--line);
-  padding-top: 12px;
-  width: 100%;
-  text-align: center;
 }
 .ingredient {
   width: 100%;

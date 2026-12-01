@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Seed packet asset kit | The Corpse Garden</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/components.css" />
+    <link rel="stylesheet" href="styles/packet.css" />
+    <link rel="stylesheet" href="styles/packet-kit.css" />
+    <script type="module" src="js/packet-kit.js"></script>
+  </head>
+  <body>
+    <main class="kit-page">
+      <a href="./">Back to the garden</a>
+      <h1>Seed packet asset kit</h1>
+      <p>
+        Three papers, three backgrounds, three frames, and a separate flap. Mix
+        the layers, edit the lettering, and download the individual PNGs.
+        Preview choices do not change the garden.
+      </p>
+      <div class="kit-workbench">
+        <form
+          id="kit-controls"
+          class="panel"
+          aria-label="Customize a seed packet"
+        ></form>
+        <section class="kit-preview" aria-label="Live packet preview">
+          <div id="packet-preview" aria-live="polite"></div>
+        </section>
+      </div>
+      <h2>Individual layers</h2>
+      <div id="kit-assets" class="kit-assets"></div>
+      <p id="kit-status" role="status"></p>
+    </main>
+  </body>
+</html>

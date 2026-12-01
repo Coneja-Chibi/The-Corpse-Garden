@@ -1,22 +1,29 @@
 @font-face {
   font-family: Pixel;
-  src: url('../assets/press-start-2p.ttf');
+  src: url("../assets/press-start-2p.ttf");
   font-display: swap;
 }
 @font-face {
   font-family: Mono;
-  src: url('../assets/ibm-plex-mono.ttf');
+  src: url("../assets/ibm-plex-mono.ttf");
   font-display: swap;
 }
 @font-face {
-  font-family: 'Pixelify Sans';
-  src: url('../assets/pixelify-sans.ttf');
+  font-family: "Pixelify Sans";
+  src: url("../assets/pixelify-sans.ttf");
   font-weight: 400 700;
   font-display: swap;
 }
 @font-face {
   font-family: Silkscreen;
-  src: url('../assets/font-options/silkscreen.ttf');
+  src: url("../assets/font-options/silkscreen.ttf");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Silkscreen;
+  src: url("../assets/silkscreen-regular.ttf");
+  font-weight: 400;
   font-display: swap;
 }
 :root {

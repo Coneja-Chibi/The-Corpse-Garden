@@ -1,0 +1,61 @@
+{
+  "generator": "Built-in image_gen",
+  "style": "Original cozy macabre farming-game pixel art; muted cream, dusty rose, sage, lavender and plum. Transparent assets retain generated alpha. No raster resizing or background removal was done outside image_gen.",
+  "assets": [
+    {
+      "file": "greenhouse-frame.png",
+      "prompt": "One elegant wooden greenhouse window frame, wide 3:2, front elevation, arched top, straight sides, sturdy sill, slender central mullion and upper-middle horizontal crossbar. Rosewood/lavender wood, dark plum outlines, brass details, carved botanical flourishes and restrained corner ivy. All pane openings and exterior genuinely transparent. Large clear center for landscape and flower. Crisp chunky 16-bit pixel asset, no scenery, glass fill, reflection, text, curtains or blur."
+    },
+    {
+      "file": "potting-table.png",
+      "prompt": "Low wide vintage potting table, front elevation slightly from above, wide 3:1, true transparent background. Broad walnut/rosewood plank tabletop, carved apron, short sturdy legs, corner ivy, terracotta saucer far left and closed gardening book far right. Central 70% empty for separate flower pot. Dark plum outlines, lavender dusk shadows, amber highlights, crisp 16-bit pixels. Entire object visible, no room, floor, central objects, text or backdrop."
+    },
+    {
+      "file": "greenhouse-garden.png",
+      "prompt": "Wide 3:2 garden landscape seen through a greenhouse window. Crisp 16-bit pixel art, lavender twilight, peach wispy clouds, cream crescent high right, warm stars, distant blue-violet wooded hills, cottage garden beds with pink flowers and sage herbs, mossy wall in lower quarter. Calm luminous center for separate plant. No window frame, table, interior, foreground trunk, gravestones, characters or text."
+    },
+    {
+      "file": "packet-kit/paper-cream.png",
+      "prompt": "Blank seed packet paper body, portrait 3:4, front elevation, warm pale cream parchment, rose/plum double edge, subtle bottom fold details, stepped corners. Center 85% blank pale paper, edge grain only. No top flap, text, illustrations, stamps or holes. Small equal transparent exterior margins. Crisp cozy gothic 16-bit pixels, no external shadow or backdrop."
+    },
+    {
+      "file": "packet-kit/paper-lavender.png",
+      "reference": "paper-cream.png",
+      "prompt": "Variant two: pale dusty lavender parchment, fine plum scalloped ornamental perimeter, silver-cream inner border, stepped corners, bottom folds. Same 3:4 front-facing envelope shape and equal transparent exterior margins. Center 85% blank flat lavender paper. No text, art, flap, stamps or icons. Crisp 16-bit vintage stationery, no exterior shadow or backdrop."
+    },
+    {
+      "file": "packet-kit/paper-sage.png",
+      "reference": "paper-cream.png",
+      "prompt": "Variant three: pale warm sage stationery, deckled stepped pixel edge, thin forest-plum double border, bottom envelope folds. Same 3:4 front-facing shape, transparent exterior margins. Center 85% completely blank pale sage paper. No flap, text, art, stamps, leaves or icons. Crisp 16-bit pixel asset.",
+      "refinement": "Fill incorrect central hole with fully opaque pale sage paper matching outer paper. Preserve border, shape, folds and transparent exterior. No darkness, haze, hole or transparency inside the rectangular border. Solid blank sage stationery sheet, not a frame."
+    },
+    {
+      "file": "packet-kit/flap-rose.png",
+      "prompt": "Separate envelope top flap, wide 3:1, true transparent background, front elevation. Dusty blush pink paper with stepped V-shaped bottom edge, cream top-fold highlight, thin plum outline and restrained edge grain. Blank surface, almost full width. Match 16-bit cream/rose/plum packet style. No body below, text, flowers, seal, picture, glow or backdrop."
+    },
+    {
+      "file": "packet-kit/frame-floral.png",
+      "prompt": "Square botanical picture mat with thin cream/lavender border and dark plum pixel outline. Tiny sage leaf and blush flower motifs only lower left and upper right. At least 75% central opening completely transparent; transparent exterior, no picture fill. Front elevation, thin restrained border, crisp 16-bit seed catalogue style. No text, pot, interior art, glow or backdrop."
+    },
+    {
+      "file": "packet-kit/frame-celestial.png",
+      "prompt": "Square transparent seed packet illustration frame. Thin plum and antique-gold double line, small crescent and star corner details. Narrow mauve/cream/gold border, center at least 80% completely transparent. Front elevation, entire frame with tiny transparent outer margin. Cozy gothic 16-bit pixels. No picture fill, text, art inside, scenery or glow."
+    },
+    {
+      "file": "packet-kit/frame-woodland.png",
+      "prompt": "Square transparent seed packet illustration frame. Thin cream mat, plum outline, sage ivy corner curls, tiny plum mushrooms only in lower corners, dusty lavender trim. Center at least 80% fully transparent. Crisp 16-bit cozy macabre art, straight front elevation, restrained border. No text, central icon or image, opaque center, glow or backdrop."
+    },
+    {
+      "file": "packet-kit/background-night.png",
+      "prompt": "Square opaque seed packet picture background: lavender night garden, violet starry sky, crescent upper right, peach clouds, sage leaves and tiny pink flowers at bottom corners. Central 70% simple open lavender sky for plant overlay. Crisp chunky 16-bit pixels. No central plant, pot, character, packet, frame or text."
+    },
+    {
+      "file": "packet-kit/background-dawn.png",
+      "prompt": "Square opaque seed packet picture background: pale dusty blush/cream dawn sky, peach clouds at upper corners, sage herbs and pink blossoms below, tiny warm star. Central 70% simple pale rosy space for separate plant sprite. Crisp chunky 16-bit pixels. No central plant, pot, frame, packet, text, character or logo."
+    },
+    {
+      "file": "packet-kit/background-woodland.png",
+      "prompt": "Square opaque seed packet picture background: misty pale sage woodland glade, fern and ivy at lower corners, distant teal trees near edges, cream firefly dots near upper corners. Central 70% pale open sage space for plant overlay. Dusty sage/teal/cream/plum 16-bit pixel palette. No central plant, pot, character, frame, packet or typography."
+    }
+  ]
+}

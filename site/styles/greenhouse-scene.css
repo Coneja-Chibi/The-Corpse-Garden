@@ -1,0 +1,85 @@
+.greenhouse-window {
+  position: relative;
+  height: 420px;
+  isolation: isolate;
+  image-rendering: pixelated;
+}
+.greenhouse-window::before {
+  content: "";
+  position: absolute;
+  inset: 6% 8% 9%;
+  border-radius: 45% 45% 0 0;
+  background: #8075aa url("../assets/greenhouse-garden.png") center/cover
+    no-repeat;
+  z-index: -1;
+}
+.greenhouse-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../assets/greenhouse-frame.png") center/100% 100% no-repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+.window-label {
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: var(--paper);
+  padding: 5px 9px;
+  border: 2px solid var(--ink);
+  font: 12px/1.4 var(--body);
+  z-index: 2;
+}
+.potting-table {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 125px;
+  background: url("../assets/potting-table.png") center/100% 100% no-repeat;
+  z-index: 2;
+}
+.growth-pot {
+  position: absolute;
+  left: 50%;
+  bottom: 91px;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+.growth-pot .sprite {
+  width: 230px;
+  height: 230px;
+}
+.water-action {
+  position: absolute;
+  right: 12px;
+  bottom: 7px;
+  z-index: 4;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  padding: 3px 6px;
+}
+.water-action .sprite {
+  width: 44px;
+  height: 44px;
+  display: block;
+  margin: auto;
+}
+.water-action > span:last-child {
+  font: 12px/1.5 var(--body);
+}
+@media (max-width: 700px) {
+  .greenhouse-window {
+    height: 355px;
+  }
+  .growth-pot .sprite {
+    width: 210px;
+    height: 210px;
+  }
+  .window-label {
+    top: 48px;
+  }
+}

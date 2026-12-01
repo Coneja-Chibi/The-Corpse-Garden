@@ -82,19 +82,6 @@
   max-width: 210px;
   transform: rotate(-2deg);
 }
-.inventory-packet .packet-kicker {
-  font-size: 7px;
-}
-.inventory-packet .packet-title {
-  font-size: 12px;
-}
-.inventory-packet .packet-art .sprite {
-  width: 140px;
-  height: 140px;
-}
-.inventory-packet .packet-bottom {
-  font-size: 6px;
-}
 .seed-inventory .download-actions {
   flex-direction: column;
   align-items: stretch;
@@ -121,86 +108,6 @@
 }
 .small-link {
   font-size: 11px;
-}
-.greenhouse-window {
-  height: 395px;
-  border: 8px solid #66506e;
-  outline: 3px solid var(--ink);
-  background: #746b9c url('../assets/moonlit-nursery.png') 60% center/auto 100%
-    no-repeat;
-  image-rendering: pixelated;
-  position: relative;
-  overflow: hidden;
-  border-radius: 130px 130px 0 0;
-  box-shadow: inset 0 0 0 3px #352735;
-}
-.window-cross {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  bottom: 0;
-  width: 7px;
-  background: #66506e;
-  box-shadow: 2px 0 0 #352735;
-}
-.window-cross::after {
-  content: '';
-  position: absolute;
-  top: 43%;
-  left: -300px;
-  width: 700px;
-  height: 7px;
-  background: #66506e;
-  border-bottom: 2px solid #352735;
-}
-.window-label {
-  position: absolute;
-  top: 70px;
-  left: 50%;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  background: var(--paper);
-  padding: 7px 10px;
-  border: 2px solid var(--ink);
-  font: 8px/1.8 var(--pixel);
-}
-.growth-pot {
-  position: absolute;
-  left: 50%;
-  bottom: 28px;
-  transform: translateX(-50%);
-  z-index: 1;
-}
-.growth-pot .sprite {
-  width: 230px;
-  height: 230px;
-}
-.soil-bed {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 60px;
-  background: #785042;
-  border-top: 8px solid #b78760;
-}
-.water-action {
-  position: absolute;
-  right: 5px;
-  bottom: 14px;
-  z-index: 2;
-  border: 0;
-  background: var(--paper);
-  box-shadow: 3px 3px 0 var(--ink);
-  padding: 2px 5px;
-}
-.water-action .sprite {
-  width: 55px;
-  height: 55px;
-  display: block;
-}
-.water-action > span:last-child {
-  font: 9px/1.7 var(--body);
 }
 .growth-dialogue {
   margin-top: 20px;
@@ -311,7 +218,7 @@
   white-space: nowrap;
   font-size: 12px;
 }
-.library-tabs button[aria-selected='true'] {
+.library-tabs button[aria-selected="true"] {
   background: var(--paper);
   box-shadow: 3px 3px 0 var(--line);
 }
@@ -409,9 +316,6 @@
   .greenhouse-bed {
     grid-row: 2;
   }
-  .greenhouse-window {
-    height: 355px;
-  }
   .personality-panel {
     grid-column: auto;
   }
@@ -420,10 +324,6 @@
   }
   .growth-dialogue h2 {
     font-size: 19px;
-  }
-  .growth-pot .sprite {
-    width: 210px;
-    height: 210px;
   }
   .window-label {
     font-size: 7px;
