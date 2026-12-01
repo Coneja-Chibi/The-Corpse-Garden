@@ -73,6 +73,29 @@ test("switch previews show the source's resulting instructions and follow curren
   assert.match(model.preview("mq_anchor_on"), /\[random choice:/);
 });
 
+test("the full preview follows selected switches and prompt order without empty macro blocks", async () => {
+  const model = await fixture(), before = model.export();
+  const blocks = model.resolvedPreview();
+  assert.ok(blocks.length > 10);
+  assert.ok(blocks.every((block) => block.text.trim()));
+  assert.ok(!blocks.some((block) => /Initialize variables|README/.test(block.name)));
+  assert.ok(!blocks.map((block) => block.text).join("\n").includes("{{"));
+  assert.match(blocks.find((block) => block.id === "mq_board_resolver").text, /The Patient/);
+  assert.doesNotMatch(blocks.find((block) => block.id === "mq_board_resolver").text, /The Naturalist/);
+  assert.deepEqual(model.export(), before);
+  model.set("mq_board_patient", false);
+  model.set("mq_board_naturalist", true);
+  model.set("psd_echo", false);
+  model.set("genre_cozy", true);
+  const changed = model.resolvedPreview();
+  assert.ok(!changed.some((block) => block.id === "psd_echo"));
+  assert.match(changed.find((block) => block.id === "mq_genre_resolver").text, /Cozy/);
+  assert.doesNotMatch(changed.find(block => block.id === "mq_board_resolver").text, /The Patient/);
+  assert.match(changed.find(block => block.id === "mq_board_resolver").text, /The Naturalist/);
+  model.reset();
+  assert.deepEqual(model.resolvedPreview(), blocks);
+});
+
 test("preview parsing is bounded, rejects unsupported behavior and keeps markup as data", async () => {
   const variables = new Map();
   assert.equal(
@@ -90,6 +113,7 @@ test("preview parsing is bounded, rejects unsupported behavior and keeps markup 
   assert.throws(() => resolvePrompt("{{execute::alert(1)}}"), /Unsupported/);
   assert.throws(() => resolvePrompt("{{if .x}}unclosed"), /Unclosed/);
   assert.throws(() => resolvePrompt("x".repeat(200001)), /too large/);
+  assert.throws(() => resolvePrompt("{{getvar::x}}{{getvar::x}}", new Map([["x", "a".repeat(100001)]])), /too large/);
   const model = await fixture(),
     group = model.steps[0].groups[0];
   const option = { ...group.options[0], explanation: "<script>bad()</script>" };

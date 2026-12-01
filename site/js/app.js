@@ -48,13 +48,11 @@ function render() {
   else if (route.type === "plant") {
     if (!customizations.has(preset.id)) customizations.set(preset.id, {});
     main.innerHTML = greenhouse(preset, boardDisplay(preset));
-    mountCustomizer(
-      main,
-      preset,
-      customizations.get(preset.id),
-      controller.signal,
-    );
-    createLibrary(main, preset, { signal: controller.signal, modal });
+    const state = customizations.get(preset.id);
+    const library = createLibrary(main, preset, {
+      signal: controller.signal, modal, customization: state,
+    });
+    mountCustomizer(main, preset, state, controller.signal, library.refreshChoices);
   } else main.innerHTML = noticeMarkup("This plot is unmarked.");
   current = route;
   document.title =

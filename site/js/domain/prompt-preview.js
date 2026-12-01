@@ -34,9 +34,13 @@ export function resolvePrompt(text, variables = new Map(), depth = 0) {
   const stack = [];
   let output = "",
     active = true;
+  const append = (value) => {
+    if (output.length + value.length > 200000) throw Error("Resolved preview is too large.");
+    output += value;
+  };
   for (const token of tokens(text)) {
     if (token.text !== undefined) {
-      if (active) output += token.text;
+      if (active) append(token.text);
       continue;
     }
     const macro = token.macro;
@@ -46,10 +50,11 @@ export function resolvePrompt(text, variables = new Map(), depth = 0) {
       if (expression.startsWith("{{") && expression.endsWith("}}"))
         expression = expression.slice(2, -2).trim();
       const match = /^\.([a-zA-Z0-9_]+)(?:\s*==\s*([^{}]+))?$/.exec(expression);
-      if (!match) throw Error(`Unsupported preview condition: ${expression}`);
-      const value = variables.get(match[1]) || "";
+      if (!match && !["personality", "scenario", "mesExamples"].includes(expression))
+        throw Error(`Unsupported preview condition: ${expression}`);
+      const value = match ? variables.get(match[1]) || "" : "";
       const condition =
-        match[2] === undefined ? Boolean(value) : value === match[2].trim();
+        !match || match[2] === undefined ? Boolean(value) : value === match[2].trim();
       stack.push({ parent: active, condition, alternate: false });
       active = active && condition;
       continue;
@@ -69,8 +74,9 @@ export function resolvePrompt(text, variables = new Map(), depth = 0) {
     }
     if (!active) continue;
     if (macro === "trim") continue;
+    if (["description", "persona", "personality", "scenario", "mesExamples"].includes(macro)) continue;
     if (macro === "user" || macro === "char") {
-      output += macro === "user" ? "[player name]" : "[character name]";
+      append(macro === "user" ? "[player name]" : "[character name]");
       continue;
     }
     const [command, key, ...parts] = macro.split("::");
@@ -83,18 +89,34 @@ export function resolvePrompt(text, variables = new Map(), depth = 0) {
       continue;
     }
     if (command === "getvar" && key && !parts.length) {
-      output += variables.get(key) || "";
+      append(variables.get(key) || "");
       continue;
     }
     if (command === "random" && key) {
       const choices = [key, ...parts];
-      output += `[random choice: ${choices.slice(0, 4).join(" / ")}${choices.length > 4 ? ` / ${choices.length - 4} more` : ""}]`;
+      append(`[random choice: ${choices.slice(0, 4).join(" / ")}${choices.length > 4 ? ` / ${choices.length - 4} more` : ""}]`);
       continue;
     }
     throw Error(`Unsupported preview macro: ${command}`);
   }
   if (stack.length) throw Error("Unclosed preview condition.");
   return output.trim();
+}
+
+export function resolvedPresetPreview(prompts, selected) {
+  if (prompts.length > 2000) throw Error("Too many preview blocks.");
+  const variables = new Map(), blocks = [];
+  let inputLength = 0, outputLength = 0;
+  for (const prompt of prompts) {
+    if (!selected(prompt.id)) continue;
+    inputLength += prompt.content.length;
+    if (inputLength > 200000) throw Error("Prompt preview is too large.");
+    const text = resolvePrompt(prompt.content, variables);
+    outputLength += text.length;
+    if (outputLength > 200000) throw Error("Resolved preview is too large.");
+    if (text) blocks.push({ id: prompt.id, name: prompt.name, section: prompt.section, text });
+  }
+  return blocks;
 }
 
 export function optionPromptPreview(prompts, option, selected) {

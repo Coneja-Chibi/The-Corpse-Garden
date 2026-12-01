@@ -1,5 +1,5 @@
 import { toggleMind } from "./board.js";
-import { optionPromptPreview } from "./prompt-preview.js";
+import { optionPromptPreview, resolvedPresetPreview } from "./prompt-preview.js";
 
 const editableSections = new Set([
   "Core Controls",
@@ -85,30 +85,39 @@ export function createCustomization(source, prompts) {
         explanation: prompt.explanation,
       });
   }
-  const steps = [...sections].map(([title, groups], sectionIndex) => ({
-    title,
-    groups: [...groups].map(([label, options], groupIndex) => {
+  const steps = [...sections].flatMap(([section, groups], sectionIndex) =>
+    [...groups].map(([label, options], groupIndex) => {
+      const heading = prompts.find((prompt) =>
+        prompt.section === section && (label === "Options"
+          ? prompt.kind === "section"
+          : prompt.kind === "group" && prompt.group === label));
+      if (typeof heading?.introduction !== "string" ||
+          heading.introduction.length < 60)
+        throw Error(`A category explanation is missing for ${label === "Options" ? section : label}.`);
       const personalities = options.every((option) =>
         /^mq_board_(?!disp_)/.test(option.id),
       );
       const single =
-        title === "Content Settings" ||
-        (title === "The Board" && !personalities) ||
-        (title === "Writing Parameters" && label !== "Optional Anchor");
+        section === "Content Settings" ||
+        (section === "The Board" && !personalities) ||
+        (section === "Writing Parameters" && label !== "Optional Anchor");
       return {
-        id: `group-${sectionIndex}-${groupIndex}`,
-        label,
-        options,
-        mode:
-          title === "The Board" && personalities
-            ? "three"
-            : single
-              ? "single"
-              : "multiple",
-        required: title === "The Board",
+        section,
+        title: label === "Options" ? section : label,
+        introduction: heading.introduction,
+        groups: [{
+          id: `group-${sectionIndex}-${groupIndex}`,
+          label,
+          options,
+          mode: section === "The Board" && personalities
+            ? "three" : single ? "single" : "multiple",
+          required: section === "The Board",
+        }],
       };
     }),
-  }));
+  );
+  const byId = new Map(prompts.map(prompt => [prompt.id, prompt]));
+  const orderedPrompts = order.map(item => byId.get(item.identifier));
   const editable = new Set(
     steps.flatMap((step) =>
       step.groups.flatMap((group) => group.options.map((option) => option.id)),
@@ -120,7 +129,9 @@ export function createCustomization(source, prompts) {
       .find((group) => group.options.some((option) => option.id === id));
   const model = {
     steps,
+    prompts,
     selected: (id) => enabled.get(id) === true,
+    resolvedPreview: () => resolvedPresetPreview(orderedPrompts, model.selected),
     preview(id) {
       const group = findGroup(id),
         option = group?.options.find((item) => item.id === id);

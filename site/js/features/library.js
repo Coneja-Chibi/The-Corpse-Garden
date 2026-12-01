@@ -1,10 +1,13 @@
+import { loadCustomization } from "./customization-source.js";
+import { resolvedPreview } from "../components/resolved-preview.js";
 import { escapeHtml as h } from '../domain/html.js';
 import { ingredientList, ingredientDetail } from '../components/packet.js';
 
-export function createLibrary(root, preset, { signal, modal }) {
+export function createLibrary(root, preset, { signal, modal, customization }) {
   const panel = root.querySelector('#library-panel');
   let selected = 'ingredients',
     prompts = null,
+    sourceMode = 'resolved',
     query = '',
     limit = 25,
     galleryIndex = 0;
@@ -44,26 +47,12 @@ export function createLibrary(root, preset, { signal, modal }) {
     panel.innerHTML =
       '<div class="panel"><p role="status">Opening the prompt library...</p></div>';
     try {
-      if (!prompts) {
-        const response = await fetch(preset.sourceUrl, { signal });
-        if (!response.ok) throw Error('Could not fetch prompt blocks');
-        const data = await response.json();
-        if (
-          !Array.isArray(data) ||
-          data.length !== preset.promptCount ||
-          data.some(
-            (p) =>
-              typeof p.name !== 'string' ||
-              typeof p.content !== 'string' ||
-              typeof p.section !== 'string' ||
-              typeof p.enabled !== 'boolean',
-          )
-        )
-          throw Error('Invalid prompt library');
-        prompts = data;
-      }
+      const model = await loadCustomization(preset, customization, signal);
+      prompts = model.prompts;
       if (signal.aborted || selected !== 'source') return;
-      panel.innerHTML = `<div class="panel source-library"><label for="prompt-search">Find a prompt, instruction, or macro</label><input type="search" id="prompt-search" placeholder="Try secrets, pacing, or a genre..." autocomplete="off"><p id="source-count" class="fine" role="status"></p><p class="fine">Read-only source. Enabled states reflect the downloaded preset, not the Board preview above.</p><div id="prompt-results"></div><button class="pixel-button" data-more-prompts>Show 25 more</button></div>`;
+      panel.innerHTML = `<article class="panel source-library"><div class="preview-modes" role="group" aria-label="Preset view"><button class="pixel-button" data-source-mode="resolved" aria-controls="resolved-view">Resolved prompt</button><button class="pixel-button" data-source-mode="original" aria-controls="original-view">Original blocks</button></div><div id="resolved-view"><h3>Resolved prompt</h3><p class="fine">These instructions follow your current setup choices. Your chat app adds character, persona and conversation context. Names and random choices are shown as labels.</p><div data-resolved-preview></div></div><div id="original-view"><h3>Original blocks</h3><p class="fine">Read-only source. Enabled states here reflect the original download.</p><label for="prompt-search">Find an original prompt block</label><input type="search" id="prompt-search" placeholder="Try secrets, pacing, or a genre..." autocomplete="off"><p id="source-count" class="fine" role="status"></p><div id="prompt-results"></div><button class="pixel-button" data-more-prompts>Show 25 more</button></div></article>`;
+      switchSourceMode();
+      refreshChoices();
       panel.querySelector('#prompt-search').value = query;
       showPrompts();
     } catch (error) {
@@ -71,6 +60,21 @@ export function createLibrary(root, preset, { signal, modal }) {
       if (selected === 'source')
         panel.innerHTML =
           '<div class="panel"><p>The prompt library could not load.</p><button data-library-retry class="pixel-button">Try again</button></div>';
+    }
+  }
+  function switchSourceMode() {
+    for (const button of panel.querySelectorAll('[data-source-mode]'))
+      button.setAttribute('aria-pressed', String(button.dataset.sourceMode === sourceMode));
+    panel.querySelector('#resolved-view').hidden = sourceMode !== 'resolved';
+    panel.querySelector('#original-view').hidden = sourceMode !== 'original';
+  }
+  function refreshChoices() {
+    const target = panel.querySelector('[data-resolved-preview]');
+    if (!target || !customization.model || signal.aborted) return;
+    try {
+      target.innerHTML = resolvedPreview(customization.model.resolvedPreview());
+    } catch {
+      target.textContent = 'This selection could not be resolved for preview. Choose Original blocks to inspect the source.';
     }
   }
   function select(tab) {
@@ -94,6 +98,12 @@ export function createLibrary(root, preset, { signal, modal }) {
       const tab = event.target.closest('[data-library-tab]');
       if (tab) {
         select(tab.dataset.libraryTab);
+        return;
+      }
+      const mode = event.target.closest('[data-source-mode]');
+      if (mode) {
+        sourceMode = mode.dataset.sourceMode;
+        switchSourceMode();
         return;
       }
       const ingredient = event.target.closest('[data-ingredient]');
@@ -161,4 +171,5 @@ export function createLibrary(root, preset, { signal, modal }) {
     { signal },
   );
   select('ingredients');
+  return { refreshChoices };
 }

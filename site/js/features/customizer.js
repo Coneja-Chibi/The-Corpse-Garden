@@ -1,37 +1,8 @@
-import { createCustomization } from "../domain/customization.js";
+import { loadCustomization } from "./customization-source.js";
 import { customizerView } from "../components/customizer.js";
 import { boardDisplay } from "../domain/board.js";
 
-const MAX_BYTES = 2 * 1024 * 1024;
-async function readFile(url, signal) {
-  const response = await fetch(url, { signal });
-  if (
-    !response.ok ||
-    Number(response.headers.get("content-length")) > MAX_BYTES
-  )
-    throw Error("The preset could not be loaded. Please try again.");
-  const reader = response.body.getReader(),
-    chunks = [];
-  let length = 0;
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    length += value.byteLength;
-    if (length > MAX_BYTES) {
-      await reader.cancel();
-      throw Error("The preset exceeds the supported size.");
-    }
-    chunks.push(value);
-  }
-  const data = new Uint8Array(length);
-  let offset = 0;
-  for (const chunk of chunks) {
-    data.set(chunk, offset);
-    offset += chunk.byteLength;
-  }
-  return data.buffer;
-}
-export function mountCustomizer(root, preset, state, signal) {
+export function mountCustomizer(root, preset, state, signal, onChange = () => {}) {
   const panel = root.querySelector("[data-customizer]");
   const revision = (state.revision = (state.revision || 0) + 1);
   const current = () => !signal.aborted && state.revision === revision;
@@ -48,6 +19,7 @@ export function mountCustomizer(root, preset, state, signal) {
     panel.dataset.active = state.active ? "true" : "false";
     panel.innerHTML = customizerView(state);
     sync();
+    onChange();
   };
   const focusStep = () => {
     panel
@@ -68,25 +40,8 @@ export function mountCustomizer(root, preset, state, signal) {
     loading = true;
     draw();
     try {
-      const [sourceBytes, metadataBytes] = await Promise.all([
-        readFile(preset.downloads.preset.url, signal),
-        readFile(preset.sourceUrl, signal),
-      ]);
-      const digest = await crypto.subtle.digest("SHA-256", sourceBytes);
-      const hash = [...new Uint8Array(digest)]
-        .map((byte) => byte.toString(16).padStart(2, "0"))
-        .join("");
-      if (hash !== preset.downloads.preset.sha256)
-        throw Error(
-          "The preset changed while loading. Refresh before customizing.",
-        );
-      const model = createCustomization(
-        JSON.parse(new TextDecoder().decode(sourceBytes)),
-        JSON.parse(new TextDecoder().decode(metadataBytes)),
-      );
+      await loadCustomization(preset, state, signal);
       if (!current()) return;
-      state.model = model;
-      state.index = 0;
       draw();
       focusStep();
     } catch (error) {

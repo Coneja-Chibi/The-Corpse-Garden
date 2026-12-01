@@ -29,3 +29,11 @@ Some shall will thrive. Some will return to the grave. I just be tryin stuff. (T
 
 - [Exquisite Corpse - Egregore.json](<Exquisite Corpse - Egregore.json>)
 - [Egregore RegEx.json](<Egregore RegEx.json>)
+
+## Website preview and setup
+
+The packet customizer presents one source category per page, with a short guide for each. Category guides live in `content/setup-introductions.mjs`; individual option explanations live in `content/option-explanations.mjs`.
+
+Preset preview offers **Resolved prompt** and **Original blocks** views. The resolved view uses the current setup selections and the preset's prompt order, omitting empty macro blocks. It formats instructions for reading, including labeled Board profiles. Chat context is supplied by the chat app; player names, character names and random choices remain labeled placeholders. Original blocks show the unchanged source and its original enabled states. Downloaded customizations change only editable prompt switches.
+
+Run `npm run check` to test and build the site, then `npm run preview` to view the build locally.

@@ -21,7 +21,7 @@ test("actual source categories drive setup and unchanged defaults round-trip sem
   const { source, prompts } = await fixture();
   const model = createCustomization(source, prompts);
   assert.deepEqual(
-    model.steps.map((step) => step.title),
+    [...new Set(model.steps.map((step) => step.section))],
     [
       "Core Controls",
       "The Board",
@@ -32,11 +32,13 @@ test("actual source categories drive setup and unchanged defaults round-trip sem
       "Content Settings",
     ],
   );
-  assert.equal(
-    model.steps.find((step) => step.title === "PSD Writing Competencies").groups
-      .length,
-    8,
-  );
+  assert.equal(model.steps.length, 19);
+  assert.ok(model.steps.every((step) => step.groups.length === 1));
+  assert.ok(model.steps.every((step) => step.introduction.length >= 60));
+  assert.deepEqual(model.steps.filter((step) => step.section === "PSD Writing Competencies").map((step) => step.title), [
+    "Continuity & Outcomes", "World & Character", "Ensemble & Creative Direction", "Semantic Collision",
+    "Turn & Agency", "Prose & Craft", "Dialogue & Voice", "Evaluation & Meta",
+  ]);
   assert.deepEqual(model.export(), source);
 });
 test("custom export changes only selected order flags and preserves all source fields", async () => {
