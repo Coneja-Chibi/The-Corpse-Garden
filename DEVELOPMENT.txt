@@ -86,8 +86,10 @@ its existing compact, icon-only inventory on mobile.
 SETUP OPTION CARDS
 content/option-explanations.mjs owns the plain-language summaries for all 120
 editable options. The build attaches these to source-derived prompt metadata;
-missing descriptions fail model validation. Active setup expands into a full
-width card layout, with a separate resolved-prompt disclosure on each card.
+missing descriptions fail model validation. Active setup stays in the third
+desktop column beside the window, with a separate resolved-prompt disclosure
+on each card. Long option groups scroll inside that column. The existing
+tablet and mobile stacking rules remain owned by greenhouse.css.
 Card selection uses native checkboxes/radios and shows textual selection state.
 domain/prompt-preview.js resolves the preset's supported value macros and
 conditional blocks as data. It never evaluates scripts or changes the export.

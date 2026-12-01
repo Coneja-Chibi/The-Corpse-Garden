@@ -10,18 +10,14 @@
   margin: 18px 0;
 }
 .customizer-options {
+  max-height: min(70vh, 760px);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
   margin: 20px -6px 0;
   padding: 6px;
 }
 [data-customizer][data-active="true"] {
-  grid-column: 1 / -1;
   container-type: inline-size;
-}
-.greenhouse-grid:has([data-active="true"]) {
-  grid-template-columns: 0.8fr 2.35fr;
-}
-.greenhouse-grid:has([data-active="true"]) .seed-inventory {
-  grid-row: auto;
 }
 .option-grid {
   display: grid;
@@ -53,6 +49,10 @@
 .option-copy,
 .option-explanation {
   display: block;
+}
+.option-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .option-heading {
   display: flex;
@@ -87,9 +87,6 @@
   }
 }
 @media (max-width: 700px) {
-  .greenhouse-grid:has([data-active="true"]) {
-    grid-template-columns: 1fr;
-  }
   .option-choice {
     padding: 14px;
   }
