@@ -3,25 +3,6 @@
   background-image: var(--greenhouse-glazing), url("../assets/greenhouse-glass.png");
   background-size: var(--greenhouse-pane-width) var(--greenhouse-pane-height), var(--greenhouse-pane-width) var(--greenhouse-pane-height), 840px 840px;
 }
-.garden-breadcrumb {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  padding: 17px var(--space);
-  border-bottom: 2px solid #b7a0b7;
-  background: #e6d9e5;
-  font-size: 12px;
-}
-.garden-breadcrumb a {
-  min-height: 30px;
-  display: inline-flex;
-  align-items: center;
-}
-.garden-breadcrumb > span {
-  font-size: 10px;
-  color: var(--muted);
-}
 .greenhouse-heading {
   display: flex;
   align-items: center;
@@ -263,20 +244,8 @@
   .greenhouse-heading > p {
     margin-left: auto;
   }
-  .garden-breadcrumb > span {
-    display: none;
-  }
 }
 @media (max-width: 700px) {
-  .garden-breadcrumb {
-    padding: 14px 20px;
-    font-size: 11px;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .garden-breadcrumb > a:last-child {
-    font-size: 10px;
-  }
   .greenhouse-heading {
     padding: 24px 20px;
   }
