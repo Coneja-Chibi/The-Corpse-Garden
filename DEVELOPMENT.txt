@@ -1,0 +1,46 @@
+THE CORPSE GARDEN
+
+Requires Node 22 or later. No package installation is needed.
+
+npm run check    Run domain/source checks, then build the static site.
+npm run preview  Serve the built dist/ directory at http://127.0.0.1:8770/.
+
+SOURCE OWNERS
+The repository-root preset and regex JSON files are the download authority.
+content/presets.mjs owns editorial descriptions and gallery selections.
+scripts/catalogue.mjs derives prompt counts, options, enabled states and hashes.
+scripts/build-site.mjs copies original downloads and generates data into dist/.
+site/js/domain contains pure Board-selection, routing and text-escaping rules.
+site/js/views owns page composition; components owns reusable markup.
+site/js/features owns the Board preview, prompt/gallery library and image modal.
+site/js/app.js owns navigation and aborts view-specific async work on departure.
+site/styles is split into tokens, shared controls, garden, greenhouse and content.
+
+Imported prompt and regex contents are data, never executable scripts.
+The searchable prompt library uses textContent for raw instructions.
+The browser Board controls are a preview and do not rewrite downloaded files.
+Preview choices are stored only in sessionStorage when storage is available.
+Original disabled regex states are preserved. No frontend compatibility is
+claimed merely because the source JSON can be imported.
+
+dist/ is generated and ignored on the source branch. GitHub Pages is configured
+to deploy the built artifact through .github/workflows/pages.yml.
+The original five design concepts are separate, outside this repository, at
+C:/Users/chiev/Documents/Exquisite-Corpse-Garden-20261130/.
+
+ART
+Original generated backgrounds and the transparent sprite atlas are in
+site/assets/. Their generation prompts are recorded alongside them.
+Press Start 2P and IBM Plex Mono are bundled with their OFL license texts.
+Existing Egregore/gallery/ screenshots remain unchanged source examples.
+
+LOCAL VERIFICATION
+Five Node checks cover actual source derivation, malformed sources, safe slugs,
+Board limits, restored selections, route traversal rejection and HTML escaping.
+The built site was also exercised through Playwright at 1440px and 390px:
+garden-to-greenhouse keyboard navigation, focus restoration, Board and
+disposition choices, reset defaults, all ingredient/gallery/source/notes tabs,
+gallery expansion and Escape, source search, guide anchors, field notes,
+download-byte identity, missing routes, reduced motion and no page overflow.
+The browser run reported no JavaScript or CSP errors.
+Local screenshots and the full report are in ignored artifacts/.

@@ -1,0 +1,25 @@
+{
+  "generator": "Built-in image_gen",
+  "style": "Original cozy macabre farming-game pixel art",
+  "assets": [
+    {
+      "file": "assets/moonlit-nursery.png",
+      "prompt": "Create a wide landscape pixel-art background asset for an original cozy-macabre gardening videogame website called Exquisite Corpse. Strict authentic hand-placed 16-bit pixel art, Stardew-Valley-like cozy farming-game sensibility but entirely original assets. Flat orthographic side-on diorama, no perspective distortion. A tiny moonlit cemetery nursery at dusk: lavender-blue sky with a cream crescent moon, crooked dark plum trees at far edges, small friendly rounded gravestones, clumps of blush-pink and dusty teal flowers, mushrooms, low moss-covered stone wall and dark soil foreground. Inviting, whimsical, gentle gothic, no gore, no horror faces. Muted mauve, sage, warm parchment, deep aubergine, dusk blue; tiny golden firefly pixels. Lots of calm negative space through middle for UI overlays; detailed scenery frames bottom and edges. Crisp visible square pixels, limited palette, nearest-neighbor visual, no gradients, no antialiasing, no blur, no text, no lettering, no UI, no logos. Very wide 3:1 composition. This will be used as an actual website background."
+    },
+    {
+      "file": "assets/garden-sprites.png",
+      "prompt": "Production sprite atlas for an original cozy macabre gardening game website. Transparent background. Wide image exactly 2:1 aspect ratio, arranged as EXACTLY FOUR COLUMNS and TWO ROWS of equally sized square cells, eight isolated sprites total, one centered in each cell, generous transparent margin at least 12% inside each cell, no content crossing cell edges. Original hand-placed crisp 16-bit pixel art inspired by cozy farming games, chunky readable pixel clusters and dark plum outlines, limited dusk-lavender, dusty-rose, warm-cream, moss-sage, wine-brown palette. NO text, NO lettering, NO numbers, NO labels, NO grid lines. Row1 cell1: an adorable strange blooming lavender flower with three little eye-shaped gold centers, curled stem and sage leaves in terracotta pot. Row1 cell2: same plant as a tiny closed rose-lavender bud in terracotta pot. Row1 cell3: same plant as a small sprout with two leaves in terracotta pot. Row1 cell4: vintage cream paper seed envelope with pink folded top and a simple purple flower botanical illustration, blank broad title area. Row2 cell1: small rounded friendly mossy gravestone with engraved flower pictogram, no words. Row2 cell2: blush metal watering can. Row2 cell3: tiny amber-glowing lantern with dark plum frame. Row2 cell4: small pile of pale seeds next to lavender gardening gloves. All eight sprites entirely separate on true transparent alpha. Flat frontal sprites suitable for CSS sprite-sheet selection, consistent size and pixel density, no antialiasing, no blur, no rendered background, no gradients. Not a screenshot or UI mockup.",
+      "layout": "4 columns x 2 rows, transparent; CSS uses original atlas without image edits"
+    },
+    {
+      "file": "assets/potting-shed.png",
+      "prompt": "A wide pixel-art background asset for an original cozy macabre gardening videogame: the inside of a tiny moonlit potting shed, front-facing flat side-on view. Exactly 2:1 wide composition. Hand-placed chunky 16-bit pixels, no antialiasing or blur. A warm wooden potting bench extends across bottom third, two shelves on back wall display a few blank cream seed envelopes, little ceramic pots, amber lanterns, dried lavender and harmless curious flowers. Large arched window at center-right shows lavender night and crescent moon; sage climbing vines around the wooden window frame. Left half wall and center bench top kept relatively uncluttered so website HTML can overlay seed packet UI and readable content. Cute, peaceful, lightly gothic, a few tiny friendly gravestone-shaped plant markers, no gore. Palette deep aubergine outlines, muted warm walnut, dusty mauve, buttercream, moss-sage and soft apricot lamp light. Original cozy farming-game scene, game environment art not UI, NO text, NO logos, NO lettering, NO numbers, NO watermark. Pixel clusters should remain obviously square at normal display size."
+    }
+  ],
+  "referenceCode": "C:/Users/chiev/Documents/HopThorne/Pages (source inspected; Claude wireframes not read)",
+  "sourceFiles": [
+    "downloads/Egregore.json",
+    "downloads/Egregore-RegEx.json"
+  ],
+  "publication": "Local design prototypes; not published"
+}
