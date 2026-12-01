@@ -1,0 +1,14 @@
+{
+  "generator": "Built-in image_gen",
+  "assets": [
+    {
+      "file": "board-seals.png",
+      "prompt": "ONE sprite sheet asset for twelve cozy fantasy calling-card seals. Transparent background. EXACT REGULAR GRID 4 columns by 3 rows, equal square cells, each isolated seal centered within its cell with generous transparent padding; no elements crossing cells. Each emblem is a small crisp chunky 16-bit pixel-art wax seal with dark plum outline, dusty pastel colors, soft antique brass accents, readable at 28px. Row1 left to right: lavender hourglass (Patient), burgundy balance scales (Adversary), dusty pink jester mask (Absurdist), sage leaf and mushroom (Naturalist). Row2: rose heart with ribbon (Romantic), muted brass gear (Machinist), violet broken star (Heretic), indigo closed book (Archivist). Row3: moss green antique key (Opportunist), plum black rose (Fatalist), mauve keyhole with eye (Voyeur), warm peach two clasped hands (Humanist). Exactly twelve emblems, uniform pixel scale, charming witch's village stationer style matching a cozy moonlit garden game. No words, letters, numbers, labels, cards, scenery, sheet background, dividing lines or checkerboard. True transparent alpha everywhere outside each seal."
+    },
+    {
+      "file": "calling-card-paper.png",
+      "prompt": "ONE blank cozy fantasy business card paper asset, horizontal landscape 2:1 rectangle, front-facing flat. Crisp chunky 16-bit farming-game pixel art, dark plum stepped 2px outline, pale warm cream parchment, subtle lavender double line border, tiny brass corner studs, a restrained rose-and-sage leaf ornament only in bottom-left corner. Entire central 86 percent completely clean flat opaque light cream paper for live HTML text; no texture noise. Small equal transparent exterior margin 2 percent. Sturdy elegant stationery from a whimsical moonlit village, sophisticated and cute, not a scroll or ornate bulky frame. True transparent background outside rectangular silhouette. No printed words, lettering, numbers, icons, wax seals, illustration window, perspective, tilt, giant ribbon, shadows outside silhouette or backdrop. Must look good at 360x180 px with text added by code.",
+      "edit": "Edit the blank fantasy business card just generated. Keep its exact outer rectangular silhouette, pixel border, brass corner studs, little bottom-left rose and transparent exterior. Replace the entire interior area within the lavender inner border with completely uniform opaque very pale cream #fff6e4. Remove ALL gray staining, shadows, gradients, translucent patches, grain, texture noise and cloudy center. The whole writing area must be clean flat light cream. No text or icons added. Keep crisp pixel borders and corners. This is a UI paper asset, not realistic distressed paper."
+    }
+  ]
+}

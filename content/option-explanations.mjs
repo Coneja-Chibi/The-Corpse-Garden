@@ -5,29 +5,29 @@ export default {
   mq_ooc_scoring:
     "Lets you give writing feedback with an out-of-character score such as (OOC: +++) or (OOC: --). The AI should adjust its next replies without discussing the score inside the story.",
   mq_board_patient:
-    "Favors slow-building tension, small changes and answers that arrive when they are earned. Its risk is delaying a payoff for too long.",
+    "Builds tension through small changes and withheld answers. Lets discoveries arrive when earned, without delaying them forever.",
   mq_board_adversary:
-    "Looks for believable disagreement, competing interests and inconvenient facts. It challenges easy wins without making every character hostile.",
+    "Brings credible disagreement and competing interests. Challenges convenient outcomes without making everyone hostile.",
   mq_board_absurdist:
-    "Finds humor in mismatched priorities and ridiculous everyday obligations. Serious consequences should still matter, even when the situation is funny.",
+    "Finds humor in mismatched priorities and ridiculous obligations. Keeps the characters' serious stakes intact.",
   mq_board_naturalist:
-    "Grounds characters in ordinary needs, tiredness, errands and practical problems. It keeps people imperfect without ruling out wonder.",
+    "Grounds people in errands, tiredness and practical needs. Lets imperfect everyday life coexist with wonder.",
   mq_board_romantic:
-    "Builds desire through shared history, vulnerability and imperfect timing. Attraction can be one-sided, and ordinary friendship remains possible.",
+    "Builds desire through history, vulnerability and imperfect timing. Keeps one-sided attraction and ordinary friendship possible.",
   mq_board_machinist:
-    "Pays attention to rules, resources, distance and costs. Solutions should follow the world's logic while still leaving room for human mistakes and feelings.",
+    "Tracks rules, resources and costs. Requires logical solutions while leaving room for mistakes and feelings.",
   mq_board_heretic:
-    "Looks for surprising developments that still make sense. It questions familiar story patterns without forcing a twist just to be different.",
+    "Finds surprising developments that still make sense. Questions familiar patterns without forcing a twist.",
   mq_board_archivist:
-    "Remembers old promises, objects and unfinished threads, and brings them back when relevant. It should avoid turning every scene into a recap.",
+    "Remembers old promises, objects and unfinished threads. Brings them back when relevant, without constant recaps.",
   mq_board_opportunist:
-    "Finds useful openings in small encounters, spare resources and overlooked details. It adds a fresh possibility rather than piling on endless hooks.",
+    "Finds fresh openings in encounters and overlooked details. Adds one useful possibility rather than endless hooks.",
   mq_board_fatalist:
-    "Lets decisions have lasting consequences, including painful ones. It should preserve believable alternatives instead of forcing tragedy.",
+    "Lets decisions have lasting consequences. Allows painful outcomes without forcing tragedy or removing believable alternatives.",
   mq_board_voyeur:
-    "Focuses on private lives, incomplete glimpses and unequal knowledge. People can keep secrets, miss events or go unnoticed.",
+    "Explores private lives and incomplete glimpses. Lets people keep secrets, miss events and go unnoticed.",
   mq_board_humanist:
-    "Treats people as a mix of kindness, failures and competing duties. Warmth is possible, but forgiveness and agreement should still be earned.",
+    "Makes room for kindness, failures and competing duties. Allows warmth while keeping forgiveness and agreement earned.",
   mq_board_disp_antagonistic:
     "Asks the Board to challenge your story expectations with believable complications. This changes its creative approach, not whether your character automatically loses.",
   mq_board_disp_suspicious:

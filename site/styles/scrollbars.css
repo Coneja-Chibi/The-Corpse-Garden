@@ -1,0 +1,26 @@
+.customizer-options,
+.customizer-source pre {
+  scrollbar-color: var(--line) var(--paper-shade);
+}
+@supports selector(::-webkit-scrollbar) {
+  .customizer-options,
+  .customizer-source pre {
+    scrollbar-color: auto;
+  }
+  .customizer-options::-webkit-scrollbar,
+  .customizer-source pre::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  .customizer-options::-webkit-scrollbar-track,
+  .customizer-source pre::-webkit-scrollbar-track {
+    background: var(--paper-shade);
+    border: 2px solid var(--line);
+  }
+  .customizer-options::-webkit-scrollbar-thumb,
+  .customizer-source pre::-webkit-scrollbar-thumb {
+    background: var(--lavender);
+    border: 2px solid var(--line);
+    box-shadow: inset 2px 2px 0 var(--cream);
+  }
+}

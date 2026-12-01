@@ -1,0 +1,132 @@
+.calling-card {
+  --calling-accent: #76567e;
+  position: relative;
+  min-width: 0;
+  background: var(--cream) url("../assets/calling-card-paper.png") center / 100%
+    100% no-repeat;
+  border: 0;
+  padding: 5px;
+  filter: drop-shadow(2px 3px 0 #60435844);
+}
+.calling-card:has(input:checked) {
+  box-shadow: inset 0 0 0 2px var(--calling-accent);
+}
+.calling-card .option-choice {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 18px;
+  align-items: start;
+  gap: 8px;
+  padding: 28px 20px 5px 18px;
+  cursor: pointer;
+}
+.calling-card input {
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: var(--calling-accent);
+}
+.calling-card .option-copy,
+.calling-card .option-explanation,
+.calling-role {
+  display: block;
+}
+.calling-card .option-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.calling-card .option-heading {
+  font: 700 15px/1.2 var(--sign);
+}
+.calling-role {
+  font: 12px/1.35 var(--body);
+  color: var(--calling-accent);
+  margin-top: 3px;
+}
+.calling-card .option-explanation {
+  margin-top: 7px;
+  font: 12px/1.55 var(--body);
+}
+.calling-card .customizer-source {
+  margin: 0 22px 28px 67px;
+  font-size: 12px;
+}
+.calling-card .customizer-source[open] {
+  margin-left: 14px;
+  padding: 10px;
+  background: var(--cream);
+  border: 1px solid var(--calling-accent);
+}
+.calling-seal {
+  display: block;
+  width: 36px;
+  height: 36px;
+  background: url("../assets/board-seals.png") 0 0 / 400% 300% no-repeat;
+  image-rendering: pixelated;
+}
+.calling-initial {
+  border: 2px double var(--calling-accent);
+  color: var(--calling-accent);
+  font: 700 16px/32px var(--sign);
+  text-align: center;
+  border-radius: 50%;
+}
+.seal-patient {
+  background-position: 0 0;
+}
+.seal-adversary {
+  background-position: 33.333% 0;
+}
+.seal-absurdist {
+  background-position: 66.667% 0;
+}
+.seal-naturalist {
+  background-position: 100% 0;
+}
+.seal-romantic {
+  background-position: 0 50%;
+}
+.seal-machinist {
+  background-position: 33.333% 50%;
+}
+.seal-heretic {
+  background-position: 66.667% 50%;
+}
+.seal-archivist {
+  background-position: 100% 50%;
+}
+.seal-opportunist {
+  background-position: 0 100%;
+}
+.seal-fatalist {
+  background-position: 33.333% 100%;
+}
+.seal-voyeur {
+  background-position: 66.667% 100%;
+}
+.seal-humanist {
+  background-position: 100% 100%;
+}
+.calling-adversary,
+.calling-fatalist {
+  --calling-accent: #75354d;
+}
+.calling-absurdist,
+.calling-romantic {
+  --calling-accent: #873c65;
+}
+.calling-naturalist,
+.calling-opportunist {
+  --calling-accent: #3e613b;
+}
+.calling-machinist {
+  --calling-accent: #77501f;
+}
+.calling-heretic {
+  --calling-accent: #633b7d;
+}
+.calling-archivist {
+  --calling-accent: #444f7e;
+}
+.calling-humanist {
+  --calling-accent: #834733;
+}

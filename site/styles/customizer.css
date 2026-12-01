@@ -21,60 +21,7 @@
 }
 .option-grid {
   display: grid;
-  gap: 16px;
-}
-.option-card {
-  border: 2px solid var(--line);
-  background: #fff8e8;
-  min-width: 0;
-}
-.option-card:has(input:checked) {
-  border-color: #684574;
-  background: #e6dced;
-}
-.option-choice {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 20px;
-  cursor: pointer;
-}
-.option-choice input {
-  width: 20px;
-  height: 20px;
-  flex: none;
-  margin-top: 2px;
-  accent-color: #65446e;
-}
-.option-copy,
-.option-explanation {
-  display: block;
-}
-.option-copy {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.option-heading {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  font-size: 16px;
-  line-height: 1.5;
-}
-.option-state {
-  font-size: 12px;
-  color: var(--muted);
-}
-.option-explanation {
-  margin-top: 10px;
-  font-size: 14px;
-  line-height: 1.8;
-}
-.option-card .customizer-source {
-  margin: 0 20px 20px;
-  border-top: 1px solid var(--line);
-  padding-top: 12px;
+  gap: 10px;
 }
 .preview-note {
   font-size: 12px;
@@ -86,14 +33,10 @@
     align-items: start;
   }
 }
-@media (max-width: 700px) {
-  .option-choice {
-    padding: 14px;
-  }
-}
+
 .customizer-options fieldset {
-  padding: 12px;
-  margin: 0 0 18px;
+  padding: 8px;
+  margin: 0 0 14px;
   border: 2px solid var(--line);
 }
 .customizer-options legend {

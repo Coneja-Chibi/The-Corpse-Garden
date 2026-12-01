@@ -114,6 +114,25 @@
   font: 9px/1.6 var(--pixel);
   background: var(--sage);
 }
+.model-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 100%;
+}
+.model-badge {
+  padding: 4px 7px;
+  border: 1px solid var(--line);
+  background: var(--lavender);
+  font: 12px/1.4 var(--body);
+  max-width: 100%;
+}
+.model-badge:nth-child(2) {
+  background: var(--sage);
+}
+.model-badge:nth-child(3) {
+  background: var(--rose);
+}
 .sprite {
   display: inline-block;
   flex: none;
