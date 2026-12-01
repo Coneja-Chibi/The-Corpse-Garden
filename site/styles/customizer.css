@@ -1,0 +1,105 @@
+[data-customizer] > p {
+  font-size: 13px;
+  margin: 18px 0;
+}
+[data-customizer] h2 {
+  font-size: 16px;
+}
+[data-customizer] h3 {
+  font-size: 14px;
+  margin: 18px 0;
+}
+.customizer-options {
+  max-height: 460px;
+  overflow: auto;
+  margin: 20px -6px 0;
+  padding: 6px;
+}
+.customizer-options fieldset {
+  padding: 12px;
+  margin: 0 0 18px;
+  border: 2px solid var(--line);
+}
+.customizer-options legend {
+  font: 600 13px/1.4 var(--body);
+  padding: 0 5px;
+}
+.customizer-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.customizer-option:has(input:checked) {
+  background: var(--lavender);
+}
+.customizer-option input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: #65446e;
+}
+.customizer-source {
+  font-size: 12px;
+  margin: 0 8px 8px;
+}
+.customizer-source summary {
+  min-height: 24px;
+  text-decoration: underline;
+}
+.customizer-source pre {
+  max-height: 180px;
+  white-space: pre-wrap;
+  overflow: auto;
+  padding: 12px;
+  background: #eee1d3;
+}
+.customizer-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0;
+}
+.customizer-actions .pixel-button,
+[data-customizer] > .pixel-button {
+  font: 600 13px/1.4 var(--body);
+}
+.customizer-actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.customizer-error {
+  min-height: 24px;
+  color: #833346;
+  font-size: 13px;
+}
+.customizer-notice {
+  min-height: 24px;
+  color: #35513b;
+  font-size: 13px;
+}
+.customizer-review {
+  padding-left: 18px;
+  font-size: 12px;
+}
+.customizer-review li {
+  margin: 14px 0;
+}
+.customizer-review span {
+  display: block;
+  margin-top: 5px;
+}
+.packet-stats dd {
+  max-width: 65%;
+  text-align: right;
+}
+.inventory-selected .seed-icon {
+  width: 53px;
+  height: 53px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}

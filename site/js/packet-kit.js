@@ -28,13 +28,24 @@ async function start() {
     )
     .join(
       "",
-    )}<label>Plant illustration<select name="sprite"><option value="flower">Egregore flower</option><option value="bud">Flower bud</option><option value="sprout">Little sprout</option></select></label><button class="pixel-button" type="button" id="save-packet">Save choices</button>`;
+    )}<label>Packet illustration<select name="sprite">${preset.seedArt ? '<option value="egregore-seeds">Egregore seeds</option>' : ""}<option value="flower">Egregore flower</option><option value="bud">Flower bud</option><option value="sprout">Little sprout</option></select></label><button class="pixel-button" type="button" id="save-packet">Save choices</button>`;
   let selection;
   const update = () => {
     selection = Object.fromEntries(new FormData(controls));
     preview.innerHTML = packet(
-      { ...preset, name: selection.name, sprite: selection.sprite },
-      selection,
+      {
+        ...preset,
+        name: selection.name,
+        sprite:
+          selection.sprite === "egregore-seeds"
+            ? preset.sprite
+            : selection.sprite,
+      },
+      {
+        ...selection,
+        illustration:
+          selection.sprite === "egregore-seeds" ? preset.seedArt : null,
+      },
     );
   };
   controls.addEventListener("input", update);

@@ -74,6 +74,13 @@
   height: 84%;
   z-index: 1;
 }
+.packet-art > .packet-illustration {
+  inset: 8%;
+  width: 84%;
+  height: 84%;
+  object-fit: contain;
+  z-index: 1;
+}
 .packet-frame {
   z-index: 2;
 }

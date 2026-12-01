@@ -7,12 +7,13 @@ export function packet(
     backdrop = "night",
     frame = "floral",
     caption = "a collective little consciousness",
+    illustration = preset.seedArt || null,
   } = {},
 ) {
-  return `<div class="seed-packet" data-paper="${h(paper)}"><img class="packet-body" src="${packetAsset("paper", paper)}" alt=""><img class="packet-seam" src="assets/packet-kit/flap-rose.png" alt=""><span class="packet-kicker">EXQUISITE CORPSE / ${h(preset.plot)}</span><span class="packet-title">${h(preset.name.toUpperCase())}</span><div class="packet-art" data-frame="${h(frame)}"><img class="packet-backdrop" src="${packetAsset("backdrop", backdrop)}" alt="">${sprite(preset.sprite)}<img class="packet-frame" src="${packetAsset("frame", frame)}" alt=""></div><span class="packet-caption">${h(caption)}</span><span class="packet-bottom">EXPERIMENTAL PRESET SEEDS</span></div>`;
+  return `<div class="seed-packet" data-paper="${h(paper)}"><img class="packet-body" src="${packetAsset("paper", paper)}" alt=""><img class="packet-seam" src="assets/packet-kit/flap-rose.png" alt=""><span class="packet-kicker">EXQUISITE CORPSE / ${h(preset.plot)}</span><span class="packet-title">${h(preset.name.toUpperCase())}</span><div class="packet-art" data-frame="${h(frame)}"><img class="packet-backdrop" src="${packetAsset("backdrop", backdrop)}" alt="">${illustration ? `<img class="packet-illustration" src="${h(illustration)}" alt="${h(preset.name)} seeds">` : sprite(preset.sprite)}<img class="packet-frame" src="${packetAsset("frame", frame)}" alt=""></div><span class="packet-caption">${h(caption)}</span><span class="packet-bottom">EXPERIMENTAL PRESET SEEDS</span></div>`;
 }
-export function downloads(preset, { compact = false } = {}) {
-  return `<div class="download-actions ${compact ? "compact" : ""}"><a class="pixel-button" href="${h(preset.downloads.preset.url)}" download>Take a seed packet ↓</a><a class="secondary-link" href="${h(preset.downloads.regex.url)}" download>Display regex ↓</a></div><p class="download-meta">Preset ${bytes(preset.downloads.preset.bytes)} · Regex ${bytes(preset.downloads.regex.bytes)}<br>Original files. No installer or account.</p>`;
+export function downloads(preset, { compact = false, customize = false } = {}) {
+  return `<div class="download-actions ${compact ? "compact" : ""}">${customize ? '<button class="pixel-button" data-start-customizer>Customize your packet</button>' : `<a class="pixel-button" href="${h(preset.downloads.preset.url)}" download>Download original preset ↓</a>`}${customize ? `<a class="secondary-link" href="${h(preset.downloads.preset.url)}" download>Download original preset ↓</a>` : ""}<a class="secondary-link" href="${h(preset.downloads.regex.url)}" download>Display regex ↓</a></div><p class="download-meta">Preset ${bytes(preset.downloads.preset.bytes)} · Regex ${bytes(preset.downloads.regex.bytes)}</p>`;
 }
 export function ingredientList(preset, active) {
   return preset.ingredients

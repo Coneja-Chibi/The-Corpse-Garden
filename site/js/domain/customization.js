@@ -1,0 +1,169 @@
+import { toggleMind } from "./board.js";
+
+const editableSections = new Set([
+  "Core Controls",
+  "The Board",
+  "PSD Writing Competencies",
+  "Stackable Genres",
+  "Narrative Modifiers",
+  "Writing Parameters",
+  "Content Settings",
+]);
+
+export function createCustomization(source, prompts) {
+  if (
+    !source ||
+    !Array.isArray(source.prompts) ||
+    !Array.isArray(source.prompt_order) ||
+    !Array.isArray(prompts) ||
+    prompts.length > 2000
+  )
+    throw Error("This preset has an unsupported structure.");
+  const original = structuredClone(source);
+  const order = original.prompt_order.find(
+    (item) => item.character_id === 100001,
+  )?.order;
+  if (!Array.isArray(order)) throw Error("The preset prompt order is missing.");
+  const sourcePrompts = new Map(
+    original.prompts.map((prompt) => [prompt.identifier, prompt]),
+  );
+  if (
+    sourcePrompts.size !== original.prompts.length ||
+    prompts.length !== sourcePrompts.size ||
+    new Set(prompts.map((prompt) => prompt.id)).size !== prompts.length
+  )
+    throw Error("Preset prompt identifiers do not match.");
+  const enabled = new Map();
+  for (const item of order) {
+    if (
+      !sourcePrompts.has(item.identifier) ||
+      typeof item.enabled !== "boolean" ||
+      enabled.has(item.identifier)
+    )
+      throw Error("The preset has an invalid prompt order.");
+    enabled.set(item.identifier, item.enabled);
+  }
+  const sections = new Map();
+  for (const prompt of prompts) {
+    const raw = sourcePrompts.get(prompt.id);
+    if (
+      !raw ||
+      typeof prompt.name !== "string" ||
+      !["section", "group", "option"].includes(prompt.kind) ||
+      (raw.content ?? "") !== prompt.content ||
+      typeof prompt.section !== "string" ||
+      typeof prompt.group !== "string"
+    )
+      throw Error("The setup catalogue does not match this preset.");
+    if (
+      !editableSections.has(prompt.section) ||
+      prompt.kind !== "option" ||
+      !prompt.content ||
+      prompt.id.endsWith("resolver")
+    )
+      continue;
+    if (!enabled.has(prompt.id))
+      throw Error("A setup option is missing from the prompt order.");
+    if (!sections.has(prompt.section)) sections.set(prompt.section, new Map());
+    const groups = sections.get(prompt.section),
+      label = prompt.group || "Options";
+    if (!groups.has(label)) groups.set(label, []);
+    groups
+      .get(label)
+      .push({ id: prompt.id, name: prompt.name, content: prompt.content });
+  }
+  const steps = [...sections].map(([title, groups], sectionIndex) => ({
+    title,
+    groups: [...groups].map(([label, options], groupIndex) => {
+      const personalities = options.every((option) =>
+        /^mq_board_(?!disp_)/.test(option.id),
+      );
+      const single =
+        title === "Content Settings" ||
+        (title === "The Board" && !personalities) ||
+        (title === "Writing Parameters" && label !== "Optional Anchor");
+      return {
+        id: `group-${sectionIndex}-${groupIndex}`,
+        label,
+        options,
+        mode:
+          title === "The Board" && personalities
+            ? "three"
+            : single
+              ? "single"
+              : "multiple",
+        required: title === "The Board",
+      };
+    }),
+  }));
+  const editable = new Set(
+    steps.flatMap((step) =>
+      step.groups.flatMap((group) => group.options.map((option) => option.id)),
+    ),
+  );
+  const findGroup = (id) =>
+    steps
+      .flatMap((step) => step.groups)
+      .find((group) => group.options.some((option) => option.id === id));
+  const model = {
+    steps,
+    selected: (id) => enabled.get(id) === true,
+    set(id, checked) {
+      const group = findGroup(id);
+      if (!group || typeof checked !== "boolean")
+        throw Error("Unknown setup option.");
+      if (enabled.get(id) === checked) return null;
+      if (group.mode === "three") {
+        const allowed = group.options.map((option) => option.id);
+        const result = toggleMind(
+          allowed.filter((option) => enabled.get(option)),
+          id,
+          allowed,
+        );
+        if (result.error) return result.error;
+        for (const option of allowed)
+          enabled.set(option, result.minds.includes(option));
+      } else {
+        if (group.mode === "single" && checked)
+          for (const option of group.options) enabled.set(option.id, false);
+        if (group.required && !checked)
+          return "Choose a disposition for the Board.";
+        enabled.set(id, checked);
+      }
+      return null;
+    },
+    validate(step) {
+      for (const group of step.groups) {
+        const count = group.options.filter((option) =>
+          enabled.get(option.id),
+        ).length;
+        if (group.mode === "three" && count !== 3)
+          return "Choose exactly three Board personalities.";
+        if (
+          group.mode === "single" &&
+          (count > 1 || (group.required && count !== 1))
+        )
+          return `Choose ${group.required ? "one" : "at most one"} option for ${group.label}.`;
+      }
+      return null;
+    },
+    export() {
+      for (const step of steps) {
+        const error = model.validate(step);
+        if (error) throw Error(error);
+      }
+      const output = structuredClone(original);
+      const target = output.prompt_order.find(
+        (item) => item.character_id === 100001,
+      ).order;
+      for (const item of target)
+        if (editable.has(item.identifier))
+          item.enabled = enabled.get(item.identifier);
+      return output;
+    },
+    reset() {
+      for (const item of order) enabled.set(item.identifier, item.enabled);
+    },
+  };
+  return model;
+}

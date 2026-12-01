@@ -56,6 +56,14 @@
     {
       "file": "packet-kit/background-woodland.png",
       "prompt": "Square opaque seed packet picture background: misty pale sage woodland glade, fern and ivy at lower corners, distant teal trees near edges, cream firefly dots near upper corners. Central 70% pale open sage space for plant overlay. Dusty sage/teal/cream/plum 16-bit pixel palette. No central plant, pot, character, frame, packet or typography."
+    },
+    {
+      "file": "egregore-seeds-icon.png",
+      "prompt": "ONE small Egregore SEED CLUSTER icon for cozy macabre pixel-art seed catalogue. A little pile of 5 to 7 plum-purple and dusty mauve seeds, each a teardrop shell with a tiny golden eye-like seam (subtle unopened eye), one seed split to reveal warm golden kernel. No plant, flower, pot, leaves, text or packet. Original crisp chunky 16-bit farming-game pixel art, dark plum outlines, cream highlights, muted lavender/purple/gold palette. True transparent background, clean alpha outside silhouette, no glow or haze. Square canvas, cluster centered and fills most area with modest padding, strong readable silhouette at 32 to 64 pixels. Whimsical botanical specimen, not horror or gore."
+    },
+    {
+      "file": "egregore-seeds.png",
+      "prompt": "Custom botanical seed illustration for Egregore, a collective-mind fantasy seed variety. ONE isolated beautifully arranged group of purple/mauve seedpods and seeds: three large velvet plum teardrop seeds resting together, delicate pale rose engraved vein patterns, each with a small amber-gold eye-shaped seam closed or barely glowing, a few smaller dusty lavender seed kernels around them, one cracked shell showing golden interior. Not a flower, not a plant in a pot. Elegant original cozy gothic farming-game 16-bit pixel art, crisp square pixel clusters, dark plum outlines, restrained golden and parchment highlights, warm lavender dusk shadows. Square transparent canvas, group centered with modest transparent margin, no background, backdrop, frame, text, glyphs, glow haze or checkerboard. A memorable botanical seed illustration suitable for front of an artisanal fantasy seed packet."
     }
   ]
 }

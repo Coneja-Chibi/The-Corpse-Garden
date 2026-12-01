@@ -12,7 +12,7 @@ scripts/catalogue.mjs derives prompt counts, options, enabled states and hashes.
 scripts/build-site.mjs copies original downloads and generates data into dist/.
 site/js/domain contains pure Board-selection, routing and text-escaping rules.
 site/js/views owns page composition; components owns reusable markup.
-site/js/features owns the Board preview, prompt/gallery library and image modal.
+site/js/features owns guided customization, prompt/gallery library and image modal.
 site/js/app.js owns navigation and aborts view-specific async work on departure.
 site/styles is split into tokens, shared controls, garden, greenhouse and content.
 Packet image choices are owned by site/js/domain/packet-parts.js and composed
@@ -24,8 +24,13 @@ potting table and flower in styles/greenhouse-scene.css.
 
 Imported prompt and regex contents are data, never executable scripts.
 The searchable prompt library uses textContent for raw instructions.
-The browser Board controls are a preview and do not rewrite downloaded files.
-Preview choices are stored only in sessionStorage when storage is available.
+Customization follows seven configurable source sections and their subgroups.
+The pure domain/customization.js model owns selection and export rules.
+Only editable prompt-order enabled flags change; all prompt text, unknown fields
+and fixed assembly sections are preserved. Original downloads remain unchanged.
+The browser bounds files at 2 MiB and verifies the original preset SHA-256.
+Choices survive page navigation in memory, but refresh resets them. Download
+the customized JSON to keep those settings. Imported instructions remain data.
 Original disabled regex states are preserved. No frontend compatibility is
 claimed merely because the source JSON can be imported.
 
@@ -50,17 +55,19 @@ the compact header. Mobile signs use two columns to keep the garden readable.
 Existing Egregore/gallery/ screenshots remain unchanged source examples.
 
 LOCAL VERIFICATION
-Five Node checks cover actual source derivation, malformed sources, safe slugs,
+Ten Node checks cover customization/export fidelity, catalogue mismatch rejection,
+packet selections and escaping, alongside actual source derivation, malformed sources, safe slugs,
 Board limits, restored selections, route traversal rejection and HTML escaping.
 The built site was also exercised through Playwright at 1440px and 390px:
-garden-to-greenhouse keyboard navigation, focus restoration, Board and
+garden-to-greenhouse keyboard navigation, focus restoration, guided setup, Board and
 disposition choices, reset defaults, all ingredient/gallery/source/notes tabs,
 gallery expansion and Escape, source search, guide anchors, field notes,
 download-byte identity, missing routes, reduced motion and no page overflow.
 The browser run reported no JavaScript or CSP errors.
-Two additional Node checks cover packet asset selections, prototype-key
+Two of these Node checks cover packet asset selections, prototype-key
 rejection, all 27 combinations and escaped text. The kit was browser-tested
 at 1440px and 390px for all combinations, solid paper centers, transparent
-frames, changed artwork/text and saved choice JSON. Greenhouse watering and
-the larger navigation lettering are checked in the actual browser as well.
+frames, changed artwork/text and saved choice JSON. The greenhouse pot sits
+on the tabletop; its former label, watering button and W shortcut are removed.
+The larger navigation lettering is checked in the actual browser as well.
 Local screenshots and the full report are in ignored artifacts/.
