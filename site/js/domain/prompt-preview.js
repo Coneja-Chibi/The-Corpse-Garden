@@ -128,6 +128,9 @@ export function optionPromptPreview(prompts, option, selected) {
     }
   }
   const direct = render(option);
+  // Keep disposition instructions inspectable while the required minds are being edited.
+  if (option.id.startsWith("mq_board_disp_"))
+    variables.set("mq_board_any", "on");
   const resolver = option.id.startsWith("mq_board_")
     ? "mq_board_resolver"
     : option.id.startsWith("genre_")

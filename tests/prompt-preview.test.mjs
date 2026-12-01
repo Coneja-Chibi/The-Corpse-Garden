@@ -37,6 +37,15 @@ test("every actual setup option has an explanation and a resolved preview withou
     assert.ok(!preview.includes("{{"), option.id);
   }
   assert.deepEqual(model.export(), before);
+  for (const id of [
+    "mq_board_patient",
+    "mq_board_adversary",
+    "mq_board_absurdist",
+  ])
+    model.set(id, false);
+  for (const option of options)
+    assert.ok(model.preview(option.id).length > 20, option.id);
+  assert.throws(() => model.export(), /exactly three/);
 });
 
 test("switch previews show the source's resulting instructions and follow current writing choices", async () => {
