@@ -3,6 +3,14 @@
   "reference": "Original moonlit-nursery.png background and garden-sprites.png atlas",
   "assets": [
     {
+      "file": "moonlit-nursery-v4.png",
+      "prompt": "Precise background edit: remove only entire right tree, branches, blossoms, foliage and dangling vines. Replace with matching lavender peach starry sky behind canopy and garden greenery behind trunk. Preserve crescent moon, clouds, stars, greenhouse, wall, gate, pillars, flower-filled urn, flowers and dirt. Keep upper-left sky empty. Same 3:1 pixel-art background. No new trees, gravestones, text or UI; backdrop for separate tree sprites."
+    },
+    {
+      "file": "navigation-birch.png",
+      "prompt": "Single standalone silver birch tree sprite for right side of cozy gothic pixel-art garden. Match reference pixel density and muted dusk palette. Cream lavender bark with plum markings, crooked trunk on far right third, dusty teal and sage leaves, delicate drooping twigs, no cherry blossoms. Complete roots at bottom right. Strong leftward branch across upper third with empty transparent space below for HTML navigation signs. Wide 3:2 canvas, entire tree visible, crisp 16-bit pixels, dark plum outlines. True transparent alpha outside exact edges, no colored haze, glow, backdrop, checkerboard, signs, chains, text, scenery or moon."
+    },
+    {
       "file": "memorial-plaque.png",
       "prompt": "One isolated low grave footstone / ground-level memorial plaque sprite matching lavender stone and crisp pixel style of golem gravestone. Not upright: wide horizontal sloped stone tablet sunk into earth, viewed slightly above and front, readable top face with low beveled sides and trapezoid perspective. Pale warm lavender-grey blank center for two HTML text lines, inset engraved border, moss and tiny pink blossoms only at outer lower corners, soil at base. 3:1 wide composition, entire asset visible with modest transparent padding, genuine transparent background. No text, glyphs, numbers, crosses, icons, upright supports, frames, glow or backdrop. Pale clean face for dark lettering; chunky 16-bit pixels, dark plum outlines, warm mauve bevel shading, cozy farming-game prop."
     },

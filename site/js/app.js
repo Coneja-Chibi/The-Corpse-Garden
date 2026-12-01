@@ -46,7 +46,7 @@ function render() {
   modal.close();
   notices.hidden = true;
   document.querySelector('#site-header').innerHTML = header(
-    route.type === 'plant' ? 'garden' : route.type,
+    route.type,
   );
   document.querySelector('#site-footer').innerHTML = footer();
   const preset = catalogue.find((p) => p.id === route.id);
@@ -64,9 +64,9 @@ function render() {
     route.type === 'plant'
       ? `${preset.name} | The Corpse Garden`
       : route.type === 'guide'
-        ? 'Growing guide | The Corpse Garden'
+        ? 'Setup guide | The Corpse Garden'
         : route.type === 'about'
-          ? 'Field notes | The Corpse Garden'
+          ? 'About the presets | The Corpse Garden'
           : 'The Corpse Garden | Peculiar little presets';
   requestAnimationFrame(() => {
     window.scrollTo({

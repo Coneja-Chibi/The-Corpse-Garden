@@ -38,6 +38,9 @@ font-options.html is a noindex comparison page for ten bundled sign fonts.
 Its font files and OFL licenses live in assets/font-options/. Silkscreen is
 shared with the garden; the other options load only in the preview.
 Marking a favorite does not change the site.
+Navigation labels and destinations are owned by js/components/navigation.js.
+The garden renders them as birch-tree hanging signs; other pages reuse them in
+the compact header. Mobile signs use two columns to keep the garden readable.
 Existing Egregore/gallery/ screenshots remain unchanged source examples.
 
 LOCAL VERIFICATION

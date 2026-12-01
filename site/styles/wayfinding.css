@@ -1,0 +1,56 @@
+.garden-world::after {
+  content: '';
+  position: absolute;
+  right: -80px;
+  bottom: 35px;
+  width: 900px;
+  height: 600px;
+  background: url('../assets/navigation-birch.png') center/contain no-repeat;
+  pointer-events: none;
+}
+.hanging-navigation {
+  position: absolute;
+  z-index: 3;
+  top: 150px;
+  right: 130px;
+  width: 230px;
+  display: grid;
+}
+.hanging-navigation a {
+  display: grid;
+  place-items: center;
+  min-height: 66px;
+  margin-top: -3px;
+  padding: 23px 18px 12px;
+  background: url('../assets/hanging-sign.png') center/100% 100% no-repeat;
+  color: var(--cream);
+  font: 10px/1.4 var(--sign);
+  text-align: center;
+  text-decoration: none;
+  text-shadow: 1px 1px 0 var(--ink);
+}
+.hanging-navigation a[aria-current='page'] {
+  color: #ffdfa1;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.garden-header nav { display: none; }
+@media (min-width: 701px) and (max-width: 1050px) {
+  .hanging-navigation { right: 25px; width: 200px; }
+}
+@media (max-width: 700px) {
+  .garden-world::after { display: none; }
+  .hanging-navigation {
+    top: 8px;
+    left: 20px;
+    right: 20px;
+    width: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+  }
+  .hanging-navigation a {
+    min-height: 62px;
+    font-size: 9px;
+    padding: 20px 14px 10px;
+  }
+}

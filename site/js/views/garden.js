@@ -1,17 +1,17 @@
 import { sprite, escapeHtml as h } from '../domain/html.js';
+import { navigation } from '../components/navigation.js';
 export default (catalogue) => {
   const first = catalogue[0];
-  const empty = Math.max(0, 4 - catalogue.length);
+  const empty = Math.max(0, 3 - catalogue.length);
   const dormant = [
     ['golem-grave', 'STILL GROWING', 'Future experiment'],
     ['controller-grave', 'RESTING IN PIXELS', 'Future experiment'],
-    ['grave', 'UNPLANTED', 'Room for another.'],
   ];
-  return `<div class="garden-page"><section class="garden-world" aria-label="The night garden"><div class="world-title"><h1>The Corpse Garden</h1><small>experimental presets by Coneja-Chibi</small></div><div class="world-hud"><span>MOONLIT</span><span>${catalogue.length} IN BLOOM</span><span>HOMEBREW PRESETS</span></div><div class="world-plots">${catalogue.map((p) => `<a class="world-plot available-plot" id="plot-${h(p.id)}" href="#/plant/${h(p.id)}"><span class="bloom-stage">${sprite(p.sprite)}</span><span class="plot-name">${h(p.name.toUpperCase())}<small>Visit greenhouse ↗</small></span></a>`).join('')}${dormant
+  return `<div class="garden-page"><section class="garden-world" aria-label="The night garden"><div class="world-title"><h1>The Corpse Garden</h1><small>experimental presets by Coneja-Chibi</small></div>${navigation('garden', 'hanging-navigation')}<div class="world-plots">${catalogue.map((p) => `<a class="world-plot available-plot" id="plot-${h(p.id)}" href="#/plant/${h(p.id)}"><span class="bloom-stage">${sprite(p.sprite)}</span><span class="plot-name"><span class="plaque-copy"><strong>${h(p.name.toUpperCase())}</strong><small>Open preset ↗</small></span></span></a>`).join('')}${dormant
     .slice(0, empty)
     .map(
       ([icon, title, subtitle]) =>
-        `<button class="world-plot dormant-plot" data-empty><span>${sprite(icon)}</span><span class="plot-name">${title}<small>${subtitle}</small></span></button>`,
+        `<button class="world-plot dormant-plot" data-empty><span>${sprite(icon)}</span><span class="plot-name"><span class="plaque-copy"><strong>${title}</strong><small>${subtitle}</small></span></span></button>`,
     )
     .join(
       '',
