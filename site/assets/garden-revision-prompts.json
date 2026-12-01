@@ -3,6 +3,10 @@
   "reference": "Original moonlit-nursery.png background and garden-sprites.png atlas",
   "assets": [
     {
+      "file": "navigation-willow.png",
+      "prompt": "Standalone weeping willow sprite for right side of moonlit pixel-art garden. Reference only for pixel style and muted palette. Slender dark brown/plum willow trunk at far right, natural gentle lean, broad rounded umbrella canopy in dusty sage and teal, long slender curtains of hanging fronds, graceful storybook silhouette. No pale birch bark, grotesque twist, muscular veins or knots. Sturdy leftward branch near upper quarter for HTML navigation signs, transparent pocket below branch. Full compact grass-covered roots at bottom right. Wide 3:2, entire tree, canopy top half, cascading foliage along edges, open center-left below branch. Crisp 16-bit pixels, dark plum outlines, lavender dusk highlights. True transparent background, no haze, glow, external shadows, backdrop, checkerboard, signs, text or scenery."
+    },
+    {
       "file": "moonlit-nursery-v4.png",
       "prompt": "Precise background edit: remove only entire right tree, branches, blossoms, foliage and dangling vines. Replace with matching lavender peach starry sky behind canopy and garden greenery behind trunk. Preserve crescent moon, clouds, stars, greenhouse, wall, gate, pillars, flower-filled urn, flowers and dirt. Keep upper-left sky empty. Same 3:1 pixel-art background. No new trees, gravestones, text or UI; backdrop for separate tree sprites."
     },

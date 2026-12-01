@@ -75,11 +75,11 @@
 .world-plots {
   position: absolute;
   bottom: 10px;
-  left: 20%;
-  right: 4%;
+  left: 18%;
+  width: min(840px, 68%);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  gap: 12px;
   align-items: end;
   z-index: 2;
 }
@@ -304,6 +304,7 @@
   .world-plots {
     left: 5%;
     right: 5%;
+    width: auto;
     bottom: 6px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px 15px;
