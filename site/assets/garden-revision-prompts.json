@@ -3,6 +3,10 @@
   "reference": "Original moonlit-nursery.png background and garden-sprites.png atlas",
   "assets": [
     {
+      "file": "memorial-plaque.png",
+      "prompt": "One isolated low grave footstone / ground-level memorial plaque sprite matching lavender stone and crisp pixel style of golem gravestone. Not upright: wide horizontal sloped stone tablet sunk into earth, viewed slightly above and front, readable top face with low beveled sides and trapezoid perspective. Pale warm lavender-grey blank center for two HTML text lines, inset engraved border, moss and tiny pink blossoms only at outer lower corners, soil at base. 3:1 wide composition, entire asset visible with modest transparent padding, genuine transparent background. No text, glyphs, numbers, crosses, icons, upright supports, frames, glow or backdrop. Pale clean face for dark lettering; chunky 16-bit pixels, dark plum outlines, warm mauve bevel shading, cozy farming-game prop."
+    },
+    {
       "file": "ornate-sign.png",
       "prompt": "Redesign wooden board into fancy ornate fantasy garden sign. Remove all chains. Wide 2:1 silhouette, true transparent background, tiny 3% margin. Dark walnut/plum wood face, elegantly scalloped curved silhouette, carved rosewood curling floral scrollwork corners, fine antique gold inlay edging, small carved cherry blossoms, two brass suspension eyelets at upper corners. Cozy gothic 16-bit pixel art, refined boutique woodcraft rather than plain rectangular planks. Center 80% blank dark wood for HTML title; subtle wood grain only at edges. No text, symbols, chains, backdrop, glow or checkerboard. Symmetrical ornate frame, restrained edge decorations."
     },

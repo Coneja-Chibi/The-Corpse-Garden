@@ -7,7 +7,7 @@ export default (catalogue) => {
     ['controller-grave', 'RESTING IN PIXELS', 'Future experiment'],
     ['grave', 'UNPLANTED', 'Room for another.'],
   ];
-  return `<div class="garden-page"><section class="garden-world" aria-label="The night garden"><div class="world-title"><p class="eyebrow">EXQUISITE CORPSE / THE NIGHT GARDEN</p><h1>A few things<br>refuse to stay buried.</h1><p>Pick a plot. See what grows.</p></div><div class="world-hud"><span>MOONLIT</span><span>${catalogue.length} IN BLOOM</span><span>HOMEBREW PRESETS</span></div><div class="world-plots">${catalogue.map((p) => `<a class="world-plot available-plot" id="plot-${h(p.id)}" href="#/plant/${h(p.id)}"><span class="bloom-stage">${sprite(p.sprite)}</span><span class="plot-name">${h(p.name.toUpperCase())}<small>Visit greenhouse ↗</small></span></a>`).join('')}${dormant
+  return `<div class="garden-page"><section class="garden-world" aria-label="The night garden"><div class="world-title"><h1>A few things<br>refuse to stay buried.</h1></div><div class="world-hud"><span>MOONLIT</span><span>${catalogue.length} IN BLOOM</span><span>HOMEBREW PRESETS</span></div><div class="world-plots">${catalogue.map((p) => `<a class="world-plot available-plot" id="plot-${h(p.id)}" href="#/plant/${h(p.id)}"><span class="bloom-stage">${sprite(p.sprite)}</span><span class="plot-name">${h(p.name.toUpperCase())}<small>Visit greenhouse ↗</small></span></a>`).join('')}${dormant
     .slice(0, empty)
     .map(
       ([icon, title, subtitle]) =>

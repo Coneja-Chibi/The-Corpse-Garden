@@ -26,7 +26,10 @@
   top: 200px;
   left: 150px;
   margin: 0;
-  padding: 50px 28px 28px;
+  padding: 38px 28px 30px;
+  display: grid;
+  place-items: center;
+  text-align: center;
   width: 300px;
   min-height: 175px;
   background: url('../assets/ornate-sign.png') center/100% 100% no-repeat;
@@ -53,16 +56,9 @@
   height: 80px;
 }
 .world-title h1 {
-  margin: 0 0 10px;
-  font-size: 14px;
-  line-height: 1.45;
-}
-.world-title .eyebrow {
-  display: none;
-}
-.world-title > p:last-child {
   margin: 0;
-  font-size: 9px;
+  font: 400 30px/1 var(--sign);
+  text-wrap: balance;
 }
 .world-hud {
   position: absolute;
@@ -82,7 +78,7 @@
 }
 .world-plots {
   position: absolute;
-  bottom: 42px;
+  bottom: 24px;
   left: 20%;
   right: 4%;
   display: grid;
@@ -120,16 +116,6 @@
   display: grid;
   place-items: end center;
 }
-.world-plot > span:first-child::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  width: 85%;
-  height: 12px;
-  background: var(--ink);
-  border: 2px solid var(--paper-shade);
-  box-shadow: 4px 5px 0 #171624;
-}
 .available-plot .sprite {
   width: 185px;
   height: 185px;
@@ -152,28 +138,23 @@
   background-image: url('../assets/controller-grave.png');
 }
 .plot-name {
-  background: #f8e7cb;
-  border: 3px solid var(--ink);
-  box-shadow: 3px 3px 0 #231c2c;
-  padding: 9px 13px;
+  background: url('../assets/memorial-plaque.png') center/100% 100% no-repeat;
+  width: 210px;
+  max-width: 100%;
+  min-height: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 30px 25px;
   color: var(--ink);
   font: 9px/1.8 var(--pixel);
   text-align: center;
-  white-space: nowrap;
+  white-space: normal;
 }
 .plot-name small {
   display: block;
   font: 11px/1.8 var(--body);
-}
-.available-plot .plot-name {
-  box-shadow:
-    4px 4px 0 #312237,
-    0 0 0 2px #e4b486;
-}
-.dormant-plot .plot-name {
-  background: var(--paper);
-  color: var(--ink);
-  box-shadow: 4px 4px 0 #171624, 0 0 0 2px var(--paper-shade);
 }
 .world-lantern {
   position: absolute;
@@ -292,7 +273,7 @@
   .world-title {
     top: 240px;
     left: max(20px, calc((100% - 270px) / 2));
-    padding: 50px 25px 28px;
+    padding: 38px 25px 30px;
     width: min(270px, calc(100% - 40px));
     min-height: 175px;
   }
@@ -310,16 +291,6 @@
     left: -220px;
     bottom: 0;
   }
-  .world-title .eyebrow {
-    font-size: 6px;
-  }
-  .world-title h1 {
-    font-size: 14px;
-    margin-top: 0;
-  }
-  .world-title > p:last-child {
-    font-size: 9px;
-  }
   .world-hud {
     right: 14px;
     top: 18px;
@@ -334,9 +305,9 @@
   .world-plots {
     left: 5%;
     right: 5%;
-    bottom: 35px;
+    bottom: 18px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 35px 15px;
+    gap: 16px 15px;
   }
   .world-plot .sprite {
     width: 125px;
@@ -348,8 +319,9 @@
   }
   .plot-name {
     font-size: 8px;
-    padding: 8px;
-    white-space: normal;
+    width: 170px;
+    min-height: 80px;
+    padding: 8px 25px 20px;
   }
   .plot-name small {
     font-size: 9px;

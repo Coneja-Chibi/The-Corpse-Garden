@@ -32,6 +32,8 @@ ART
 Original generated backgrounds and the transparent sprite atlas are in
 site/assets/. Their generation prompts are recorded alongside them.
 Press Start 2P and IBM Plex Mono are bundled with their OFL license texts.
+The wooden sign uses bundled Jacquard 12 from google/fonts/ofl/jacquard12,
+with its OFL license alongside the font. Other site typography is unchanged.
 Existing Egregore/gallery/ screenshots remain unchanged source examples.
 
 LOCAL VERIFICATION
