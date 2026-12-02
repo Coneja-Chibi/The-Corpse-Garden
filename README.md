@@ -42,6 +42,8 @@ Some shall will thrive. Some will return to the grave. I just be tryin stuff. (T
 
 ## Website preview and setup
 
+Share Egregore with https://coneja-chibi.github.io/The-Corpse-Garden/egregore.html for its greenhouse artwork and preset-specific link preview. The build derives this entry page from the shared site template and `content/presets.mjs`; existing hash links continue to work.
+
 The packet customizer presents one source category per page, with a short guide for each. Category guides live in `content/setup-introductions.mjs`; individual option explanations live in `content/option-explanations.mjs`.
 
 Preset preview offers **Resolved prompt** and **Original blocks** views. The resolved view uses the current setup selections and the preset's prompt order, omitting empty macro blocks. It formats instructions for reading, including labeled Board profiles. Chat context is supplied by the chat app; player names, character names and random choices remain labeled placeholders. Original blocks show the unchanged source and its original enabled states. Downloaded customizations change only editable prompt switches.

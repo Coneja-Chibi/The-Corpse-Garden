@@ -2,6 +2,7 @@ export default [
   {
     id: "egregore",
     name: "Egregore",
+    socialImage: "assets/egregore-social.png",
     plot: "01",
     sprite: "flower",
     seedIcon: "assets/egregore-seeds-v2.png",

@@ -31,7 +31,7 @@ function notify(text) {
 }
 function render() {
   const route = parseRoute(
-    location.hash,
+    location.hash || document.body.dataset.entryRoute || '',
     catalogue.map((p) => p.id),
   );
   const previous = current;
