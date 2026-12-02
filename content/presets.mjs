@@ -73,7 +73,7 @@ export default [
         short: "Remember the older roots.",
         description:
           "Reconstructs relevant distant events to help preserve continuity in long stories.",
-        origin: "This is for very long stories with a lot of context. Sometimes a model needs space to sort through the older events it already has. It is less useful when there is not much history to recover.",
+        origin: "I commonly make super long stories with very long context, and I noticed better recollection when I gave the model an optional space to work things out first. That is where this came from.",
         match: "chronology",
       },
       {
@@ -83,7 +83,7 @@ export default [
         short: "Let the slow things grow.",
         description:
           "Adjustable turn budgets for scenes, revelations, relationships, and larger arcs.",
-        origin: "Nothing too wild here. This gives scenes, reveals, relationships, and bigger arcs room to develop instead of letting them all rush to the next milestone.",
+        origin: "A turn tracker, kind of? Not really? It paces things out and keeps a handle on the active threads you have going on. A bit finicky sometimes, but good when it works. It is also fun to see what the model is still aware of that you might have forgotten.",
         match: "pacing",
       },
       {
@@ -103,7 +103,7 @@ export default [
         short: "Choose what goes in the soil.",
         description:
           "Customizable writing standards, stackable genre guidance, and narrative modifiers.",
-        origin: "A major part of the preset. These are the writing preferences and genre influences you can mix together, rather than having to take every part of my experiment as one fixed bundle.",
+        origin: "This is the core of the preset idea. It comes from Milquetoast / Chibi Gram Pacer tests and builds on making your own prompt out of the bad model habits you want to correct.",
         match: "PSD",
       },
     ],

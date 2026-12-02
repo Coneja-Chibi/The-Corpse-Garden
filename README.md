@@ -17,10 +17,10 @@ Exquisite Corpse is my new experimental preset series! Unlike my more thematical
 - :sewing_needle: **Exquisite Corpse:** Interprets your creative contribution, develops it, and offers something new in return. (No more are you automatically adhered to cause you said something. Fuck bias; we're corpsing.)
 - :closed_lock_with_key: **Information Economy:** Tracks private knowledge, nested secrets, misconceptions and incentives for disclosure. (Knowledge soup combattance.)
 - :brain: **Cognitive Individuality:** Characters have different intellectual abilities, biases and deductive limitations. (I'm tired of everyone being a deductive genius when I'm tryna have a slowburn reveal.)
-- :clock: **Historical Scratchpad:** Reconstructs relevant distant events to preserve long-context continuity. (Only useful for very very long stories with big context ngl. Sometimes models just need space to sort out what they got up there.)
-- :hourglass_flowing_sand: **Narrative Pacing:** Establishes adjustable turn budgets for scenes, revelations, relationships and larger arcs. (Not really anything too crazy on this one.)
+- :clock: **Historical Scratchpad:** Reconstructs relevant distant events to preserve long-context continuity. (I commonly make super long stories with very long context and noticed better recollection when I gave the model an optional space to work things out first.)
+- :hourglass_flowing_sand: **Narrative Pacing:** Paces scenes, revelations, relationships and larger arcs while keeping track of active threads. (A turn tracker, kind of? Not really? A bit finicky sometimes, but good when it works. It is fun to see what the model is still aware of that you might have forgotten.)
 - :dart: **Adaptive Direction:** Dynamic positive and negative prompts tailored to the current scene and recurring writing habits. (This is weaker but it uses image based prompting tags on what it plans to do down in the turn as if prompting itself. Idea core is good; will refine if I come back to this later/upgrade egregore.)
-- :books: **Modular PSDs & Genres:** Customizable writing standards and stackable genre guidance. (Major part of the preset.)
+- :books: **Modular PSDs & Genres:** Customizable writing standards and stackable genre guidance. (The core of the preset idea, from Milquetoast / Chibi Gram Pacer tests: make your own prompt out of the bad model habits you want to correct.)
 - :tools:  **Some Other Shit Prontly:** Idk go check it out :D
 
 ### Where these ideas came from
