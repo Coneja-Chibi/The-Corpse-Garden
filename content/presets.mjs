@@ -28,6 +28,7 @@ export default [
       {
         id: "chorus",
         name: "Greek Chorus",
+        badges: [{ label: "High Performing", tone: "performance" }],
         art: "assets/ingredients/chorus.png",
         short: "Not everyone is listening.",
         description:
@@ -49,7 +50,7 @@ export default [
         id: "secrets",
         name: "Information Economy",
         art: "assets/ingredients/secrets.png",
-        favorite: true,
+        badges: [{ label: "★ Author's pick", tone: "favorite" }],
         short: "Some things stay buried.",
         description:
           "Tracks private knowledge, nested secrets, misconceptions, and reasons to disclose or withhold information.",
@@ -99,6 +100,7 @@ export default [
       {
         id: "psds",
         name: "Modular PSDs & Genres",
+        badges: [{ label: "Core Feature", tone: "core" }],
         art: "assets/ingredients/psds.png",
         short: "Choose what goes in the soil.",
         description:

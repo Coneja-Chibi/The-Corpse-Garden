@@ -185,7 +185,7 @@
   flex-shrink: 0;
 }
 .ingredient-art { object-fit: contain; image-rendering: pixelated; }
-.ingredient-pick {
+.ingredient-badge {
   display: inline-block;
   margin: 4px 0 4px 8px;
   padding: 2px 7px;
@@ -194,6 +194,8 @@
   background: var(--badge-choices);
   border: 1px solid var(--line);
 }
+.ingredient-badge[data-tone="core"] { background: var(--badge-writing); }
+.ingredient-badge[data-tone="performance"] { background: var(--badge-setup); }
 .ingredient-origin { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 18px; }
 .ingredient-origin h4 { font-family: var(--body); font-size: 16px; margin: 0 0 10px; }
 .ingredient small {
