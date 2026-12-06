@@ -37,8 +37,19 @@ Some shall will thrive. Some will return to the grave. I just be tryin stuff. (T
 
 ## Downloads
 
+**SillyTavern (ST), also usable in RoleCall:**
+
 - [Exquisite Corpse - Egregore.json](<Exquisite Corpse - Egregore.json>)
 - [Egregore RegEx.json](<Egregore RegEx.json>)
+
+**Enhanced RoleCall (RC), with additional systems:**
+
+- [RC preset](editions/rc/preset.json)
+- [RC companion display](editions/rc/regex.json)
+
+Keep each edition with its matching display file. The website's packet customizer
+edits the ST edition. The [quest-board changelog](https://coneja-chibi.github.io/The-Corpse-Garden/egregore.html#/changes/egregore)
+has handwritten before/after notes, separate edition histories, and an ST-to-RC comparison.
 
 ## Website preview and setup
 

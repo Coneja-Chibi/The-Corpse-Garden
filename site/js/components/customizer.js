@@ -2,7 +2,7 @@ import { escapeHtml as h } from "../domain/html.js";
 import { optionCard } from "./option-card.js";
 
 export function customizerIntro() {
-  return `<aside class="personality-panel panel" data-customizer><h2>Customize your packet</h2><p>Walk through the preset’s categories, choose your options, then download your customized preset.</p><p>The supplied defaults are your starting point.</p><button class="pixel-button" data-start-customizer>Customize your packet</button><p class="fine">You can also download the original preset without changing anything.</p></aside>`;
+  return `<aside class="personality-panel panel" data-customizer><h2>Customize ST packet</h2><p>Walk through the preset’s categories, choose your options, then download your customized preset.</p><p>The supplied defaults are your starting point.</p><button class="pixel-button" data-start-customizer>Customize ST packet</button><p class="fine">You can also download the original preset without changing anything.</p></aside>`;
 }
 export function customizerView(state) {
   if (!state.model)

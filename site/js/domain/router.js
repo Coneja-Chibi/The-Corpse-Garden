@@ -4,5 +4,7 @@ export function parseRoute(hash, ids) {
   if (route === 'guide' || route === 'about') return { type: route };
   const match = /^plant\/([a-z][a-z0-9-]*)$/.exec(route);
   if (match && ids.includes(match[1])) return { type: 'plant', id: match[1] };
+  const changes = /^changes\/([a-z][a-z0-9-]*)$/.exec(route);
+  if (changes && ids.includes(changes[1])) return { type: 'changes', id: changes[1] };
   return { type: 'missing' };
 }

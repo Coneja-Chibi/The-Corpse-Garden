@@ -1,5 +1,6 @@
 import { sprite, escapeHtml as h, bytes } from "../domain/html.js";
 import { packetAsset } from "../domain/packet-parts.js";
+import { frontends } from '../domain/frontends.js';
 export function packet(
   preset,
   {
@@ -13,7 +14,14 @@ export function packet(
   return `<div class="seed-packet" data-paper="${h(paper)}"><img class="packet-body" src="${packetAsset("paper", paper)}" alt=""><span class="packet-kicker">EXQUISITE CORPSE</span><span class="packet-title">${h(preset.name.toUpperCase())}</span><div class="packet-art" data-frame="${h(frame || "none")}">${backdrop ? `<img class="packet-backdrop" src="${packetAsset("backdrop", backdrop)}" alt="">` : ""}${illustration ? `<img class="packet-illustration" src="${h(illustration)}" alt="${h(preset.name)} seeds">` : sprite(preset.sprite)}${frame ? `<img class="packet-frame" src="${packetAsset("frame", frame)}" alt="">` : ""}</div><span class="packet-caption">${h(caption)}</span><span class="packet-bottom">PRESET SEEDS</span></div>`;
 }
 export function downloads(preset, { compact = false, customize = false } = {}) {
-  return `<div class="download-actions ${compact ? "compact" : ""}">${customize ? '<button class="pixel-button" data-start-customizer>Customize your packet</button>' : `<a class="pixel-button" href="${h(preset.downloads.preset.url)}" download>Download original preset ↓</a>`}${customize ? `<a class="secondary-link" href="${h(preset.downloads.preset.url)}" download>Download original preset ↓</a>` : ""}<a class="secondary-link" href="${h(preset.downloads.regex.url)}" download>Display regex ↓</a></div><p class="download-meta">Preset ${bytes(preset.downloads.preset.bytes)} · Regex ${bytes(preset.downloads.regex.bytes)}</p>`;
+  const edition=frontends.find(x=>x.id===preset.edition);
+  if(!edition)throw Error('Preset download edition is not configured');
+  const editions=preset.editions||[{id:preset.edition,description:preset.editionDescription,downloads:preset.downloads}];
+  return `<div class="edition-downloads" aria-label="Preset editions">${frontends.map(frontend=>{
+    const available=editions.find(x=>x.id===frontend.id),customizable=customize&&frontend.id===preset.edition;
+    const actions=available?`<div class="download-actions ${compact?'compact':''}">${customizable?`<button class="pixel-button" data-start-customizer>Customize ${frontend.short} packet</button>`:''}<a class="${customizable?'secondary-link':'pixel-button'}" href="${h(available.downloads.preset.url)}" download>Download ${customizable?'original ':''}${frontend.short} preset</a><a class="secondary-link" href="${h(available.downloads.regex.url)}" download>${frontend.short} display regex</a></div><p class="download-meta">Preset ${bytes(available.downloads.preset.bytes)} · Regex ${bytes(available.downloads.regex.bytes)}</p>`:'<p>The download files for this edition have not been added yet.</p>';
+    return `<section class="edition-download ${available?'available':'pending'}"><h3>${frontend.name} <span>${frontend.short}</span></h3>${available?.description?`<p class="edition-description">${h(available.description)}</p>`:''}${actions}</section>`;
+  }).join('')}</div>`;
 }
 const ingredientBadges = (ingredient) => (ingredient.badges || [])
   .map(badge => `<span class="ingredient-badge" data-tone="${h(badge.tone)}">${h(badge.label)}</span>`).join("");

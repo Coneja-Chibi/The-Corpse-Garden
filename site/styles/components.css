@@ -107,6 +107,13 @@
   margin-top: 15px;
   line-height: 1.9;
 }
+.edition-downloads { display: grid; gap: 16px; width: 100%; }
+.edition-download { border: 2px solid var(--line); padding: 14px; min-width: 0; }
+.edition-download h3 { font: 19px/1.5 var(--sign); margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
+.edition-download h3 span { font: 12px/1.5 var(--body); border: 1px solid var(--line); padding: 3px 7px; }
+.edition-download.pending { border-style: dashed; }
+.edition-download.pending p { font-size: 13px; margin: 0; }
+.edition-description { font-size: 13px; line-height: 1.7; margin-bottom: 14px; }
 .badge {
   display: inline-flex;
   padding: 5px 9px;

@@ -9,6 +9,8 @@ import { boardDisplay } from "./domain/board.js";
 import { createLibrary } from "./features/library.js";
 import { createModal } from "./features/modal.js";
 import { mountGreenhouse } from "./features/greenhouse.js";
+import changelog from "./views/changelog.js";
+import { mountChangelog } from "./features/changelog.js";
 
 const main = document.querySelector("#main");
 const modal = createModal(document.querySelector("#modal"));
@@ -46,7 +48,10 @@ function render() {
   if (route.type === "garden") main.innerHTML = garden(catalogue);
   else if (route.type === "guide") main.innerHTML = guide(catalogue[0]);
   else if (route.type === "about") main.innerHTML = about();
-  else if (route.type === "plant") {
+  else if (route.type === "changes") {
+    main.innerHTML = changelog(preset);
+    mountChangelog(main, preset, controller.signal);
+  } else if (route.type === "plant") {
     if (!customizations.has(preset.id)) customizations.set(preset.id, {});
     main.innerHTML = greenhouse(preset, boardDisplay(preset));
     mountGreenhouse(main, controller.signal);
@@ -58,8 +63,8 @@ function render() {
   } else main.innerHTML = noticeMarkup("This plot is unmarked.");
   current = route;
   document.title =
-    route.type === "plant"
-      ? `${preset.name} | The Corpse Garden`
+    route.type === "plant" || route.type === "changes"
+      ? `${preset.name}${route.type === "changes" ? " changelog" : ""} | The Corpse Garden`
       : route.type === "guide"
         ? "Setup guide | The Corpse Garden"
         : route.type === "about"

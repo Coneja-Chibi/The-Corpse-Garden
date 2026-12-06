@@ -1,6 +1,15 @@
 export default [
   {
     id: "egregore",
+    edition: "st",
+    editionDescription: "SillyTavern edition. Also works in RoleCall.",
+    additionalEditions: [{
+      id: "rc",
+      source: "editions/rc/preset.json",
+      regexSource: "editions/rc/regex.json",
+      description: "Enhanced RoleCall edition with additional systems. Use its matching RC display collection.",
+    }],
+    changelogUrl: "data/changelog/egregore.json",
     name: "Egregore",
     socialImage: "assets/egregore-social.png",
     plot: "01",

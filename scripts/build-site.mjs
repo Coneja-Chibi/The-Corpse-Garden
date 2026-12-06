@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 import definitions from '../content/presets.mjs';
 import { derivePreset } from './catalogue.mjs';
 import { escapeHtml } from '../site/js/domain/html.js';
+import { buildChangelog } from './changelog.mjs';
+import { buildEditions } from './editions.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = path.resolve(root, 'dist');
@@ -29,6 +31,8 @@ const siteUrl = 'https://coneja-chibi.github.io/The-Corpse-Garden/';
 for (const dir of ['data', 'downloads', 'gallery'])
   await mkdir(path.join(output, dir), { recursive: true });
 for (const { meta, preset, regex, entry, prompts, displayPreviews } of entries) {
+  const editionSources=await buildEditions(root,output,meta,entry,preset,regex);
+  if(meta.changelogUrl)await buildChangelog(root,output,editionSources);
   if (meta.socialImage) {
     const pageUrl = `${siteUrl}${meta.id}.html`;
     const imageUrl = `${siteUrl}${meta.socialImage}`;

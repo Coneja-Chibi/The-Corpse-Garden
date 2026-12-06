@@ -129,3 +129,51 @@ by components/model-badges.js in the inventory and guide.
 Anonymous public reviews are requested but not enabled: backend account choice
 and an active connection are still pending. GitHub Pages alone does not persist
 submissions. No review button claims a working service before it is connected.
+
+EGREGORE CHANGE JOURNAL AND EDITIONS
+The #/changes/egregore route is a native site view, linked from the greenhouse.
+content/changelog/notes.mjs owns the 67 handwritten reader explanations.
+content/changelog/versions.json owns edition labels and five archived revisions;
+the adjacent JSON snapshots are immutable source evidence. The current four
+published revisions are verified ST sources. The owner identified the current
+website edition as ST, also compatible with RC, and the newer supplied pair as
+the enhanced RC edition. Dreamset Refined is its first recorded RC release.
+editions/rc/preset.json and regex.json preserve those supplied files unchanged.
+content/presets.mjs owns the source mapping; scripts/editions.mjs derives each
+edition's download URLs, byte counts and hashes and copies its exact bytes.
+
+domain/frontends.js owns the RoleCall/RC and SillyTavern/ST names and URLs.
+components/packet.js owns the separate ST and RC download cards. The website
+customizer is explicitly labeled ST. The existing setup screenshots remain ST
+guidance; both frontend links and matching-file guidance are retained.
+
+scripts/changelog.mjs derives all 25 comparisons from the archived sources.
+domain/version-diff.js owns raw comparisons; domain/changelog.js binds those
+changes to handwritten explanations, including prompt-order inclusion changes.
+Reader notes are pinned to reviewed version IDs. Adding another RC or ST release
+requires reviewing the descriptions for that release; a missing explanation or
+unowned source change fails the build. Each edition's latest archive must match
+its canonical source pair. The existing ST download URLs and files are retained;
+RC uses downloads/egregore-rc.json and downloads/egregore-rc-regex.json.
+
+The approved A/D pixel artwork lives in assets/changelog/. artwork.json owns
+its measured frames, aliases and approved PNG hashes; the build rejects stale
+or changed assets. A is used for small items and D for major systems. Generation
+prompts accompany the eight unchanged PNG atlases. The browser renders only
+the sheets needed by the selected comparison. No generated raster was edited.
+
+The primary view shows readable BEFORE/AFTER notes. Exact source loads only
+when its disclosure is opened; it is rendered as escaped text, never executed.
+domain/changelog-data.js validates the fetched model and source records. Each
+fetch is bounded to 2 MiB; routing aborts pending work and removes listeners.
+styles/changelog.css is scoped to the quest-board component and loads on demand.
+
+Local verification: 35 Node checks passed, including actual-source comparison
+coverage, reversed explanations, empty-assessment copy, folded versus removed
+controls, missing-note rejection, schema/path rejection and ST/RC label checks.
+The built site was browser-tested for all 25 pairs, deferred source loading,
+reversed panels, greenhouse entry/return navigation, isolated ST history and
+the single-release RC history. All four built downloads matched their declared
+SHA-256 hashes in the browser. At 390px there was no page overflow. No browser
+console or CSP errors were reported. Screenshots are in ignored artifacts/.
+These are local-build results; deployment is verified separately after publishing.
