@@ -7,7 +7,7 @@ export default [
       id: "rc",
       source: "editions/rc/preset.json",
       regexSource: "editions/rc/regex.json",
-      description: "Persistent saved state through RoleCall’s regex captures and macros. The model sends changed records; saved knowledge, people, attention, voices, beliefs and open threads remain available.",
+      description: "Keeps story notes between replies, including secrets, people, beliefs and unfinished threads. Read or correct them in RoleCall’s Macros tab.",
       guideUrl: "#/guide/rc",
     }],
     changelogUrl: "data/changelog/egregore.json",
