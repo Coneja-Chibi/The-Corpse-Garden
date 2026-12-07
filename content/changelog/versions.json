@@ -41,11 +41,20 @@
   },
   {
     "id": "dreamset-local",
-    "label": "Dreamset Refined",
+    "label": "Dreamset Refined (previous download)",
     "date": "2026-12-06",
-    "status": "Current RC edition",
+    "status": "Previous site RC download",
     "url": null,
     "file": "dreamset-local.json",
+    "edition": "rc"
+  },
+  {
+    "id": "rolecall-persistent",
+    "label": "RoleCall Persistent",
+    "date": "2026-12-07",
+    "status": "Current RC edition",
+    "url": null,
+    "file": "rolecall-persistent.json",
     "edition": "rc"
   }
 ]

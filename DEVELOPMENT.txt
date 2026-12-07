@@ -132,22 +132,28 @@ submissions. No review button claims a working service before it is connected.
 
 EGREGORE CHANGE JOURNAL AND EDITIONS
 The #/changes/egregore route is a native site view, linked from the greenhouse.
-content/changelog/notes.mjs owns the 67 handwritten reader explanations.
-content/changelog/versions.json owns edition labels and five archived revisions;
+content/changelog/notes.mjs and notes-rolecall.mjs own 75 handwritten explanations.
+content/changelog/versions.json owns edition labels and six archived revisions;
 the adjacent JSON snapshots are immutable source evidence. The current four
 published revisions are verified ST sources. The owner identified the current
-website edition as ST, also compatible with RC, and the newer supplied pair as
-the enhanced RC edition. Dreamset Refined is its first recorded RC release.
-editions/rc/preset.json and regex.json preserve those supplied files unchanged.
+website edition as ST, also compatible with RC. The previously published
+Dreamset Refined download is retained as historical evidence. It lacked the
+persistent-state layer; the corrected canonical RC sources are the explicitly
+supplied Egregore - RoleCall.json and Egregore - RoleCall regex.json exports.
+editions/rc/preset.json and regex.json preserve those files unchanged: 160 prompt
+blocks, 209 rules, six new capture/context/display rules, and six schema sections.
 content/presets.mjs owns the source mapping; scripts/editions.mjs derives each
 edition's download URLs, byte counts and hashes and copies its exact bytes.
 
 domain/frontends.js owns the RoleCall/RC and SillyTavern/ST names and URLs.
 components/packet.js owns the separate ST and RC download cards. The website
 customizer is explicitly labeled ST. The existing setup screenshots remain ST
-guidance; both frontend links and matching-file guidance are retained.
+guidance. #/guide/rc is the dedicated saved-state guide; #/guide/st retains ST
+instructions. The guide explains capture commits, merge and patch, snapshot
+hydration for the original dashboard, saved-state prompt retrieval, Macros pages,
+schemas, editing/review, and selected-swipe/branch checkpoints.
 
-scripts/changelog.mjs derives all 25 comparisons from the archived sources.
+scripts/changelog.mjs derives all 36 comparisons from the archived sources.
 domain/version-diff.js owns raw comparisons; domain/changelog.js binds those
 changes to handwritten explanations, including prompt-order inclusion changes.
 Reader notes are pinned to reviewed version IDs. Adding another RC or ST release
@@ -168,12 +174,18 @@ domain/changelog-data.js validates the fetched model and source records. Each
 fetch is bounded to 2 MiB; routing aborts pending work and removes listeners.
 styles/changelog.css is scoped to the quest-board component and loads on demand.
 
-Local verification: 35 Node checks passed, including actual-source comparison
+The RC interpretation was checked against RoleCall's public saved-macros,
+regex-captures and egregore-rolecall guides, the supplied exports, and the local
+capture implementation/test source. The public converter example uses a different
+baseline; the site derives its counts and exact rules from these supplied files.
+This is source research, not a runtime test of RoleCall generation or persistence.
+
+Local verification: 36 Node checks passed, including actual-source comparison
 coverage, reversed explanations, empty-assessment copy, folded versus removed
 controls, missing-note rejection, schema/path rejection and ST/RC label checks.
-The built site was browser-tested for all 25 pairs, deferred source loading,
+The built site was browser-tested for all 36 pairs, deferred source loading,
 reversed panels, greenhouse entry/return navigation, isolated ST history and
-the single-release RC history. All four built downloads matched their declared
+both RC history entries and the RC guide. All four built downloads matched their declared
 SHA-256 hashes in the browser. At 390px there was no page overflow. No browser
 console or CSP errors were reported. Screenshots are in ignored artifacts/.
 These are local-build results; deployment is verified separately after publishing.

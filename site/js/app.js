@@ -3,6 +3,7 @@ import { header, footer, noticeMarkup } from "./components/shell.js";
 import garden from "./views/garden.js";
 import greenhouse from "./views/greenhouse.js";
 import guide from "./views/guide.js";
+import rolecallGuide from "./views/rolecall-guide.js";
 import about from "./views/about.js";
 import { mountCustomizer } from "./features/customizer.js";
 import { boardDisplay } from "./domain/board.js";
@@ -46,7 +47,7 @@ function render() {
   document.querySelector("#site-footer").innerHTML = footer();
   const preset = catalogue.find((p) => p.id === route.id);
   if (route.type === "garden") main.innerHTML = garden(catalogue);
-  else if (route.type === "guide") main.innerHTML = guide(catalogue[0]);
+  else if (route.type === "guide") main.innerHTML = route.edition==='rc'?rolecallGuide(catalogue[0]):guide(catalogue[0]);
   else if (route.type === "about") main.innerHTML = about();
   else if (route.type === "changes") {
     main.innerHTML = changelog(preset);
@@ -66,7 +67,7 @@ function render() {
     route.type === "plant" || route.type === "changes"
       ? `${preset.name}${route.type === "changes" ? " changelog" : ""} | The Corpse Garden`
       : route.type === "guide"
-        ? "Setup guide | The Corpse Garden"
+        ? `${route.edition==='rc'?'RoleCall':'SillyTavern'} setup guide | The Corpse Garden`
         : route.type === "about"
           ? "About the presets | The Corpse Garden"
           : "The Corpse Garden | Peculiar little presets";

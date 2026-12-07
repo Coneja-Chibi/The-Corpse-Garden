@@ -1,4 +1,5 @@
-const reviewedVersions=['97b4717','ced4096','c973396','957837b','dreamset-local'];
+import { persistentVersion, persistentOverrides, persistentNotes } from './notes-rolecall.mjs';
+const reviewedVersions=['97b4717','ced4096','c973396','957837b','dreamset-local',persistentVersion];
 const prompt=(id,title,before,after,states={})=>({id,title,kind:'prompts',icon:id,source:{kind:'prompts',ids:[id]},states:{0:before,4:after,...states}});
 const display=(id,title,before,after,states={})=>({id,title,kind:'regex',icon:id,source:{kind:'regex',icon:id},states:{0:before,4:after,...states}});
 const setting=(id,key,title,before,after)=>({id,title,kind:'settings',icon:id,source:{kind:'settings',ids:[key]},states:{0:before,4:after}});
@@ -214,5 +215,5 @@ export default [
   4:'The category tree removes the retired switches and Dialogue & Voice section. Spontaneity moves into Evaluation & Meta. These category changes keep the setup menus aligned with the revised preset.'}},
 ].map(note=>({...note,states:Object.fromEntries(reviewedVersions.map((id,index)=>{
   const milestone=Object.keys(note.states).map(Number).filter(i=>i<=index).sort((a,b)=>b-a)[0];
-  return [id,note.states[milestone]];
-}))}));
+  return [id,id===persistentVersion&&persistentOverrides[note.id]?persistentOverrides[note.id]:note.states[milestone]];
+}))})).concat(persistentNotes(reviewedVersions));

@@ -26,6 +26,8 @@ test('all version pairs have human notes for every changed source, including rev
   }
   assert.equal(compare(3,4).summary.sourceChanges,95);
   assert.equal(compare(3,4).summary.entries.length,67);
+  assert.equal(compare(4,5).summary.sourceChanges,12);
+  assert.equal(compare(4,5).summary.entries.find(x=>x.id==='rc-remember-memory').icon,'display-recover-contained');
 });
 
 test('the reader sees the purpose of the empty-assessment change and retained instructions',()=>{
@@ -50,7 +52,7 @@ test('a change with no manual explanation fails instead of silently disappearing
 
 test('the runtime decoder accepts actual legacy artwork IDs but rejects extra keys, missing pairs and unsafe paths',()=>{
   const comparisons=[];
-  for(let i=0;i<5;i++)for(let j=0;j<5;j++){const {summary}=compare(i,j);comparisons.push({...summary,sourceUrl:`data/changelog/${summary.from}-${summary.to}.json`});}
+  for(let i=0;i<source.versions.length;i++)for(let j=0;j<source.versions.length;j++){const {summary}=compare(i,j);comparisons.push({...summary,sourceUrl:`data/changelog/${summary.from}-${summary.to}.json`});}
   const data={schemaVersion:1,versions:source.versions.map(({id,label,date,status,url,edition})=>({id,label,date,status,url,edition})),comparisons,artwork:source.artwork.icons};
   assert.equal(decodeChangelog(data),data);
   assert.equal(data.artwork.some(x=>x.id==='worldInfoBefore'),true);

@@ -42,7 +42,7 @@ Some shall will thrive. Some will return to the grave. I just be tryin stuff. (T
 - [Exquisite Corpse - Egregore.json](<Exquisite Corpse - Egregore.json>)
 - [Egregore RegEx.json](<Egregore RegEx.json>)
 
-**Enhanced RoleCall (RC), with additional systems:**
+**RoleCall Persistent (RC), using saved regex captures and macros:**
 
 - [RC preset](editions/rc/preset.json)
 - [RC companion display](editions/rc/regex.json)
@@ -50,6 +50,15 @@ Some shall will thrive. Some will return to the grave. I just be tryin stuff. (T
 Keep each edition with its matching display file. The website's packet customizer
 edits the ST edition. The [quest-board changelog](https://coneja-chibi.github.io/The-Corpse-Garden/egregore.html#/changes/egregore)
 has handwritten before/after notes, separate edition histories, and an ST-to-RC comparison.
+
+The RC pack stores Knowledge, People, Attention, Voices, Beliefs and Open threads
+in RoleCall's existing `egregore` chat variable. The model emits changed records;
+merge captures retain omitted records, and patch captures apply explicit edits.
+The supplied captures request a full merged snapshot in the reply so the dashboard
+can display retained information. The preset includes its `macros_layout` section
+schema for reading and editing those same values in Prompting → Macros.
+See the [RC setup guide](https://coneja-chibi.github.io/The-Corpse-Garden/egregore.html#/guide/rc)
+and [RoleCall capture reference](https://rolecallstudios.com/docs/guides/regex-captures).
 
 ## Website preview and setup
 

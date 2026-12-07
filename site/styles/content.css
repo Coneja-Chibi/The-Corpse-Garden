@@ -13,15 +13,17 @@
 }
 .guide-hero .eyebrow,
 .guide-hero h1,
-.guide-hero > p:last-child {
+.guide-hero > p:not(.eyebrow) {
   background: #352735;
   display: table;
   padding: 10px 15px;
 }
 .guide-hero h1 {
   margin: 13px 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
-.guide-hero > p:last-child {
+.guide-hero > p:not(.eyebrow) {
   max-width: 620px;
   font-size: 14px;
 }

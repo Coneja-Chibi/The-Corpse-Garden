@@ -1,5 +1,127 @@
 [
   {
+    "id": "22efd8d9-7dac-5674-af2c-fd89ce3026ba",
+    "scriptName": "Egregore RC · Remember memory",
+    "findRegex": "/<egregore_memory>\\s*([\\s\\S]*?)\\s*<\\/egregore_memory>/g",
+    "replaceString": "$&",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": false,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null,
+    "rolecall": {
+      "capture": {
+        "mode": "json",
+        "group": "1",
+        "variable": "egregore",
+        "operation": "merge",
+        "identity": "id",
+        "snapshot": true
+      }
+    }
+  },
+  {
+    "id": "f52bb6c2-b49c-50f6-ab85-5c7e07727485",
+    "scriptName": "Egregore RC · Remember patch",
+    "findRegex": "/<egregore_patch>\\s*([\\s\\S]*?)\\s*<\\/egregore_patch>/g",
+    "replaceString": "$&",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": false,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null,
+    "rolecall": {
+      "capture": {
+        "mode": "json",
+        "group": "1",
+        "variable": "egregore",
+        "operation": "patch",
+        "identity": "id",
+        "snapshot": true
+      }
+    }
+  },
+  {
+    "id": "a128ec81-8d90-5bf0-a58d-03966f7f1af7",
+    "scriptName": "Egregore RC · Hide historical memory snapshots",
+    "findRegex": "/<egregore_(?:memory|patch)>[\\s\\S]*?<\\/egregore_(?:memory|patch)>\\s*/gi",
+    "replaceString": "",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": false,
+    "promptOnly": true,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": 0,
+    "maxDepth": null
+  },
+  {
+    "id": "fbd870a1-8eff-5777-a747-6b301da952c1",
+    "scriptName": "Egregore RC · Empty generated metadata blocks",
+    "findRegex": "/<egregore_(assessment|memory|patch)>\\s*\\{\\s*\\}\\s*<\\/egregore_\\1>\\s*/gi",
+    "replaceString": "",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "912a3319-d121-5ee7-a3f4-54b705fcf743",
+    "scriptName": "Egregore RC · Combine transient assessment and hydrated memory",
+    "findRegex": "/<egregore_assessment>\\s*\\{([\\s\\S]*?)\\}\\s*<\\/egregore_assessment>\\s*<egregore_(?:memory|patch)>\\s*\\{([\\s\\S]*?)\\}\\s*<\\/egregore_(?:memory|patch)>/gi",
+    "replaceString": "<think>{$1,$2}</think>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "445fa615-78f5-54af-a9ca-b76785c4444a",
+    "scriptName": "Egregore RC · Adapt Egregore tags for original dashboard",
+    "findRegex": "/<([/]?)egregore_(?:assessment|memory|patch)>/gi",
+    "replaceString": "<$1think>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
     "id": "976cbdf0-1824-5d48-ac85-de8d9e9a80a3",
     "scriptName": "🪦 Egregore · Empty assessment",
     "findRegex": "/^(\\s*(?:<invocation>[\\s\\S]*?<\\/invocation>\\s*)?)<(?:egregore_assessment|think|assessment)\\s*>\\s*\\{\\s*\\}\\s*<\\/(?:egregore_assessment|think|assessment)\\s*>[ \\t]*/i",
