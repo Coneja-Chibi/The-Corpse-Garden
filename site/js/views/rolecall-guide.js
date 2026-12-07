@@ -1,4 +1,4 @@
-﻿import { escapeHtml as h } from '../domain/html.js';
+import { escapeHtml as h } from '../domain/html.js';
 import { downloads } from '../components/packet.js';
 import { guideEditionLinks } from '../components/frontend-links.js';
 
@@ -10,4 +10,3 @@ export default preset=>`<div class="guide-page"><section class="guide-hero"><p c
 <section class="panel guide-step" id="rc-history"><span class="step-number">05</span><h2>Alternate replies keep their own notes.</h2><p>If you switch between alternate replies, also called swipes, or choose a different conversation branch, RoleCall uses the notes saved with that version of the story.</p><p>Notes update when a new reply finishes. Opening an old reply doesn’t save its contents again. Messages from before you added the RC pack won’t automatically gain saved notes.</p></section>
 <section class="panel guide-step" id="rc-references"><h2>Want to look further?</h2><p>For the differences between releases, <a href="#/changes/${h(preset.id)}">open the quest board</a> and choose the versions you’re moving between.</p><details><summary>Technical help for RoleCall’s memory tools</summary><p>These explain RoleCall’s general tools if you want to understand or customize them:</p><ul><li><a href="https://rolecallstudios.com/docs/guides/saved-macros" target="_blank" rel="noopener">Reading and editing saved information in Macros</a></li><li><a href="https://rolecallstudios.com/docs/guides/regex-captures" target="_blank" rel="noopener">How regex rules save information from replies</a></li></ul></details></section>
 </div></div></div>`;
-
