@@ -21,6 +21,7 @@ test('all version pairs have human notes for every changed source, including rev
       const inverted=reverse.summary.entries.find(x=>x.id===entry.id);
       assert.equal(entry.before,inverted.after);
       assert.equal(entry.after,inverted.before);
+      assert.deepEqual(entry.sources.map(x=>x.id),forward.technical[entry.id].map(x=>x.id));
     }
     assert.equal(decodeTechnical(forward.technical,forward.summary.entries),forward.technical);
   }
@@ -30,6 +31,11 @@ test('all version pairs have human notes for every changed source, including rev
   assert.equal(compare(4,5).summary.entries.find(x=>x.id==='rc-remember-memory').icon,'display-recover-contained');
   const latest=compare(5,7).summary;
   assert.ok(latest.entries.some(x=>x.id==='mq_exquisite_corpse'));
+  const knowledge=latest.entries.find(x=>x.id==='psd_metagaming');
+  assert.equal(knowledge.scope,'prompt');
+  assert.equal(knowledge.sources[0].name,'Information economy & metagaming');
+  assert.match(knowledge.after,/Added a Pushback-only instruction/);
+  assert.equal(latest.entries.find(x=>x.id==='rc-events-capture').scope,'system');
   assert.ok(latest.entries.some(x=>x.id==='rc-hide-null-rows'));
   assert.equal(source.versions[6].label,source.versions[7].label);
   const stUpdate=compare(3,6).summary;
@@ -60,13 +66,15 @@ test('a change with no manual explanation fails instead of silently disappearing
 test('the runtime decoder accepts actual legacy artwork IDs but rejects extra keys, missing pairs and unsafe paths',()=>{
   const comparisons=[];
   for(let i=0;i<source.versions.length;i++)for(let j=0;j<source.versions.length;j++){const {summary}=compare(i,j);comparisons.push({...summary,sourceUrl:`data/changelog/${summary.from}-${summary.to}.json`});}
-  const data={schemaVersion:1,versions:source.versions.map(({id,label,date,status,url,edition})=>({id,label,date,status,url,edition})),comparisons,artwork:source.artwork.icons};
+  const data={schemaVersion:2,versions:source.versions.map(({id,label,date,status,url,edition})=>({id,label,date,status,url,edition})),comparisons,artwork:source.artwork.icons};
   assert.equal(decodeChangelog(data),data);
   assert.equal(data.artwork.some(x=>x.id==='worldInfoBefore'),true);
   assert.throws(()=>decodeChangelog({...data,extra:true}),/Invalid/);
   assert.throws(()=>decodeChangelog({...data,comparisons:comparisons.slice(1)}),/Invalid/);
   const invalid=structuredClone(data);invalid.artwork[0].path='../secret.png';
   assert.throws(()=>decodeChangelog(invalid),/Invalid/);
+  const badScope=structuredClone(data);badScope.comparisons.find(x=>x.entries.length).entries[0].scope='unknown';
+  assert.throws(()=>decodeChangelog(badScope),/Invalid/);
 });
 
 test('the changelog route stays inside the known preset catalogue and has a greenhouse entry link',async()=>{

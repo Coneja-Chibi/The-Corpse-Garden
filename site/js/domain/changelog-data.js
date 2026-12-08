@@ -10,7 +10,7 @@ const counts=value=>{object(value,['prompts','regex']);integer(value.prompts);in
 
 export function decodeChangelog(data){
   object(data,['schemaVersion','versions','comparisons','artwork']);
-  if(data.schemaVersion!==1)fail();
+  if(data.schemaVersion!==2)fail();
   list(data.versions,20);list(data.comparisons,400);list(data.artwork,512);
   const versions=new Set(),art=new Set(),pairs=new Set();
   for(const v of data.versions){
@@ -38,7 +38,10 @@ export function decodeChangelog(data){
     integer(c.sourceChanges);counts(c.before);counts(c.after);list(c.entries,512);
     const entries=new Set();
     for(const e of c.entries){
-      object(e,['id','title','kind','icon','type','before','after']);id(e.id);string(e.title,200);string(e.before);string(e.after);
+      object(e,['id','title','kind','scope','sources','icon','type','before','after']);id(e.id);string(e.title,200);string(e.before);string(e.after);
+      if(!['system','prompt','display','setup'].includes(e.scope))fail();
+      list(e.sources,256);if(!e.sources.length)fail();
+      for(const source of e.sources){object(source,['id','name']);id(source.id);string(source.name,300);}
       if(entries.has(e.id)||!art.has(e.icon)||!['prompts','regex','settings','categories'].includes(e.kind)||!['added','removed','edited'].includes(e.type))fail();
       entries.add(e.id);
     }

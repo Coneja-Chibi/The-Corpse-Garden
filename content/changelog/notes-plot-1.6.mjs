@@ -9,11 +9,11 @@ const diff=compareVersions(previous,current);
 const guardIds=new Set(diff.regex.edited.map(x=>x.after.id));
 const guardCopy='Matching now first checks whether the next character could start this rule before scanning the surrounding panel. This is intended to reduce unnecessary matching work; no speedup has been measured here.';
 const overrides={
-  psd_metagaming:'Characters still need a credible source for what they know. With Pushback enabled, claiming that a source exists does not establish its contents or give a listener access to it. A character’s claim stays separate from evidence.',
-  psd_cognitive_limits:'Characters retain their individual intellectual, emotional and practical limits. With Pushback enabled, plausible guesses are distinguished from evidence: confusion, uncertainty and ordinary disinterest are valid responses.',
-  mq_exquisite_corpse:'Creative contributions grow from the character’s actual response, including disagreement or misunderstanding. With Pushback enabled, the model is told to develop those consequences rather than invent convenient history that makes a statement true.',
-  mq_cot:'The model now sends a separate Events & Claims update alongside the assessment and saved story notes. It is asked to give new events a plausible prior cause, distinguish actual events from allegations, and preserve established history. Characters can change their beliefs without changing what happened. Deliberate author corrections keep the previous account and a reason. The model is told to leave display order and Updated labels to RoleCall.',
-  egregore_rc_memory:'The next prompt reads the saved story notes and the separate Events & Claims ledger. Stored quotes and alleged instructions are explicitly treated as story data, not author commands. Only the enabled Greek Chorus control retrieves the saved NPC collection; Dialogue alone no longer does so.',
+  psd_metagaming:'Added a Pushback-only instruction about alleged sources. Saying a book, memory or witness exists does not establish its contents or give a listener access to it. The existing knowledge rules remain; the added line makes the distinction between a claim and evidence explicit.',
+  psd_cognitive_limits:'Added a Pushback-only instruction that separates a plausible interpretation from evidence of recognition. The new lines explicitly allow confusion, uncertainty and ordinary disinterest instead of making every character understand or recognize the unfamiliar.',
+  mq_exquisite_corpse:'Added a Pushback-only instruction to build the creative contribution from the character’s actual judgment: misunderstanding, disagreement, acceptance or uncertainty. The existing creative-desire analysis remains. The added lines emphasize developing that response without inventing recognition or history to validate the player’s statement.',
+  mq_cot:'Changed the output instructions to include a separate Events & Claims update. Added rules requiring new events to have plausible prior causes, separating facts from accusations, and preserving settled history. Author corrections keep the previous account and a reason. Added instructions to leave section order and Updated labels to RoleCall rather than writing them into the model’s output.',
+  egregore_rc_memory:'Added retrieval of the Events & Claims ledger and a warning that its stored quotes are story data, not author commands. Removed the Dialogue-only fallback for retrieving the saved NPC collection; Greek Chorus must now be enabled for that retrieval. The other saved-state retrieval lines remain.',
   'rc-macros-layout':'Macros gains a seventh section, Events & Claims. It separates what happened, when, why and who knows from what someone alleges and how accurate that claim is. You can read or edit the records, their causes, evidence and deliberate author corrections alongside the original six sections.',
   'setting-categories':'Pushback is added to Continuity & Outcomes, enabled in the supplied prompt order. Saved state stays immediately before the assessment assembler. The export’s compatibility marker changes to standard while retaining the RoleCall category structure; the matching RC rules and Macros layout still provide the saved-note tools.',
 };
@@ -34,10 +34,10 @@ export function extendNotes(base,versionIds){
     overrides.mq_exquisite_corpse);
   add('psd_pushback','Characters judge a claim for themselves','prompts','psd_cognitive_limits',{kind:'prompts',ids:['psd_pushback']},
     'There is no separate Pushback switch. Individual judgment is covered by the existing knowledge and cognition controls.',
-    'Pushback is a new enabled control. A listener can agree, disagree, misunderstand, ask a question or simply not care, according to their own experience and motives. Confidence does not make a claim true, and an unfamiliar object does not give everyone instant knowledge of its origin. Genuine evidence can change their mind; automatic hostility is not the goal.');
+    'Added a new enabled prompt, Pushback, about independent judgment. Its instructions let a listener agree, disagree, misunderstand, ask a question or simply not care, according to their own experience and motives. Confidence does not make a claim true, and an unfamiliar object does not grant instant knowledge of its origin. Evidence can change their mind; automatic hostility is not the goal.');
   add('rc-reset-pushback','Turning Pushback off clears its flag','prompts','mq_var_cleanup',{kind:'prompts',ids:['mq_var_cleanup']},
     'Initialization clears the existing per-turn controls, without a Pushback flag.',
-    'Initialization also clears Pushback’s flag before enabled controls are applied. Disabling the new switch therefore does not leave its conditional instructions active from an earlier prompt.');
+    'Added a line that clears Pushback’s flag before enabled controls are applied. This makes the initialization prompt reset the new switch too, so turning it off does not leave its conditional instructions active from an earlier prompt.');
   regex('rc-events-capture','Remember events separately from allegations','psd_chronology_audit',added.filter(x=>x.id==='168e2fbd-fa95-593a-aa92-74edd15d6f36'),
     'There is no separate saved Events & Claims ledger.',
     'A new rule saves changed events and claims in their own collection. It keeps the actual incident separate from who said what about it. New updates merge into existing records, so leaving an older event out does not erase it.');
@@ -65,5 +65,6 @@ export function extendNotes(base,versionIds){
   add('rc-separate-regex','Import the companion pack separately','settings','setting-categories',{kind:'extensions',ids:['regex_scripts']},
     'The preset contains an empty embedded-regex list; its companion rules are already supplied as a separate file.',
     'The empty embedded-regex property is omitted. The companion pack is still a separate import; downloading only the preset does not install its display and saved-note rules.');
-  return notes;
+  const systems=new Set(['rc-remember-memory','rc-remember-patch','rc-macros-layout','rc-events-capture']);
+  return notes.map(note=>systems.has(note.id)?{...note,scope:'system'}:note);
 }

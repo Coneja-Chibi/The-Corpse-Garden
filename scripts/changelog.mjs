@@ -41,7 +41,7 @@ export async function buildChangelog(root, output, editionSources) {
     await writeFile(path.join(output,sourceUrl),JSON.stringify(technical));
     comparisons.push({...summary,sourceUrl});
   }
-  const data={schemaVersion:1,versions:versions.map(({id,label,date,status,url,edition})=>({id,label,date,status,url,edition})),comparisons,artwork:artwork.icons};
+  const data={schemaVersion:2,versions:versions.map(({id,label,date,status,url,edition})=>({id,label,date,status,url,edition})),comparisons,artwork:artwork.icons};
   await writeFile(path.join(directory,'egregore.json'),JSON.stringify(data));
   console.log(`Built ${notes.length} handwritten changelog notes across ${comparisons.length} version comparisons.`);
 }

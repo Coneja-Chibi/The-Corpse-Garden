@@ -51,7 +51,11 @@ export function compareForReaders(versions, fromIndex, toIndex, notes) {
     for (const record of records) covered.add(note.source.kind + ':' + record.id);
     technical[note.id] = records;
     const absent = version => ['prompts','regex'].includes(note.source.kind) && note.source.ids.every(id => !collection(version,note.source.kind).some(x => identifier(x) === id));
-    return [{ id:note.id, title:note.title, kind:note.kind, icon:note.icon, type:absent(from)?'added':absent(to)?'removed':'edited', before:note.states[from.id], after:note.states[to.id] }];
+    const sources=records.map(({id})=>{
+      const record=['prompts','regex'].includes(note.source.kind)?collection(to,note.source.kind).find(x=>identifier(x)===id)??collection(from,note.source.kind).find(x=>identifier(x)===id):null;
+      return {id,name:(record?.name??record?.scriptName??id).replace(/^[^\p{L}\p{N}]+/u,'').trim()};
+    });
+    return [{ id:note.id, title:note.title, kind:note.kind, scope:note.scope??({prompts:'prompt',regex:'display',settings:'setup',categories:'setup'}[note.kind]), sources, icon:note.icon, type:absent(from)?'added':absent(to)?'removed':'edited', before:note.states[from.id], after:note.states[to.id] }];
   });
   for (const kind of ['prompts','regex']) {
     for (const type of ['added','removed','edited','moved']) for (const record of diff[kind][type]) {

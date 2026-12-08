@@ -200,3 +200,12 @@ is byte-identical to the newest supplied pack; the supplied RC preset differs
 only in its public name. ST differs from its preceding source only in name.
 All four built downloads matched their declared browser SHA-256 hashes; the guide
 fit the 390px viewport without overflow. No browser console warnings/errors.
+
+The change journal now distinguishes system changes, individual prompt edits,
+display rules and setup. Note authors mark system-level entries in their owner;
+other scopes derive from source kind. Source names derive from changed records,
+not icon labels. Schema version 2 validates scope and bounded source-name lists.
+The latest prompt notes explicitly identify the added/removed instructions.
+Gold-and-wood scrollbars cover the journal page, notice list and source panels;
+controls retain native scrolling and keyboard behavior. All 64 comparisons,
+filters, exact-source loading and the mobile horizontal list were browser-checked.

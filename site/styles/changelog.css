@@ -1,3 +1,4 @@
+.quest-board, html:has(.quest-board) { --scroll-track:#513820; --scroll-thumb:#e8bf68; --scroll-edge:#82562b; }
 .quest-board {
   --ink: #3d3021;
   --paper: #efd7a7;
@@ -51,6 +52,7 @@
 .quest-board .quest-ribbon strong { font: 17px/1.5 var(--sign); flex: 1; }
 .quest-board .quest-ribbon > span { font: 17px var(--sign); color: #ffdc7b; background: #294e31; border: 1px solid #b5bb70; padding: 4px 7px; }
 .quest-board .quest-categories { display: flex; gap: 6px; flex-wrap: wrap; padding: 15px 0; }
+.quest-board .quest-notice-help { padding: 12px 2px 0; font-size: 12px; line-height: 1.7; color: #2e2016; }
 .quest-board .quest-categories button { font-size: 12px; padding: 6px 8px; min-height: 34px; }
 .quest-board .quest-categories button span { font: 12px var(--body); margin-left: 7px; }
 .quest-board .quest-notices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 17px 14px; padding: 11px 8px 18px; max-height: 760px; overflow: auto; align-content: start; }
@@ -66,13 +68,27 @@
 .quest-board .quest-pin { position: absolute; width: 12px; height: 12px; left: calc(50% - 6px); top: -7px; background: #eaab44; border: 2px solid #7e482b; box-shadow: inset 2px 2px #ffe39a,2px 3px #48332188; z-index: 1; }
 .quest-board .quest-notice:nth-child(3n) .quest-pin { background: #4aab91; border-color: #265f4d; box-shadow: inset 2px 2px #a1d2ac,2px 3px #48332188; }
 .quest-board .quest-notice-top { display: flex; justify-content: space-between; gap: 8px; background: var(--notice-color); color: var(--notice-ink); padding: 10px 9px 9px; border-bottom: 2px solid var(--notice-deep); font: 12px/1.5 var(--sign); overflow-wrap: anywhere; }
-.quest-board .quest-notice-top > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.quest-board .quest-notice-top > span:first-child { min-width: 0; }
 .quest-board .quest-notice-top > span:last-child { flex-shrink: 0; white-space: nowrap; }
 .quest-board .quest-notice-art { display: grid; place-items: center; margin: 12px auto 4px; width: 80px; height: 76px; background: radial-gradient(ellipse,var(--notice-light) 0 49%,transparent 50%); }
 .quest-board .quest-notice-art .quest-art { width: 72px; height: 72px; }
 .quest-board .system-notice .quest-notice-art { width: 120px; height: 112px; }
 .quest-board .system-notice .quest-notice-art .quest-art { width: 112px; height: 112px; }
 .quest-board .quest-notice-name { font: 600 14px/1.6 var(--body); overflow-wrap: anywhere; flex: 1; padding: 6px 10px 12px; }
+.quest-board .quest-notice-source { padding: 4px 9px; font: 12px/1.5 var(--body); color: #49351f; overflow-wrap: anywhere; }
+.quest-board .quest-notice-source:empty { display: none; }
+.quest-board .quest-source-label { padding: 0 0 18px; font-size: 14px; overflow-wrap: anywhere; }
+.quest-board .quest-source-label summary { cursor: pointer; min-height: 24px; }
+.quest-board .quest-source-label ul { max-height: 240px; overflow: auto; padding-left: 24px; }
+:is(html:has(.quest-board),.quest-board :is(.quest-notices,.quest-technical pre,.quest-source-label ul)) { scrollbar-color: var(--scroll-thumb) var(--scroll-track); scrollbar-gutter: stable; }
+@supports selector(::-webkit-scrollbar) {
+  :is(html:has(.quest-board),.quest-board :is(.quest-notices,.quest-technical pre,.quest-source-label ul)) { scrollbar-color: auto; }
+  :is(html:has(.quest-board),.quest-board :is(.quest-notices,.quest-technical pre,.quest-source-label ul))::-webkit-scrollbar { width: 24px; height: 24px; }
+  :is(html:has(.quest-board),.quest-board :is(.quest-notices,.quest-technical pre,.quest-source-label ul))::-webkit-scrollbar-track { background: var(--scroll-track); border: 3px solid var(--scroll-edge); box-shadow: inset 2px 2px #281f18; }
+  :is(html:has(.quest-board),.quest-board :is(.quest-notices,.quest-technical pre,.quest-source-label ul))::-webkit-scrollbar-thumb { min-height: 44px; background: var(--scroll-thumb); border: 3px solid var(--scroll-track); box-shadow: inset 3px 3px #ffe6a0,inset -3px -3px #a87432; }
+  :is(html:has(.quest-board),.quest-board :is(.quest-notices,.quest-technical pre,.quest-source-label ul))::-webkit-scrollbar-thumb:hover { background: #ffe098; }
+  :is(html:has(.quest-board),.quest-board :is(.quest-notices,.quest-technical pre,.quest-source-label ul))::-webkit-scrollbar-corner { background: var(--scroll-track); }
+}
 .quest-board .quest-notice-bottom { display: flex; justify-content: space-between; gap: 5px; border-top: 1px dashed #b58b4e; margin: 0 9px; padding: 9px 0 11px; font: 12px/1.5 var(--sign); color: var(--notice-deep); }
 .quest-board .quest-notice-bottom span:last-child { text-decoration: underline; text-underline-offset: 3px; }
 .quest-board .quest-detail { min-width: 0; background: var(--paper); padding: 16px 19px 20px; border: 4px solid #4d3422; box-shadow: inset 0 0 0 2px #bd955b,4px 5px #3c2d1d66; }
