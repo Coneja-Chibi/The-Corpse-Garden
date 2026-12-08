@@ -6,6 +6,7 @@ import { derivePreset } from './catalogue.mjs';
 import { escapeHtml } from '../site/js/domain/html.js';
 import { buildChangelog } from './changelog.mjs';
 import { buildEditions } from './editions.mjs';
+import { versionAssets } from './version-assets.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = path.resolve(root, 'dist');
@@ -71,6 +72,7 @@ await writeFile(
   JSON.stringify(entries.map((e) => e.entry)),
 );
 await writeFile(path.join(output, '.nojekyll'), '');
+await versionAssets(output);
 console.log(
   `Built ${entries.length} preset page(s) in dist/. Source downloads copied without modification.`,
 );

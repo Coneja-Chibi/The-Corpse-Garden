@@ -1,4 +1,5 @@
 import { parseRoute } from "./domain/router.js";
+import { assetUrl } from './asset-url.js';
 import { header, footer, noticeMarkup } from "./components/shell.js";
 import garden from "./views/garden.js";
 import greenhouse from "./views/greenhouse.js";
@@ -103,7 +104,7 @@ window.addEventListener("hashchange", () => {
   if (catalogue.length) render();
 });
 try {
-  const response = await fetch("data/catalogue.json", { cache: "no-cache" });
+  const response = await fetch(assetUrl("data/catalogue.json"), { cache: "no-cache" });
   if (!response.ok) throw Error("Catalogue unavailable");
   const data = await response.json();
   if (

@@ -2,11 +2,12 @@ import { escapeHtml as h } from '../domain/html.js';
 import { decodeChangelog, decodeTechnical } from '../domain/changelog-data.js';
 import { frontends } from '../domain/frontends.js';
 import { changeScopes } from '../domain/change-scopes.js';
+import { assetUrl } from '../asset-url.js';
 
 const kinds=[['all','ALL CHANGES'],...changeScopes.map(x=>[x.id,x.label])];
 const scopeLabel=Object.fromEntries(changeScopes.map(x=>[x.id,x.notice]));
 async function readJson(url,signal){
-  const response=await fetch(url,{signal});
+  const response=await fetch(assetUrl(url),{signal});
   if(!response.ok)throw Error('The changelog could not load.');
   const bytes=await response.arrayBuffer();
   if(bytes.byteLength>2*1024*1024)throw Error('Changelog data exceeds the supported size.');
@@ -16,7 +17,7 @@ async function readJson(url,signal){
 export async function mountChangelog(main,preset,signal){
   const root=main.querySelector('.quest-board');
   if(!document.querySelector('#changelog-styles')){
-    const link=document.createElement('link');link.id='changelog-styles';link.rel='stylesheet';link.href='styles/changelog.css';document.head.append(link);
+    const link=document.createElement('link');link.id='changelog-styles';link.rel='stylesheet';link.href=assetUrl('styles/changelog.css');document.head.append(link);
   }
   try{
     if(preset.changelogUrl!==`data/changelog/${preset.id}.json`)throw Error('Invalid changelog location');

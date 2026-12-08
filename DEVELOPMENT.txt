@@ -214,3 +214,14 @@ Reader comparisons order notices by the shared change-scopes catalogue: systems,
 prompt edits, display, then setup. Preset name metadata is excluded from reader
 notes and relevant-source totals; a name-only update shows no differences. Raw
 version comparison and archived exports retain the name for source fidelity.
+
+Build cache consistency: scripts/version-assets.mjs derives one content version
+from generated JS/CSS/HTML/JSON and stamps entry assets plus relative module
+imports. js/asset-url.js reads its stamped module URL and versions catalogue,
+changelog, source, dynamic stylesheet and download requests. Source JSON remains
+byte-identical. The generated files are not authoritative or committed.
+37 Node checks pass. A real browser warm-cache fixture served immutable assets:
+unversioned release B still showed A/24/red; versioned B loaded B/23/green after
+normal navigation, without cache disabling or forced reload. Full-site local UI
+verified 23 notices, system-first ordering, no name-change note, filters, exact
+source and matching request versions. Screenshots remain in ignored artifacts/.

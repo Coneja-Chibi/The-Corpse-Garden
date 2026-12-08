@@ -1,8 +1,9 @@
+import { assetUrl } from '../asset-url.js';
 import { createCustomization } from "../domain/customization.js";
 
 const MAX_BYTES = 2 * 1024 * 1024;
 async function readFile(url, signal) {
-  const response = await fetch(url, { signal });
+  const response = await fetch(assetUrl(url), { signal });
   if (
     !response.ok ||
     Number(response.headers.get("content-length")) > MAX_BYTES

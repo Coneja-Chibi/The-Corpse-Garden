@@ -1,3 +1,4 @@
+import { assetUrl } from './asset-url.js';
 import { packet } from "./components/packet.js";
 import { packetParts } from "./domain/packet-parts.js";
 import { escapeHtml as h } from "./domain/html.js";
@@ -7,7 +8,7 @@ const preview = document.querySelector("#packet-preview");
 const status = document.querySelector("#kit-status");
 
 async function start() {
-  const response = await fetch("data/catalogue.json", { cache: "no-cache" });
+  const response = await fetch(assetUrl("data/catalogue.json"), { cache: "no-cache" });
   if (!response.ok) throw Error("The preset catalogue could not load.");
   const catalogue = await response.json();
   const preset = catalogue[0];
