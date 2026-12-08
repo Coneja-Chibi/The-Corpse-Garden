@@ -16,8 +16,8 @@ test("older metadata cannot display null as README prose", () => {
 });
 
 test("source markers become headings with README guides while instructions stay expandable", async () => {
-  const bytes = await readFile(new URL("../Exquisite Corpse - Egregore.json", import.meta.url));
-  const regex = await readFile(new URL("../Egregore RegEx.json", import.meta.url));
+  const bytes = await readFile(new URL("../" + definitions[0].source, import.meta.url));
+  const regex = await readFile(new URL("../" + definitions[0].regexSource, import.meta.url));
   const { prompts } = derivePreset(definitions[0], bytes, regex);
   assert.ok(prompts.filter(p => p.kind !== "option").every(p => p.introduction?.length >= 60));
   const { html, count } = originalBlocks(prompts, "");

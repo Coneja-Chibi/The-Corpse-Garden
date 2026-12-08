@@ -8,8 +8,8 @@ import definitions from "../content/presets.mjs";
 import { optionCard } from "../site/js/components/option-card.js";
 import { createCustomization } from "../site/js/domain/customization.js";
 
-const presetBytes = await readFile(new URL("../Exquisite Corpse - Egregore.json", import.meta.url));
-const regexBytes = await readFile(new URL("../Egregore RegEx.json", import.meta.url));
+const presetBytes = await readFile(new URL("../" + definitions[0].source, import.meta.url));
+const regexBytes = await readFile(new URL("../" + definitions[0].regexSource, import.meta.url));
 const scripts = JSON.parse(regexBytes);
 const source = JSON.parse(presetBytes);
 

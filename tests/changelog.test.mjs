@@ -28,6 +28,13 @@ test('all version pairs have human notes for every changed source, including rev
   assert.equal(compare(3,4).summary.entries.length,67);
   assert.equal(compare(4,5).summary.sourceChanges,12);
   assert.equal(compare(4,5).summary.entries.find(x=>x.id==='rc-remember-memory').icon,'display-recover-contained');
+  const latest=compare(5,7).summary;
+  assert.ok(latest.entries.some(x=>x.id==='mq_exquisite_corpse'));
+  assert.ok(latest.entries.some(x=>x.id==='rc-hide-null-rows'));
+  assert.equal(source.versions[6].label,source.versions[7].label);
+  const stUpdate=compare(3,6).summary;
+  assert.deepEqual(stUpdate.entries.map(x=>x.id),['setting-name']);
+  assert.throws(()=>decodeTechnical({large:Array.from({length:257},()=>({id:'rule',fields:[]}))},[{id:'large'}]),/Invalid/);
 });
 
 test('the reader sees the purpose of the empty-assessment change and retained instructions',()=>{
@@ -79,6 +86,6 @@ test('frontend labels do not silently offer the ST files as an RC download',()=>
   const pending=html.slice(html.indexOf('edition-download pending'));
   assert.doesNotMatch(pending,/href=|download>/);
   assert.throws(()=>downloads({...preset,edition:'unknown'}),/not configured/);
-  assert.equal(source.versions.filter(x=>x.edition==='st').length,4);
+  assert.equal(source.versions.filter(x=>x.edition==='st').length,5);
   assert.equal(source.versions.at(-1).edition,'rc');
 });

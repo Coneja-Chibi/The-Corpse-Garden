@@ -1,12 +1,12 @@
-export const persistentVersion='rolecall-persistent';
+export const persistentVersion='plot-1-5';
 export const persistentOverrides={
   mq_cot:'The assessment is split into this turn’s transient decisions and a separate memory delta. Only changed knowledge, people, attention, voices, beliefs and open threads need to be emitted. RoleCall merges those updates into saved state; omitted records remain stored. Explicit JSON Patch edits handle corrections and deletions. The original writing rules and switches still govern what the model computes.',
-  'setting-name':'The supplied preset is named Egregore · RoleCall Persistent.',
+  'setting-name':'The imported preset uses its public plot number.',
   'setting-categories':'The export is explicitly marked as a RoleCall edition. Its Final Assembly category includes Saved state immediately before the JSON submission assembler. The existing category consolidation remains in place.',
 };
 
 export function persistentNotes(versionIds){
-  const note=(id,title,kind,icon,source,before,after)=>({id,title,kind,icon,source,states:Object.fromEntries(versionIds.map(version=>[version,version===persistentVersion?after:before]))});
+  const note=(id,title,kind,icon,source,before,after)=>({id,title,kind,icon,source,states:Object.fromEntries(versionIds.map(version=>[version,(version===persistentVersion||version==='plot-1-6')?after:before]))});
   const regex=(id,title,icon,sourceId,before,after)=>note(id,title,'regex',icon,{kind:'regex',ids:[sourceId]},before,after);
   return [
     note('egregore_rc_memory','Saved state is brought into the next prompt','prompts','mq_board_archivist',{kind:'prompts',ids:['egregore_rc_memory']},

@@ -132,18 +132,19 @@ submissions. No review button claims a working service before it is connected.
 
 EGREGORE CHANGE JOURNAL AND EDITIONS
 The #/changes/egregore route is a native site view, linked from the greenhouse.
-content/changelog/notes.mjs and notes-rolecall.mjs own 75 handwritten explanations.
-content/changelog/versions.json owns edition labels and six archived revisions;
-the adjacent JSON snapshots are immutable source evidence. The current four
-published revisions are verified ST sources. The owner identified the current
-website edition as ST, also compatible with RC. The previously published
-Dreamset Refined download is retained as historical evidence. It lacked the
-persistent-state layer; the corrected canonical RC sources are the explicitly
-supplied Egregore - RoleCall.json and Egregore - RoleCall regex.json exports.
-editions/rc/preset.json and regex.json preserve those files unchanged: 160 prompt
-blocks, 209 rules, six new capture/context/display rules, and six schema sections.
-content/presets.mjs owns the source mapping; scripts/editions.mjs derives each
-edition's download URLs, byte counts and hashes and copies its exact bytes.
+content/changelog/notes.mjs, notes-rolecall.mjs and notes-plot-1.6.mjs own
+87 handwritten explanations. versions.json owns the public plot labels and eight
+edition snapshots. Public names replace private working titles, including each
+export's name field; authored instructions and unmapped fields are preserved.
+The current ST and RC editions share Plot 1.6. ST changes only its public name.
+RC has 161 prompt blocks and 243 regex rules, including Pushback, Events & Claims,
+Exquisite Corpse integration, section order, change labels and null-row hiding.
+Both canonical pairs live under editions/{st,rc}/plot-1.6*.json. The supplied
+regex is copied exactly. Exports are never executed during import or comparison.
+content/presets.mjs owns the current shared plot number and source mapping;
+scripts/editions.mjs derives download URLs, byte counts and hashes. Packet cards
+use that shared number for suggested filenames. Historical snapshots preserve
+behavioral source; only their public name field was standardized.
 
 domain/frontends.js owns the RoleCall/RC and SillyTavern/ST names and URLs.
 components/packet.js owns the separate ST and RC download cards. The website
@@ -183,9 +184,19 @@ This is source research, not a runtime test of RoleCall generation or persistenc
 Local verification: 36 Node checks passed, including actual-source comparison
 coverage, reversed explanations, empty-assessment copy, folded versus removed
 controls, missing-note rejection, schema/path rejection and ST/RC label checks.
-The built site was browser-tested for all 36 pairs, deferred source loading,
+The previous built site was browser-tested for all 36 pairs, deferred source loading,
 reversed panels, greenhouse entry/return navigation, isolated ST history and
 both RC history entries and the RC guide. All four built downloads matched their declared
 SHA-256 hashes in the browser. At 390px there was no page overflow. No browser
 console or CSP errors were reported. Screenshots are in ignored artifacts/.
 These are local-build results; deployment is verified separately after publishing.
+
+Plot 1.6 verification: all 36 Node checks passed. All 64 comparisons were
+exercised in the local browser, including the Exquisite Corpse entry and the
+large formatting-source disclosure. Technical notes now allow up to 256 records
+for the 176-rule formatting group; a 257-record rejection is tested. Both edition
+download cards suggest the same plot number with ST/RC filenames. The RC regex
+is byte-identical to the newest supplied pack; the supplied RC preset differs
+only in its public name. ST differs from its preceding source only in name.
+All four built downloads matched their declared browser SHA-256 hashes; the guide
+fit the 390px viewport without overflow. No browser console warnings/errors.

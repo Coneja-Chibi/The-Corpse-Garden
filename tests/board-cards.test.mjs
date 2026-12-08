@@ -8,10 +8,10 @@ import { derivePreset } from "../scripts/catalogue.mjs";
 
 test("each source Board member has a separate generated business-card image", async () => {
   const source = await readFile(
-    new URL("../Exquisite Corpse - Egregore.json", import.meta.url),
+    new URL("../" + definitions[0].source, import.meta.url),
   );
   const regex = await readFile(
-    new URL("../Egregore RegEx.json", import.meta.url),
+    new URL("../" + definitions[0].regexSource, import.meta.url),
   );
   const members = derivePreset(definitions[0], source, regex).entry
     .personalities;

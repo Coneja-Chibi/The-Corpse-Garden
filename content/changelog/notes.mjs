@@ -1,9 +1,10 @@
 import { persistentVersion, persistentOverrides, persistentNotes } from './notes-rolecall.mjs';
-const reviewedVersions=['97b4717','ced4096','c973396','957837b','dreamset-local',persistentVersion];
+import { latestVersion, extendNotes } from './notes-plot-1.6.mjs';
+const reviewedVersions=['plot-1','plot-1-1','plot-1-2','plot-1-3','plot-1-4',persistentVersion,'plot-1-6-st',latestVersion];
 const prompt=(id,title,before,after,states={})=>({id,title,kind:'prompts',icon:id,source:{kind:'prompts',ids:[id]},states:{0:before,4:after,...states}});
 const display=(id,title,before,after,states={})=>({id,title,kind:'regex',icon:id,source:{kind:'regex',icon:id},states:{0:before,4:after,...states}});
 const setting=(id,key,title,before,after)=>({id,title,kind:'settings',icon:id,source:{kind:'settings',ids:[key]},states:{0:before,4:after}});
-export default [
+const baseNotes = [
  prompt('mq_readme','The feature guide',
   'The overview introduces the Board, character knowledge, pacing and other tools. Dialogue is not described as one combined feature.',
   'The overview now introduces Dialogue & Social Expression: distinct voices, dialect, speech assessment and recipient-specific conversational approaches in one place.'),
@@ -208,12 +209,14 @@ export default [
   'The continuation reminder says to continue from the last line in the same voice and scene.',
   'It explicitly says to extend the existing assistant message and not restart its opening metadata blocks. A continuation is distinguished from a new reply to a new player turn.'),
  setting('setting-name','name','The preset’s edition name',
-  'The preset is named Exquisite Corpse - Egregore - Reaction Commitments.',
-  'The preset is named Exquisite Corpse - Egregore - Dreamset Refined.'),
+  'The preset uses the public plot number when imported.',
+  'The preset uses the public plot number when imported.'),
  {id:'setting-categories',title:'Where the controls are organized',kind:'categories',icon:'setting-categories',source:{kind:'extensions',ids:['rolecall']},states:{
   0:'The category tree includes Dialogue & Voice, the separate writing and judgment switches, and the Ensemble modifier.',
   4:'The category tree removes the retired switches and Dialogue & Voice section. Spontaneity moves into Evaluation & Meta. These category changes keep the setup menus aligned with the revised preset.'}},
 ].map(note=>({...note,states:Object.fromEntries(reviewedVersions.map((id,index)=>{
-  const milestone=Object.keys(note.states).map(Number).filter(i=>i<=index).sort((a,b)=>b-a)[0];
-  return [id,id===persistentVersion&&persistentOverrides[note.id]?persistentOverrides[note.id]:note.states[milestone]];
+  const milestone=Object.keys(note.states).map(Number).filter(i=>i<=(id==='plot-1-6-st'?3:index)).sort((a,b)=>b-a)[0];
+  return [id,(id===persistentVersion||id===latestVersion)&&persistentOverrides[note.id]?persistentOverrides[note.id]:note.states[milestone]];
 }))})).concat(persistentNotes(reviewedVersions));
+
+export default extendNotes(baseNotes,reviewedVersions);

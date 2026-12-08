@@ -7,8 +7,8 @@ import { loadCustomization } from "../site/js/features/customization-source.js";
 import { resolvedPreview } from "../site/js/components/resolved-preview.js";
 
 async function fixture() {
-  const bytes = await readFile(new URL("../Exquisite Corpse - Egregore.json", import.meta.url));
-  const regex = await readFile(new URL("../Egregore RegEx.json", import.meta.url));
+  const bytes = await readFile(new URL("../" + definitions[0].source, import.meta.url));
+  const regex = await readFile(new URL("../" + definitions[0].regexSource, import.meta.url));
   const { entry, prompts } = derivePreset(definitions[0], bytes, regex);
   return { entry, bytes, metadata: JSON.stringify(prompts) };
 }

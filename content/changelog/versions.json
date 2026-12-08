@@ -1,60 +1,78 @@
 [
   {
-    "id": "97b4717",
-    "label": "Original collection",
+    "id": "plot-1",
+    "label": "Plot 1",
     "date": "2026-11-30",
     "status": "GitHub revision",
     "sha": "97b471785649749885e04d31553b7e5228e1013d",
     "url": "https://github.com/Coneja-Chibi/The-Corpse-Garden/tree/97b471785649749885e04d31553b7e5228e1013d",
-    "file": "97b4717.json",
+    "file": "plot-1.json",
     "edition": "st"
   },
   {
-    "id": "ced4096",
-    "label": "NPC panel update",
+    "id": "plot-1-1",
+    "label": "Plot 1.1",
     "date": "2026-12-01",
     "status": "GitHub revision",
     "sha": "ced409690e3018acacc634714186fb2cc9b44d11",
     "url": "https://github.com/Coneja-Chibi/The-Corpse-Garden/tree/ced409690e3018acacc634714186fb2cc9b44d11",
-    "file": "ced4096.json",
+    "file": "plot-1-1.json",
     "edition": "st"
   },
   {
-    "id": "c973396",
-    "label": "Cognition display update",
+    "id": "plot-1-2",
+    "label": "Plot 1.2",
     "date": "2026-12-01",
     "status": "GitHub revision",
     "sha": "c9733967935d7da038834525951b54b4a2bedcde",
     "url": "https://github.com/Coneja-Chibi/The-Corpse-Garden/tree/c9733967935d7da038834525951b54b4a2bedcde",
-    "file": "c973396.json",
+    "file": "plot-1-2.json",
     "edition": "st"
   },
   {
-    "id": "957837b",
-    "label": "World continuity update",
+    "id": "plot-1-3",
+    "label": "Plot 1.3",
     "date": "2026-12-01",
     "status": "GitHub revision",
     "sha": "957837be3ee80a5588fa03f066934109b6a74cd1",
     "url": "https://github.com/Coneja-Chibi/The-Corpse-Garden/tree/957837be3ee80a5588fa03f066934109b6a74cd1",
-    "file": "957837b.json",
+    "file": "plot-1-3.json",
     "edition": "st"
   },
   {
-    "id": "dreamset-local",
-    "label": "Dreamset Refined (previous download)",
+    "id": "plot-1-4",
+    "label": "Plot 1.4",
     "date": "2026-12-06",
     "status": "Previous site RC download",
     "url": null,
-    "file": "dreamset-local.json",
+    "file": "plot-1-4.json",
     "edition": "rc"
   },
   {
-    "id": "rolecall-persistent",
-    "label": "RoleCall Persistent",
+    "id": "plot-1-5",
+    "label": "Plot 1.5",
     "date": "2026-12-07",
-    "status": "Current RC edition",
+    "status": "Previous RC release",
     "url": null,
-    "file": "rolecall-persistent.json",
+    "file": "plot-1-5.json",
+    "edition": "rc"
+  },
+  {
+    "id": "plot-1-6-st",
+    "label": "Plot 1.6",
+    "date": "2026-12-07",
+    "status": "Current ST release",
+    "url": null,
+    "file": "plot-1-6-st.json",
+    "edition": "st"
+  },
+  {
+    "id": "plot-1-6",
+    "label": "Plot 1.6",
+    "date": "2026-12-07",
+    "status": "Current RC release",
+    "url": null,
+    "file": "plot-1-6.json",
     "edition": "rc"
   }
 ]

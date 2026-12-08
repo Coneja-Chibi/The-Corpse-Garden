@@ -14,13 +14,13 @@ test('ST and enhanced RC keep independent byte-identical downloads and metadata'
   const root=fileURLToPath(new URL('../',import.meta.url)),meta=definitions[0];
   const output=await mkdtemp(path.join(tmpdir(),'egregore-editions-'));
   const [preset,regex,rcPreset,rcRegex]=await Promise.all([meta.source,meta.regexSource,meta.additionalEditions[0].source,meta.additionalEditions[0].regexSource].map(file=>readFile(path.join(root,file))));
-  const entry={edition:'st',promptCount:178,regexCount:206,downloads:{preset:{url:'downloads/egregore.json',bytes:preset.length},regex:{url:'downloads/egregore-regex.json',bytes:regex.length}}};
+  const entry={name:meta.name,plot:meta.plot,edition:'st',promptCount:178,regexCount:206,downloads:{preset:{url:'downloads/egregore.json',bytes:preset.length},regex:{url:'downloads/egregore-regex.json',bytes:regex.length}}};
   try{
     await mkdir(path.join(output,'downloads'));
     const sources=await buildEditions(root,output,meta,entry,preset,regex);
     assert.deepEqual(sources.map(x=>x.id),['st','rc']);
     const rc=entry.editions.find(x=>x.id==='rc');
-    assert.equal(rc.promptCount,160);assert.equal(rc.regexCount,209);
+    assert.equal(rc.promptCount,161);assert.equal(rc.regexCount,243);
     assert.equal(entry.editions.find(x=>x.id==='st').downloads,entry.downloads);
     for(const [kind,bytes] of [['preset',rcPreset],['regex',rcRegex]]){
       assert.deepEqual(await readFile(path.join(output,rc.downloads[kind].url)),bytes);
@@ -28,6 +28,11 @@ test('ST and enhanced RC keep independent byte-identical downloads and metadata'
     }
     assert.notDeepEqual(rcPreset,preset);assert.notDeepEqual(rcRegex,regex);
     const html=downloads(entry,{customize:true});
+    const publicName=`${meta.name} - Plot ${meta.plot}`;
+    assert.equal(JSON.parse(preset).name,publicName);
+    assert.equal(JSON.parse(rcPreset).name,publicName);
+    assert.ok(html.includes(`download="${publicName} - RC.json"`));
+    assert.ok(html.includes(`download="${publicName} - ST.json"`));
     assert.match(html,/Customize ST packet/);assert.match(html,/Download RC preset/);assert.match(html,/RC display regex/);
     assert.doesNotMatch(html,/edition-download pending/);
     assert.notEqual(rc.downloads.preset.url,entry.downloads.preset.url);
@@ -38,20 +43,28 @@ test('ST and enhanced RC keep independent byte-identical downloads and metadata'
   }
 });
 
-test('the RC source contains the real capture, hydration, retrieval and schema layer',async()=>{
-  const root=fileURLToPath(new URL('../',import.meta.url));
-  const [preset,regex,previous]=await Promise.all(['editions/rc/preset.json','editions/rc/regex.json','content/changelog/dreamset-local.json'].map(async file=>JSON.parse(await readFile(path.join(root,file),'utf8'))));
+test('the RC source retains saved memory and adds claims, guarded matching and Pushback',async()=>{
+  const root=fileURLToPath(new URL('../',import.meta.url)),rc=definitions[0].additionalEditions[0];
+  const [preset,regex,previous]=await Promise.all([rc.source,rc.regexSource,'content/changelog/plot-1-5.json'].map(async file=>JSON.parse(await readFile(path.join(root,file),'utf8'))));
   const captures=regex.filter(x=>x.rolecall?.capture);
-  assert.deepEqual(captures.map(x=>x.rolecall.capture.operation),['merge','patch']);
-  for(const rule of captures){assert.equal(rule.rolecall.capture.variable,'egregore');assert.equal(rule.rolecall.capture.snapshot,true);assert.equal(rule.rolecall.capture.mode,'json');assert.equal(rule.rolecall.capture.identity,'id');}
-  assert.equal(canonical(regex.slice(6)),canonical(previous.regex));
+  assert.deepEqual(captures.map(x=>[x.rolecall.capture.variable,x.rolecall.capture.operation]),[['egregore','merge'],['egregore','patch'],['egregore_claims','merge']]);
+  for(const rule of captures.slice(0,2)){assert.equal(rule.rolecall.capture.snapshot,true);assert.equal(rule.rolecall.capture.mode,'json');assert.equal(rule.rolecall.capture.identity,'id');}
+  let guarded=0;
+  for(const old of previous.regex){
+    const next=regex.find(x=>x.id===old.id);assert.ok(next);
+    assert.equal(canonical({...next,findRegex:old.findRegex}),canonical(old));
+    if(next.findRegex!==old.findRegex){assert.ok(next.findRegex.endsWith(old.findRegex.slice(1)));assert.ok(next.findRegex.startsWith('/(?='));guarded++;}
+  }
+  assert.equal(guarded,181);
   const order=preset.prompt_order.find(x=>x.character_id===100001).order;
-  const memoryIndex=order.findIndex(x=>x.identifier==='egregore_rc_memory');
-  assert.equal(order[memoryIndex+1].identifier,'mq_cot');assert.equal(order[memoryIndex].enabled,true);
-  assert.match(preset.prompts.find(x=>x.identifier==='egregore_rc_memory').content,/state.get::egregore.knowledge/);
-  assert.match(preset.prompts.find(x=>x.identifier==='mq_cot').content,/ONLY changed persistent fields/);
+  assert.equal(order[order.findIndex(x=>x.identifier==='egregore_rc_memory')+1].identifier,'mq_cot');
+  assert.equal(order.find(x=>x.identifier==='psd_pushback').enabled,true);
+  const memory=preset.prompts.find(x=>x.identifier==='egregore_rc_memory').content;
+  assert.match(memory,/state.get::egregore.knowledge/);assert.match(memory,/getvar::egregore_claims/);
+  assert.match(preset.prompts.find(x=>x.identifier==='mq_cot').content,/previous_truths/);
   const layout=JSON.parse(preset.macros_layout);
-  assert.deepEqual(layout.sections.map(x=>x.title),['Knowledge','People','Attention','Voices','Beliefs','Open threads']);
-  assert.ok(layout.sections.every(x=>x.binding.variable==='egregore'));
-  for(const prompt of previous.preset.prompts)if(prompt.identifier!=='mq_cot')assert.equal(canonical(preset.prompts.find(x=>x.identifier===prompt.identifier)),canonical(prompt));
+  assert.deepEqual(layout.sections.map(x=>x.title),['Knowledge','People','Attention','Voices','Beliefs','Open threads','Events & Claims']);
+  assert.equal(layout.sections.at(-1).binding.variable,'egregore_claims');
+  const edited=new Set(['mq_var_cleanup','psd_metagaming','psd_cognitive_limits','mq_exquisite_corpse','egregore_rc_memory','mq_cot']);
+  for(const prompt of previous.preset.prompts)if(!edited.has(prompt.identifier))assert.equal(canonical(preset.prompts.find(x=>x.identifier===prompt.identifier)),canonical(prompt));
 });

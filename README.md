@@ -37,28 +37,30 @@ Some shall will thrive. Some will return to the grave. I just be tryin stuff. (T
 
 ## Downloads
 
+Both editions use the same public release number: **Egregore - Plot 1.6**.
+
 **SillyTavern (ST), also usable in RoleCall:**
 
-- [Exquisite Corpse - Egregore.json](<Exquisite Corpse - Egregore.json>)
-- [Egregore RegEx.json](<Egregore RegEx.json>)
+- [Plot 1.6 ST preset](editions/st/plot-1.6.json)
+- [Plot 1.6 ST companion display](editions/st/plot-1.6-regex.json)
 
-**RoleCall Persistent (RC), using saved regex captures and macros:**
+**RoleCall (RC):**
 
-- [RC preset](editions/rc/preset.json)
-- [RC companion display](editions/rc/regex.json)
+- [Plot 1.6 RC preset](editions/rc/plot-1.6.json)
+- [Plot 1.6 RC companion display](editions/rc/plot-1.6-regex.json)
 
-Keep each edition with its matching display file. The website's packet customizer
-edits the ST edition. The [quest-board changelog](https://coneja-chibi.github.io/The-Corpse-Garden/egregore.html#/changes/egregore)
-has handwritten before/after notes, separate edition histories, and an ST-to-RC comparison.
+Keep each preset with its matching display file. ST retains its existing writing
+and display behavior in this release; RC adds Pushback, its Exquisite Corpse
+integration, Events & Claims, saved-change labels, section ordering and optional
+null-row hiding. Working filenames are private labels, not public release names.
 
-The RC pack stores Knowledge, People, Attention, Voices, Beliefs and Open threads
-in RoleCall's existing `egregore` chat variable. The model emits changed records;
-merge captures retain omitted records, and patch captures apply explicit edits.
-The supplied captures request a full merged snapshot in the reply so the dashboard
-can display retained information. The preset includes its `macros_layout` section
-schema for reading and editing those same values in Prompting → Macros.
-See the [RC setup guide](https://coneja-chibi.github.io/The-Corpse-Garden/egregore.html#/guide/rc)
-and [RoleCall capture reference](https://rolecallstudios.com/docs/guides/regex-captures).
+The RC edition keeps story notes between replies. Events & Claims separates what
+happened from what someone alleges, with time, causes and available evidence.
+Read or correct the notes in Prompting > Macros. The model can still make mistakes.
+
+Use the [RC quick start](https://coneja-chibi.github.io/The-Corpse-Garden/#/guide/rc)
+or [compare releases on the quest board](https://coneja-chibi.github.io/The-Corpse-Garden/#/changes/egregore).
+The website customizer currently edits the ST edition.
 
 ## Website preview and setup
 

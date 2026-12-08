@@ -7,10 +7,10 @@ import { createCustomization } from "../site/js/domain/customization.js";
 
 async function fixture() {
   const bytes = await readFile(
-    new URL("../Exquisite Corpse - Egregore.json", import.meta.url),
+    new URL("../" + definitions[0].source, import.meta.url),
   );
   const regex = await readFile(
-    new URL("../Egregore RegEx.json", import.meta.url),
+    new URL("../" + definitions[0].regexSource, import.meta.url),
   );
   return {
     source: JSON.parse(bytes),

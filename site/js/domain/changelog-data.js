@@ -51,7 +51,7 @@ export function decodeChangelog(data){
 export function decodeTechnical(data,notes){
   object(data,notes.map(x=>x.id));
   for(const records of Object.values(data)){
-    list(records,32);
+    list(records,256);
     for(const r of records){
       object(r,['id','fields']);id(r.id);list(r.fields,64);
       for(const f of r.fields){object(f,['key','before','after']);string(f.key,200);for(const v of [f.before,f.after])if(v!==null&&(typeof v!=='string'||v.length>1024*1024))fail();}

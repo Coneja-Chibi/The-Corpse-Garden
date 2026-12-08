@@ -54,6 +54,48 @@
     }
   },
   {
+    "id": "168e2fbd-fa95-593a-aa92-74edd15d6f36",
+    "scriptName": "Egregore RC · Remember events and claims",
+    "findRegex": "/<egregore_claims>\\s*([\\s\\S]*?)\\s*<\\/egregore_claims>/g",
+    "replaceString": "$&",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": false,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null,
+    "rolecall": {
+      "capture": {
+        "mode": "json",
+        "group": "1",
+        "variable": "egregore_claims",
+        "operation": "merge"
+      }
+    }
+  },
+  {
+    "id": "520d1f30-b834-5e17-a139-b36f34736740",
+    "scriptName": "Egregore RC · Hide historical events and claims",
+    "findRegex": "/<egregore_claims>[\\s\\S]*?<\\/egregore_claims>\\s*/gi",
+    "replaceString": "",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": false,
+    "promptOnly": true,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": 0,
+    "maxDepth": null
+  },
+  {
     "id": "a128ec81-8d90-5bf0-a58d-03966f7f1af7",
     "scriptName": "Egregore RC · Hide historical memory snapshots",
     "findRegex": "/<egregore_(?:memory|patch)>[\\s\\S]*?<\\/egregore_(?:memory|patch)>\\s*/gi",
@@ -68,6 +110,57 @@
     "runOnEdit": false,
     "substituteRegex": 0,
     "minDepth": 0,
+    "maxDepth": null
+  },
+  {
+    "id": "e9f8f8e3-697e-5cf2-a51f-ef6f0f3418e5",
+    "scriptName": "Egregore RC · Assessment context window 40",
+    "findRegex": "/<egregore_assessment>[\\s\\S]*?<\\/egregore_assessment>\\s*/gi",
+    "replaceString": "",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": false,
+    "promptOnly": true,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": 40,
+    "maxDepth": null
+  },
+  {
+    "id": "62708f42-bce9-5859-a58d-13798f68c416",
+    "scriptName": "Egregore RC · Invocation context window 10",
+    "findRegex": "/<invocation>[\\s\\S]*?<\\/invocation>\\s*/gi",
+    "replaceString": "",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": false,
+    "promptOnly": true,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": 10,
+    "maxDepth": null
+  },
+  {
+    "id": "053bc0dc-b799-5998-ab3b-a6363c72c94b",
+    "scriptName": "Egregore RC · Keep event truth in Macros",
+    "findRegex": "/<egregore_claims>[\\s\\S]*?<\\/egregore_claims>\\s*/gi",
+    "replaceString": "{{if {{state.changed::egregore_claims}}}}<div class=\"mq-history-updated\" style=\"margin:.4em 0;font:600 max(12px,.85em) system-ui\">History updated</div>{{/if}}",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
     "maxDepth": null
   },
   {
@@ -393,7 +486,7 @@
   {
     "id": "a9eb2391-478c-4561-8812-ba7b87ba7015",
     "scriptName": "🪦 Egregore · Escape &",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\\&(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\\&)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\\&(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "&amp;",
     "trimStrings": [],
     "placement": [
@@ -411,7 +504,7 @@
   {
     "id": "99c055aa-a086-4116-981f-2d9f85b78c60",
     "scriptName": "🪦 Egregore · Escape <",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "&lt;",
     "trimStrings": [],
     "placement": [
@@ -429,7 +522,7 @@
   {
     "id": "7caa697b-bab3-4950-a871-d52a7685b691",
     "scriptName": "🪦 Egregore · Escape >",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=>)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "&gt;",
     "trimStrings": [],
     "placement": [
@@ -447,7 +540,7 @@
   {
     "id": "544014ec-23be-4a81-82b7-be729f8aefd0",
     "scriptName": "🪦 Egregore · Protect escaped characters",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\\\\([\"\\\\])(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\\\\)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\\\\([\"\\\\])(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "&#92;&#MQESC$1;",
     "trimStrings": [],
     "placement": [
@@ -465,7 +558,7 @@
   {
     "id": "36604697-be3a-4db5-87fe-ef139086feb2",
     "scriptName": "🪦 Egregore · Escaped quote",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)&#MQESC\";(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=&)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)&#MQESC\";(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "&quot;",
     "trimStrings": [],
     "placement": [
@@ -483,7 +576,7 @@
   {
     "id": "75e4d044-2c03-484d-860a-926f1b48b820",
     "scriptName": "🪦 Egregore · Escaped backslash",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)&#MQESC\\\\;(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=&)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)&#MQESC\\\\;(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "&#92;",
     "trimStrings": [],
     "placement": [
@@ -501,7 +594,7 @@
   {
     "id": "79e0effb-c92d-4596-a780-a7f570dec540",
     "scriptName": "🪦 Egregore · Protect text {",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\\{(?=[^\"\\\\]*(?:\\\\[\\s\\S][^\"\\\\]*)*\"(?:[^\"\\\\]|\\\\[\\s\\S]|\"(?:\\\\[\\s\\S]|[^\"\\\\])*\")*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\\{)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\\{(?=[^\"\\\\]*(?:\\\\[\\s\\S][^\"\\\\]*)*\"(?:[^\"\\\\]|\\\\[\\s\\S]|\"(?:\\\\[\\s\\S]|[^\"\\\\])*\")*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "&#123;",
     "trimStrings": [],
     "placement": [
@@ -519,7 +612,7 @@
   {
     "id": "0aed1f79-6c62-4bc1-9dca-5f2a32476458",
     "scriptName": "🪦 Egregore · Protect text }",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\\}(?=[^\"\\\\]*(?:\\\\[\\s\\S][^\"\\\\]*)*\"(?:[^\"\\\\]|\\\\[\\s\\S]|\"(?:\\\\[\\s\\S]|[^\"\\\\])*\")*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\\})(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\\}(?=[^\"\\\\]*(?:\\\\[\\s\\S][^\"\\\\]*)*\"(?:[^\"\\\\]|\\\\[\\s\\S]|\"(?:\\\\[\\s\\S]|[^\"\\\\])*\")*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "&#125;",
     "trimStrings": [],
     "placement": [
@@ -537,7 +630,7 @@
   {
     "id": "50d3b7df-01e2-4448-9d54-5dbfb4008069",
     "scriptName": "🪦 Egregore · Protect text [",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\\[(?=[^\"\\\\]*(?:\\\\[\\s\\S][^\"\\\\]*)*\"(?:[^\"\\\\]|\\\\[\\s\\S]|\"(?:\\\\[\\s\\S]|[^\"\\\\])*\")*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\\[)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\\[(?=[^\"\\\\]*(?:\\\\[\\s\\S][^\"\\\\]*)*\"(?:[^\"\\\\]|\\\\[\\s\\S]|\"(?:\\\\[\\s\\S]|[^\"\\\\])*\")*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "&#91;",
     "trimStrings": [],
     "placement": [
@@ -555,7 +648,7 @@
   {
     "id": "23b74825-b5a2-41cd-bbd0-3bf7fdcf3017",
     "scriptName": "🪦 Egregore · Protect text ]",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\\](?=[^\"\\\\]*(?:\\\\[\\s\\S][^\"\\\\]*)*\"(?:[^\"\\\\]|\\\\[\\s\\S]|\"(?:\\\\[\\s\\S]|[^\"\\\\])*\")*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\\])(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\\](?=[^\"\\\\]*(?:\\\\[\\s\\S][^\"\\\\]*)*\"(?:[^\"\\\\]|\\\\[\\s\\S]|\"(?:\\\\[\\s\\S]|[^\"\\\\])*\")*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "&#93;",
     "trimStrings": [],
     "placement": [
@@ -573,7 +666,7 @@
   {
     "id": "0f7211f5-5895-4a4e-aae4-cf28aeb5b551",
     "scriptName": "🪦 Egregore · Protect text ,",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*),(?=[^\"\\\\]*(?:\\\\[\\s\\S][^\"\\\\]*)*\"(?:[^\"\\\\]|\\\\[\\s\\S]|\"(?:\\\\[\\s\\S]|[^\"\\\\])*\")*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=,)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*),(?=[^\"\\\\]*(?:\\\\[\\s\\S][^\"\\\\]*)*\"(?:[^\"\\\\]|\\\\[\\s\\S]|\"(?:\\\\[\\s\\S]|[^\"\\\\])*\")*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "&#44;",
     "trimStrings": [],
     "placement": [
@@ -591,7 +684,7 @@
   {
     "id": "b6a4ab8e-d4f0-4d2b-984d-f257b989091f",
     "scriptName": "🪦 Egregore · Protect text :",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*):(?=[^\"\\\\]*(?:\\\\[\\s\\S][^\"\\\\]*)*\"(?:[^\"\\\\]|\\\\[\\s\\S]|\"(?:\\\\[\\s\\S]|[^\"\\\\])*\")*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=:)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*):(?=[^\"\\\\]*(?:\\\\[\\s\\S][^\"\\\\]*)*\"(?:[^\"\\\\]|\\\\[\\s\\S]|\"(?:\\\\[\\s\\S]|[^\"\\\\])*\")*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "&#58;",
     "trimStrings": [],
     "placement": [
@@ -609,7 +702,7 @@
   {
     "id": "f77df4b7-8044-5e03-aebc-dfed8a339747",
     "scriptName": "🪦 Egregore · Expand occ",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"occ\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"occ\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"occupation\"",
     "trimStrings": [],
     "placement": [
@@ -627,7 +720,7 @@
   {
     "id": "4c972497-2db3-5b86-b432-a102ed21b492",
     "scriptName": "🪦 Egregore · Expand pre",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"pre\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"pre\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"preoccupation\"",
     "trimStrings": [],
     "placement": [
@@ -645,7 +738,7 @@
   {
     "id": "58921750-3433-57d5-930b-7e3aeaef6d5d",
     "scriptName": "🪦 Egregore · Expand int",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"int\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"int\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"interruption\"",
     "trimStrings": [],
     "placement": [
@@ -663,7 +756,7 @@
   {
     "id": "efa8ec29-0bae-511a-8f7d-af0772ef8543",
     "scriptName": "🪦 Egregore · Expand rsp",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"rsp\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"rsp\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"response\"",
     "trimStrings": [],
     "placement": [
@@ -681,7 +774,7 @@
   {
     "id": "81bce00a-decc-5224-bb4c-d32da3191ba0",
     "scriptName": "🪦 Egregore · Expand why",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"why\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"why\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"incentive\"",
     "trimStrings": [],
     "placement": [
@@ -699,7 +792,7 @@
   {
     "id": "d442cb4e-cfa2-558c-81de-c154a37b4bd0",
     "scriptName": "🪦 Egregore · Expand cmp",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"cmp\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"cmp\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"comprehension\"",
     "trimStrings": [],
     "placement": [
@@ -717,7 +810,7 @@
   {
     "id": "eeaa4058-6c18-5dff-8887-c0c42d1b1e9b",
     "scriptName": "🪦 Egregore · Expand acc",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"acc\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"acc\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"accuracy\"",
     "trimStrings": [],
     "placement": [
@@ -735,7 +828,7 @@
   {
     "id": "9b92f981-50ba-5c94-a5ca-81b59dd8f920",
     "scriptName": "🪦 Egregore · Expand rel",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"rel\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"rel\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"relevance\"",
     "trimStrings": [],
     "placement": [
@@ -753,7 +846,7 @@
   {
     "id": "5c6fdfc1-bef7-5090-bb9e-9e509b1fe950",
     "scriptName": "🪦 Egregore · Expand ei",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"(?:ei|desire)\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"(?:ei|desire)\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"intent\"",
     "trimStrings": [],
     "placement": [
@@ -771,7 +864,7 @@
   {
     "id": "0791819d-ab69-56fe-b3d9-00411f93321c",
     "scriptName": "🪦 Egregore · Expand eh",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"eh\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"eh\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"hook\"",
     "trimStrings": [],
     "placement": [
@@ -789,7 +882,7 @@
   {
     "id": "c9354145-4b03-5607-9d73-ef5edcad0416",
     "scriptName": "🪦 Egregore · Expand ex",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"(?:ex|contribution)\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"(?:ex|contribution)\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"transformation\"",
     "trimStrings": [],
     "placement": [
@@ -807,7 +900,7 @@
   {
     "id": "efeccec7-cdbb-5c1b-8781-8bb3215a102c",
     "scriptName": "🪦 Egregore · Participation code eng",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(\"response\"\\s*:\\s*)\"eng\"(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(\"response\"\\s*:\\s*)\"eng\"(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "$1\"engage\"",
     "trimStrings": [],
     "placement": [
@@ -825,7 +918,7 @@
   {
     "id": "80ca8b39-21e1-54d4-8b35-86b6ec2d5432",
     "scriptName": "🪦 Egregore · Participation code obs",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(\"response\"\\s*:\\s*)\"obs\"(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(\"response\"\\s*:\\s*)\"obs\"(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "$1\"notice\"",
     "trimStrings": [],
     "placement": [
@@ -843,7 +936,7 @@
   {
     "id": "a42bbdc5-cde2-5d13-97f4-b60cdbca926c",
     "scriptName": "🪦 Egregore · Participation code ign",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(\"response\"\\s*:\\s*)\"ign\"(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(\"response\"\\s*:\\s*)\"ign\"(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "$1\"ignore\"",
     "trimStrings": [],
     "placement": [
@@ -861,7 +954,7 @@
   {
     "id": "67afe4d9-a953-53ae-9795-0ee5b01c84fa",
     "scriptName": "🪦 Egregore · Participation code snb",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(\"response\"\\s*:\\s*)\"snb\"(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(\"response\"\\s*:\\s*)\"snb\"(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "$1\"snub\"",
     "trimStrings": [],
     "placement": [
@@ -879,7 +972,7 @@
   {
     "id": "edf781f4-54c6-56d2-8324-8d20a8b9ab1d",
     "scriptName": "🪦 Egregore · Participation code inc",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(\"response\"\\s*:\\s*)\"inc\"(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(\"response\"\\s*:\\s*)\"inc\"(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "$1\"incapacitated\"",
     "trimStrings": [],
     "placement": [
@@ -897,7 +990,7 @@
   {
     "id": "2d82d425-5aa6-5c58-86e4-6b48ffe9913e",
     "scriptName": "🪦 Egregore · Participation code inh",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(\"response\"\\s*:\\s*)\"inh\"(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(\"response\"\\s*:\\s*)\"inh\"(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "$1\"inhibited\"",
     "trimStrings": [],
     "placement": [
@@ -915,7 +1008,7 @@
   {
     "id": "2bda0498-3ca8-456a-8b1d-cf03375cba5e",
     "scriptName": "🪦 Egregore · Participation code rtn",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(\"response\"\\s*:\\s*)\"rtn\"(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(\"response\"\\s*:\\s*)\"rtn\"(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "$1\"routine\"",
     "trimStrings": [],
     "placement": [
@@ -933,7 +1026,7 @@
   {
     "id": "8ce53ff8-71e1-57ee-9100-c0096455a651",
     "scriptName": "🪦 Egregore · Expand compact collision",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\\[\\s*(\"[^\"\\r\\n]+\\/[^\"\\r\\n]+\\/[^\"\\r\\n]+\")\\s*,\\s*(\"[^\"\\r\\n]*\")\\s*,\\s*(\\[\\s*\"[^\"\\r\\n]*\"\\s*,\\s*\"[^\"\\r\\n]*\"(?:\\s*,\\s*\"[^\"\\r\\n]*\")?\\s*\\])\\s*,\\s*([012])\\s*\\](?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\\[)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\\[\\s*(\"[^\"\\r\\n]+\\/[^\"\\r\\n]+\\/[^\"\\r\\n]+\")\\s*,\\s*(\"[^\"\\r\\n]*\")\\s*,\\s*(\\[\\s*\"[^\"\\r\\n]*\"\\s*,\\s*\"[^\"\\r\\n]*\"(?:\\s*,\\s*\"[^\"\\r\\n]*\")?\\s*\\])\\s*,\\s*([012])\\s*\\](?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "{\"collision\":$1,\"synthesis\":$2,\"options\":$3,\"select\":$4}",
     "trimStrings": [],
     "placement": [
@@ -951,7 +1044,7 @@
   {
     "id": "1ecf48a2-b4c2-5a08-a028-ff67d41b0492",
     "scriptName": "🪦 Egregore · Conditional and deadline arcs",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"([^\"\\r\\n]*)\"\\s*:\\s*\\[\\s*\"(conditional|deadline|closed)\"\\s*,\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*\"([^\"\\r\\n]*)\"\\s*\\](?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"([^\"\\r\\n]*)\"\\s*:\\s*\\[\\s*\"(conditional|deadline|closed)\"\\s*,\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*\"([^\"\\r\\n]*)\"\\s*\\](?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "MQARC_OPEN_83_$1MQARC_TYPE_83_$2MQARC_STATE_83_$3MQARC_DEP_83_$4MQARC_CLOSE_83_",
     "trimStrings": [],
     "placement": [
@@ -969,7 +1062,7 @@
   {
     "id": "9bfc9e8b-6e1c-4ffd-b716-b32b44eb7488",
     "scriptName": "🪦 Egregore · Pacing progress",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"([^\"\\r\\n]+)\"\\s*:\\s*\"(\\d+)\\/(\\d+)\"(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"([^\"\\r\\n]+)\"\\s*:\\s*\"(\\d+)\\/(\\d+)\"(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "MQPSTART$1MQPLABEL$2MQPVALUE$3MQPEND",
     "trimStrings": [],
     "placement": [
@@ -987,7 +1080,7 @@
   {
     "id": "3b87b21e-8a5c-43bc-87fb-fd62840bf55b",
     "scriptName": "🪦 Egregore · Attention ledger and legacy meters",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"(focus|stimulus|occupation|preoccupation|interruption)\"\\s*:\\s*\\[\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*(10|[0-9])\\s*\\](?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"(focus|stimulus|occupation|preoccupation|interruption)\"\\s*:\\s*\\[\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*(10|[0-9])\\s*\\](?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "MQMSTART$1MQMLABEL$2MQMVAL$3MQMEND",
     "trimStrings": [],
     "placement": [
@@ -1005,7 +1098,7 @@
   {
     "id": "7c2fb9a1-e562-456b-a51b-4ed5e8e16052",
     "scriptName": "🪦 Egregore · Speech comparison meters",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"(comprehension|accuracy|relevance)\"\\s*:\\s*\\[\\s*(10|[0-9])\\s*,\\s*(10|[0-9])(?:\\s*,\\s*\"([^\"\\r\\n]*)\"(?:\\s*,\\s*\"([^\"\\r\\n]*)\")?)?\\s*\\](?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"(comprehension|accuracy|relevance)\"\\s*:\\s*\\[\\s*(10|[0-9])\\s*,\\s*(10|[0-9])(?:\\s*,\\s*\"([^\"\\r\\n]*)\"(?:\\s*,\\s*\"([^\"\\r\\n]*)\")?)?\\s*\\](?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "MQCSTART$1MQCONE$2MQCTWO$3MQCWHY_74_$4MQCWHYB_74_$5MQCEND",
     "trimStrings": [],
     "placement": [
@@ -1023,7 +1116,7 @@
   {
     "id": "81b32d2c-1216-47d4-9afc-f8f487a667ab",
     "scriptName": "🪦 Egregore · Collision 3 options selection 0",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"options\"\\s*:\\s*\\[\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*\"([^\"\\r\\n]*)\"\\s*\\]\\s*,\\s*\"select\"\\s*:\\s*0(?=\\s*[,}])(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"options\"\\s*:\\s*\\[\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*\"([^\"\\r\\n]*)\"\\s*\\]\\s*,\\s*\"select\"\\s*:\\s*0(?=\\s*[,}])(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "MQOPTS_OPEN_71_MQSEL_OPEN_71_$1MQOPT_CLOSE_71_MQALT_OPEN_71_$2MQOPT_CLOSE_71_MQALT_OPEN_71_$3MQOPT_CLOSE_71_MQOPTS_CLOSE_71_",
     "trimStrings": [],
     "placement": [
@@ -1041,7 +1134,7 @@
   {
     "id": "032e6989-ebf9-4527-ac17-6ad1e0f06da2",
     "scriptName": "🪦 Egregore · Collision 3 options selection 1",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"options\"\\s*:\\s*\\[\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*\"([^\"\\r\\n]*)\"\\s*\\]\\s*,\\s*\"select\"\\s*:\\s*1(?=\\s*[,}])(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"options\"\\s*:\\s*\\[\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*\"([^\"\\r\\n]*)\"\\s*\\]\\s*,\\s*\"select\"\\s*:\\s*1(?=\\s*[,}])(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "MQOPTS_OPEN_71_MQALT_OPEN_71_$1MQOPT_CLOSE_71_MQSEL_OPEN_71_$2MQOPT_CLOSE_71_MQALT_OPEN_71_$3MQOPT_CLOSE_71_MQOPTS_CLOSE_71_",
     "trimStrings": [],
     "placement": [
@@ -1059,7 +1152,7 @@
   {
     "id": "8195d9fa-a560-450b-a0ca-50bbfa9c30ba",
     "scriptName": "🪦 Egregore · Collision 3 options selection 2",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"options\"\\s*:\\s*\\[\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*\"([^\"\\r\\n]*)\"\\s*\\]\\s*,\\s*\"select\"\\s*:\\s*2(?=\\s*[,}])(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"options\"\\s*:\\s*\\[\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*\"([^\"\\r\\n]*)\"\\s*\\]\\s*,\\s*\"select\"\\s*:\\s*2(?=\\s*[,}])(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "MQOPTS_OPEN_71_MQALT_OPEN_71_$1MQOPT_CLOSE_71_MQALT_OPEN_71_$2MQOPT_CLOSE_71_MQSEL_OPEN_71_$3MQOPT_CLOSE_71_MQOPTS_CLOSE_71_",
     "trimStrings": [],
     "placement": [
@@ -1077,7 +1170,7 @@
   {
     "id": "fd91ca16-8464-40b8-b228-38752f7d8f00",
     "scriptName": "🪦 Egregore · Collision 2 options selection 0",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"options\"\\s*:\\s*\\[\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*\"([^\"\\r\\n]*)\"\\s*\\]\\s*,\\s*\"select\"\\s*:\\s*0(?=\\s*[,}])(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"options\"\\s*:\\s*\\[\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*\"([^\"\\r\\n]*)\"\\s*\\]\\s*,\\s*\"select\"\\s*:\\s*0(?=\\s*[,}])(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "MQOPTS_OPEN_71_MQSEL_OPEN_71_$1MQOPT_CLOSE_71_MQALT_OPEN_71_$2MQOPT_CLOSE_71_MQOPTS_CLOSE_71_",
     "trimStrings": [],
     "placement": [
@@ -1095,7 +1188,7 @@
   {
     "id": "3e2af280-f85a-47d6-9b4b-7141af2fef42",
     "scriptName": "🪦 Egregore · Collision 2 options selection 1",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"options\"\\s*:\\s*\\[\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*\"([^\"\\r\\n]*)\"\\s*\\]\\s*,\\s*\"select\"\\s*:\\s*1(?=\\s*[,}])(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"options\"\\s*:\\s*\\[\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*\"([^\"\\r\\n]*)\"\\s*\\]\\s*,\\s*\"select\"\\s*:\\s*1(?=\\s*[,}])(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "MQOPTS_OPEN_71_MQALT_OPEN_71_$1MQOPT_CLOSE_71_MQSEL_OPEN_71_$2MQOPT_CLOSE_71_MQOPTS_CLOSE_71_",
     "trimStrings": [],
     "placement": [
@@ -1113,7 +1206,7 @@
   {
     "id": "be103724-b423-4aa5-b311-bd8eb2d5d920",
     "scriptName": "🪦 Egregore · Named secret entries",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\\{\\s*\"secret\"\\s*:\\s*\"([^\"\\r\\n]*)\"\\s*,(?=\\s*\"holders\"\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\\{)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\\{\\s*\"secret\"\\s*:\\s*\"([^\"\\r\\n]*)\"\\s*,(?=\\s*\"holders\"\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "MQGROUPSTART🔒 $1MQGROUPTITLE",
     "trimStrings": [],
     "placement": [
@@ -1131,7 +1224,7 @@
   {
     "id": "f3afa4e9-a26c-4eb2-9c2a-9417790a9de7",
     "scriptName": "🪦 Egregore · disclosure_weights tuple",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(?<=\"disclosure_weights\"\\s*:\\s*\\[(?:\\s*\\[\\s*\"[^\"\\r\\n]*\"\\s*,\\s*\"[^\"\\r\\n]*\"\\s*,\\s*(?:10|[0-9])\\s*,\\s*(?:10|[0-9])(?:\\s*,\\s*\"[^\"\\r\\n]*\")?\\s*\\]\\s*,)*\\s*)\\[\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*(10|[0-9])\\s*,\\s*(10|[0-9])(?:\\s*,\\s*\"([^\"\\r\\n]*)\")?\\s*\\](?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\\[)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(?<=\"disclosure_weights\"\\s*:\\s*\\[(?:\\s*\\[\\s*\"[^\"\\r\\n]*\"\\s*,\\s*\"[^\"\\r\\n]*\"\\s*,\\s*(?:10|[0-9])\\s*,\\s*(?:10|[0-9])(?:\\s*,\\s*\"[^\"\\r\\n]*\")?\\s*\\]\\s*,)*\\s*)\\[\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*(10|[0-9])\\s*,\\s*(10|[0-9])(?:\\s*,\\s*\"([^\"\\r\\n]*)\")?\\s*\\](?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "MQPAIRD_OPEN_71_$1MQPAIR_SUB_71_$2MQPAIR_A_71_$3MQPAIR_B_71_$4MQPAIR_M_92_$5MQPAIR_CLOSE_71_",
     "trimStrings": [],
     "placement": [
@@ -1149,7 +1242,7 @@
   {
     "id": "a8cb1962-816a-4acd-97e5-89f21aa4ede4",
     "scriptName": "🪦 Egregore · cooperation_weights tuple",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(?<=\"cooperation_weights\"\\s*:\\s*\\[(?:\\s*\\[\\s*\"[^\"\\r\\n]*\"\\s*,\\s*\"[^\"\\r\\n]*\"\\s*,\\s*(?:10|[0-9])\\s*,\\s*(?:10|[0-9])(?:\\s*,\\s*\"[^\"\\r\\n]*\")?\\s*\\]\\s*,)*\\s*)\\[\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*(10|[0-9])\\s*,\\s*(10|[0-9])(?:\\s*,\\s*\"([^\"\\r\\n]*)\")?\\s*\\](?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\\[)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(?<=\"cooperation_weights\"\\s*:\\s*\\[(?:\\s*\\[\\s*\"[^\"\\r\\n]*\"\\s*,\\s*\"[^\"\\r\\n]*\"\\s*,\\s*(?:10|[0-9])\\s*,\\s*(?:10|[0-9])(?:\\s*,\\s*\"[^\"\\r\\n]*\")?\\s*\\]\\s*,)*\\s*)\\[\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*(10|[0-9])\\s*,\\s*(10|[0-9])(?:\\s*,\\s*\"([^\"\\r\\n]*)\")?\\s*\\](?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "MQPAIRC_OPEN_71_$1MQPAIR_SUB_71_$2MQPAIR_A_71_$3MQPAIR_B_71_$4MQPAIR_M_92_$5MQPAIR_CLOSE_71_",
     "trimStrings": [],
     "placement": [
@@ -1167,7 +1260,7 @@
   {
     "id": "8e334288-5908-4702-8df0-d2a96aff9d01",
     "scriptName": "🪦 Egregore · Hypothesis tuple",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(?<=\"hypotheses\"\\s*:\\s*\\[(?:\\s*\\[\\s*\"[^\"\\r\\n]*\"\\s*,\\s*(?:10|[0-9])\\s*,\\s*(?:-?10|-?[0-9])(?:\\s*,\\s*\"[^\"\\r\\n]*\"\\s*,\\s*\"[^\"\\r\\n]*\")?\\s*\\]\\s*,)*\\s*)\\[\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*(10|[0-9])\\s*,\\s*(-?10|-?[0-9])(?:\\s*,\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*\"([^\"\\r\\n]*)\")?\\s*\\](?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\\[)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(?<=\"hypotheses\"\\s*:\\s*\\[(?:\\s*\\[\\s*\"[^\"\\r\\n]*\"\\s*,\\s*(?:10|[0-9])\\s*,\\s*(?:-?10|-?[0-9])(?:\\s*,\\s*\"[^\"\\r\\n]*\"\\s*,\\s*\"[^\"\\r\\n]*\")?\\s*\\]\\s*,)*\\s*)\\[\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*(10|[0-9])\\s*,\\s*(-?10|-?[0-9])(?:\\s*,\\s*\"([^\"\\r\\n]*)\"\\s*,\\s*\"([^\"\\r\\n]*)\")?\\s*\\](?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "MQH_OPEN_92_$1MQH_E_92_$2MQH_P_92_$3MQH_EWHY_74_$4MQH_PWHY_74_$5MQH_CLOSE_92_",
     "trimStrings": [],
     "placement": [
@@ -1185,7 +1278,7 @@
   {
     "id": "affb2f1b-8d27-4801-938e-5f69a33a9c85",
     "scriptName": "🪦 Egregore · Primitive array entries",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(?<=[\\[,])\\s*(true|false|null|-?\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)(?=\\s*[,\\]])(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\\s*(?:true|false|null|-?\\d))(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(?<=[\\[,])\\s*(true|false|null|-?\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)(?=\\s*[,\\]])(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "MQLISTSTART$1MQLISTEND",
     "trimStrings": [],
     "placement": [
@@ -1203,7 +1296,7 @@
   {
     "id": "5fffce55-52ed-44d8-9489-3ccbc01f14e1",
     "scriptName": "🪦 Egregore · Label knowledge",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"knowledge\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"knowledge\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"🔐 Knowledge & Secrets\"",
     "trimStrings": [],
     "placement": [
@@ -1221,7 +1314,7 @@
   {
     "id": "da042605-3f37-4b45-a1bd-5bfb9864e977",
     "scriptName": "🪦 Egregore · Label NPCs",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"NPCs\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"NPCs\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"🎭 NPC Objectives\"",
     "trimStrings": [],
     "placement": [
@@ -1239,7 +1332,7 @@
   {
     "id": "05b4f4c8-5d98-455e-b92e-962ee09bf987",
     "scriptName": "🪦 Egregore · Label EC",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"EC\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"EC\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"🎨 Exquisite Corpse\"",
     "trimStrings": [],
     "placement": [
@@ -1257,7 +1350,7 @@
   {
     "id": "80d57552-6ef1-43fa-8157-4a6f4dd15a85",
     "scriptName": "🪦 Egregore · Label cognition",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"cognition\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"cognition\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"🧠 Cognition\"",
     "trimStrings": [],
     "placement": [
@@ -1275,7 +1368,7 @@
   {
     "id": "4fde483b-7fe2-45b1-9abe-69aa2e4887bc",
     "scriptName": "🪦 Egregore · Label pacing",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"pacing\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"pacing\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"⏳ Narrative Pacing\"",
     "trimStrings": [],
     "placement": [
@@ -1293,7 +1386,7 @@
   {
     "id": "6a148dd9-d1f9-455e-92b0-6dbe40c49354",
     "scriptName": "🪦 Egregore · Label scene_change",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"scene_change\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"scene_change\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"📖 Scene Progression\"",
     "trimStrings": [],
     "placement": [
@@ -1311,7 +1404,7 @@
   {
     "id": "e577ff59-202a-4ba8-8aaf-f2c9ab59f4fd",
     "scriptName": "🪦 Egregore · Label private",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"private\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"private\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Private Knowledge\"",
     "trimStrings": [],
     "placement": [
@@ -1329,7 +1422,7 @@
   {
     "id": "a76c5afa-58a9-4eb4-8467-fab9acf4eb5e",
     "scriptName": "🪦 Egregore · Label secrets_held",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"secrets_held\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"secrets_held\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Secrets Held\"",
     "trimStrings": [],
     "placement": [
@@ -1347,7 +1440,7 @@
   {
     "id": "21780183-4acd-4f2a-925f-ef1eeaecfc4a",
     "scriptName": "🪦 Egregore · Label nested",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"nested\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"nested\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Nested Secrets\"",
     "trimStrings": [],
     "placement": [
@@ -1365,7 +1458,7 @@
   {
     "id": "eb4736f9-7614-4b00-9fb5-0f06458194a6",
     "scriptName": "🪦 Egregore · Label holders",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"holders\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"holders\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Known by\"",
     "trimStrings": [],
     "placement": [
@@ -1383,7 +1476,7 @@
   {
     "id": "8d83e8ca-fa15-4527-8973-e9b8ba102359",
     "scriptName": "🪦 Egregore · Label secret",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"secret\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"secret\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Secret\"",
     "trimStrings": [],
     "placement": [
@@ -1401,7 +1494,7 @@
   {
     "id": "148c93fb-b472-4e70-94a7-165bff8fe298",
     "scriptName": "🪦 Egregore · Label misbeliefs",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"misbeliefs\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"misbeliefs\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Misbeliefs\"",
     "trimStrings": [],
     "placement": [
@@ -1419,7 +1512,7 @@
   {
     "id": "c2e2d6e1-e35c-4491-8d6c-0aa6c5fc2115",
     "scriptName": "🪦 Egregore · Label speech_weights",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"speech_weights\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"speech_weights\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Speech Weights\"",
     "trimStrings": [],
     "placement": [
@@ -1437,7 +1530,7 @@
   {
     "id": "8dbe2174-ef94-41f5-9111-983f0a7c79fb",
     "scriptName": "🪦 Egregore · Label motivation",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"motivation\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"motivation\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Semantic Collision\"",
     "trimStrings": [],
     "placement": [
@@ -1455,7 +1548,7 @@
   {
     "id": "0a48e7a9-4a2b-4d63-8323-8d28e70eca7b",
     "scriptName": "🪦 Egregore · Label character_collision",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"character_collision\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"character_collision\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Character Collision\"",
     "trimStrings": [],
     "placement": [
@@ -1473,7 +1566,7 @@
   {
     "id": "842401fa-39cc-40a0-ae6a-2338cc6c1266",
     "scriptName": "🪦 Egregore · Label narrative_collision",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"narrative_collision\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"narrative_collision\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Narrative Collision\"",
     "trimStrings": [],
     "placement": [
@@ -1491,7 +1584,7 @@
   {
     "id": "a457862a-84c3-4675-88f4-e941b73ef3c8",
     "scriptName": "🪦 Egregore · Label atmosphere_collision",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"atmosphere_collision\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"atmosphere_collision\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Atmosphere Collision\"",
     "trimStrings": [],
     "placement": [
@@ -1509,7 +1602,7 @@
   {
     "id": "78fb5830-312e-492e-85a7-ba10a926c9d5",
     "scriptName": "🪦 Egregore · Label dialogue_collision",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"dialogue_collision\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"dialogue_collision\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Dialogue Collision\"",
     "trimStrings": [],
     "placement": [
@@ -1527,7 +1620,7 @@
   {
     "id": "859e0e50-e118-419f-8c9f-c44a7aa4df26",
     "scriptName": "🪦 Egregore · Label ec_collision",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"ec_collision\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"ec_collision\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Exquisite Corpse Collision\"",
     "trimStrings": [],
     "placement": [
@@ -1545,7 +1638,7 @@
   {
     "id": "a81b847b-7bab-43ef-a832-af7f6345fccb",
     "scriptName": "🪦 Egregore · Label reaction_cue",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"reaction_cue\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"reaction_cue\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"✦ Reaction Cue\"",
     "trimStrings": [],
     "placement": [
@@ -1563,7 +1656,7 @@
   {
     "id": "ec44f523-8b9f-4180-9824-d5ddc523a7e5",
     "scriptName": "🪦 Egregore · Label echo_free",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"echo_free\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"echo_free\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Echo Free\"",
     "trimStrings": [],
     "placement": [
@@ -1581,7 +1674,7 @@
   {
     "id": "8130c495-a80e-4665-bb09-fd56886dc4d7",
     "scriptName": "🪦 Egregore · Label player_agency",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"player_agency\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"player_agency\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Player Agency\"",
     "trimStrings": [],
     "placement": [
@@ -1599,7 +1692,7 @@
   {
     "id": "beb442a6-4e56-4fde-9e54-befc15876dbb",
     "scriptName": "🪦 Egregore · Label voice_labels_absent",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"voice_labels_absent\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"voice_labels_absent\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"No Accent Labels\"",
     "trimStrings": [],
     "placement": [
@@ -1617,7 +1710,7 @@
   {
     "id": "575182a8-257c-444f-a363-caa45941ae44",
     "scriptName": "🪦 Egregore · Label attempt_outcome",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"attempt_outcome\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"attempt_outcome\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Attempt Outcome\"",
     "trimStrings": [],
     "placement": [
@@ -1635,7 +1728,7 @@
   {
     "id": "a5ed4d57-5a45-4ff0-8b68-6c49dc368232",
     "scriptName": "🪦 Egregore · Label disclosure_weights",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"disclosure_weights\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"disclosure_weights\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Disclosure weights\"",
     "trimStrings": [],
     "placement": [
@@ -1653,7 +1746,7 @@
   {
     "id": "2c31c2bb-e440-4ab5-8416-4cea68eda3eb",
     "scriptName": "🪦 Egregore · Label cooperation_weights",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"cooperation_weights\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"cooperation_weights\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Cooperation weights\"",
     "trimStrings": [],
     "placement": [
@@ -1671,7 +1764,7 @@
   {
     "id": "307de844-0f9b-42f0-bc09-a51d9fba2201",
     "scriptName": "🪦 Egregore · Label unequal",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"unequal\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"unequal\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Knowledge Asymmetry\"",
     "trimStrings": [],
     "placement": [
@@ -1689,7 +1782,7 @@
   {
     "id": "544feb23-56fb-4a44-a852-010b92869c6b",
     "scriptName": "🪦 Egregore · Label voices",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"voices\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"voices\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Character Voices\"",
     "trimStrings": [],
     "placement": [
@@ -1707,7 +1800,7 @@
   {
     "id": "4eff8747-c089-427b-b331-100f603ac27a",
     "scriptName": "🪦 Egregore · Label skipped systems",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"skipped\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"skipped\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"⏭ Skipped Systems\"",
     "trimStrings": [],
     "placement": [
@@ -1725,7 +1818,7 @@
   {
     "id": "5ec270cf-722b-4627-a67d-17d819212cf0",
     "scriptName": "🪦 Egregore · Label attention",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"attention\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"attention\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"👥 Greek Chorus · Attention Ledger\"",
     "trimStrings": [],
     "placement": [
@@ -1743,7 +1836,7 @@
   {
     "id": "2c45e570-01f0-4eac-93af-f8e9cec0baef",
     "scriptName": "🪦 Egregore · Label direction",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"direction\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"direction\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"🎯 Adaptive Direction\"",
     "trimStrings": [],
     "placement": [
@@ -1761,7 +1854,7 @@
   {
     "id": "e93cd862-b64b-4ec7-98b6-356e367f85d5",
     "scriptName": "🪦 Egregore · Label positive",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"positive\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"positive\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"＋ Positive Prompt\"",
     "trimStrings": [],
     "placement": [
@@ -1779,7 +1872,7 @@
   {
     "id": "695a4bb4-6987-487c-907a-b03a532cf804",
     "scriptName": "🪦 Egregore · Label negative",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"negative\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"negative\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"− Negative Prompt\"",
     "trimStrings": [],
     "placement": [
@@ -1797,7 +1890,7 @@
   {
     "id": "98215609-0324-44de-a828-a8717c9e9331",
     "scriptName": "🪦 Egregore · Label board",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"board\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"board\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"◇ The Board\"",
     "trimStrings": [],
     "placement": [
@@ -1815,7 +1908,7 @@
   {
     "id": "3ecd6be0-e8d8-4af5-a32e-1e987bc71a28",
     "scriptName": "🪦 Egregore · Label ascendancy",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"ascendancy\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"ascendancy\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Ascendancy\"",
     "trimStrings": [],
     "placement": [
@@ -1833,7 +1926,7 @@
   {
     "id": "f8d0c0f4-66f7-4acd-9ef8-971038b85f38",
     "scriptName": "🪦 Egregore · Label board_ascendancy",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"board_ascendancy\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"board_ascendancy\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"◇ Board Ascendancy\"",
     "trimStrings": [],
     "placement": [
@@ -1851,7 +1944,7 @@
   {
     "id": "b1b3ba49-3c68-4c26-a89c-af557d9178fa",
     "scriptName": "🪦 Egregore · Label dominant",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"dominant\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"dominant\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Dominant Member\"",
     "trimStrings": [],
     "placement": [
@@ -1869,7 +1962,7 @@
   {
     "id": "238cc6d3-dfe1-4e2d-bb55-fd1698f874bd",
     "scriptName": "🪦 Egregore · Label disposition",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"disposition\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"disposition\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Disposition\"",
     "trimStrings": [],
     "placement": [
@@ -1887,7 +1980,7 @@
   {
     "id": "a30b6ac2-3833-4f41-90b5-417bc448ecde",
     "scriptName": "🪦 Egregore · Label response",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"response\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"response\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Response\"",
     "trimStrings": [],
     "placement": [
@@ -1905,7 +1998,7 @@
   {
     "id": "f62596ff-fdaf-4979-9173-9a6d778b0570",
     "scriptName": "🪦 Egregore · Label chronology",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"chronology\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"chronology\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"🕰️ Chronology Audit\"",
     "trimStrings": [],
     "placement": [
@@ -1923,7 +2016,7 @@
   {
     "id": "4c6e5942-ccfa-4ef2-b05d-f0375ab610b9",
     "scriptName": "🪦 Egregore · Label perception",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"perception\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"perception\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Relevant Event Sequence\"",
     "trimStrings": [],
     "placement": [
@@ -1941,7 +2034,7 @@
   {
     "id": "9cbf32f1-99af-4cd4-a7e9-637ca3b6814b",
     "scriptName": "🪦 Egregore · Label corrections",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"corrections\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"corrections\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Continuity Corrections\"",
     "trimStrings": [],
     "placement": [
@@ -1959,7 +2052,7 @@
   {
     "id": "4573d60a-e59e-43f7-92a4-8725d57abbb3",
     "scriptName": "🪦 Egregore · Label causality",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"causality\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"causality\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Historical Causes\"",
     "trimStrings": [],
     "placement": [
@@ -1977,7 +2070,7 @@
   {
     "id": "87921309-5337-4da0-b20c-2b70a63f3855",
     "scriptName": "🪦 Egregore · Label uncertain",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"uncertain\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"uncertain\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Uncertain Details\"",
     "trimStrings": [],
     "placement": [
@@ -1995,7 +2088,7 @@
   {
     "id": "8802e741-ed37-445e-af1f-d15a315c00dc",
     "scriptName": "🪦 Egregore · Label genre_perception",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"genre_perception\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"genre_perception\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"🎭 Genre Perception\"",
     "trimStrings": [],
     "placement": [
@@ -2013,7 +2106,7 @@
   {
     "id": "2725f92d-a2ae-48c3-a130-bcb2dd8aabd8",
     "scriptName": "🪦 Egregore · Label genre_instincts",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"genre_instincts\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"genre_instincts\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"◇ Genre Instincts\"",
     "trimStrings": [],
     "placement": [
@@ -2031,7 +2124,7 @@
   {
     "id": "d460deb4-b945-4a5a-9696-b4be4da0d75d",
     "scriptName": "🪦 Egregore · Label active",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"active\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"active\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Relevant Genres\"",
     "trimStrings": [],
     "placement": [
@@ -2049,7 +2142,7 @@
   {
     "id": "2b01e6cb-faf5-4626-9fc4-067949eda644",
     "scriptName": "🪦 Egregore · Label normal",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"normal\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"normal\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Normal for This Setting\"",
     "trimStrings": [],
     "placement": [
@@ -2067,7 +2160,7 @@
   {
     "id": "c9fb2d18-adc8-47ab-86bb-09c3654204df",
     "scriptName": "🪦 Egregore · Label abnormal",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"abnormal\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"abnormal\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Abnormal for This Setting\"",
     "trimStrings": [],
     "placement": [
@@ -2085,7 +2178,7 @@
   {
     "id": "d6b36757-6ac7-415a-af43-46cdd3958e5d",
     "scriptName": "🪦 Egregore · Label proposals",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"proposals\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"proposals\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Board Proposals\"",
     "trimStrings": [],
     "placement": [
@@ -2103,7 +2196,7 @@
   {
     "id": "6c4d5989-f9ef-44a3-9f03-67a11b45e5da",
     "scriptName": "🪦 Egregore · Label selection",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"selection\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"selection\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Selected Member\"",
     "trimStrings": [],
     "placement": [
@@ -2121,7 +2214,7 @@
   {
     "id": "8ba09c66-e58b-4bc0-9ddd-85aa399932d1",
     "scriptName": "🪦 Egregore · Label synthesis",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"synthesis\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"synthesis\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Synthesis\"",
     "trimStrings": [],
     "placement": [
@@ -2139,7 +2232,7 @@
   {
     "id": "54b11157-b807-476a-a992-878552e9ae80",
     "scriptName": "🪦 Egregore · Label collision",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"collision\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"collision\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Collision\"",
     "trimStrings": [],
     "placement": [
@@ -2157,7 +2250,7 @@
   {
     "id": "a1c2dd68-c360-4713-9268-12f0a37acff4",
     "scriptName": "🪦 Egregore · Label intent",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"intent\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"intent\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Examiner Intent\"",
     "trimStrings": [],
     "placement": [
@@ -2175,7 +2268,7 @@
   {
     "id": "3beda3c7-5e21-48dc-8be3-75a3fa4ef1a6",
     "scriptName": "🪦 Egregore · Label hook",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"hook\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"hook\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Hook\"",
     "trimStrings": [],
     "placement": [
@@ -2193,7 +2286,7 @@
   {
     "id": "c95f42be-f37f-46f2-be5a-31296ca10679",
     "scriptName": "🪦 Egregore · Label develop",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"develop\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"develop\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Development\"",
     "trimStrings": [],
     "placement": [
@@ -2211,7 +2304,7 @@
   {
     "id": "6d00e07d-b88d-40ab-8156-6cb4f5e0667b",
     "scriptName": "🪦 Egregore · Label counteroffer",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"counteroffer\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"counteroffer\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Counteroffer\"",
     "trimStrings": [],
     "placement": [
@@ -2229,7 +2322,7 @@
   {
     "id": "849300f1-7171-5293-b191-6bfed16830ff",
     "scriptName": "🪦 Egregore · Label transformation",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"transformation\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"transformation\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Transformation\"",
     "trimStrings": [],
     "placement": [
@@ -2247,7 +2340,7 @@
   {
     "id": "8cbb8da5-e022-45fe-9a58-ec91010ef135",
     "scriptName": "🪦 Egregore · Label want",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"want\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"want\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Objective\"",
     "trimStrings": [],
     "placement": [
@@ -2265,7 +2358,7 @@
   {
     "id": "1fe1e2c0-f237-42ba-a746-98c00a1ae257",
     "scriptName": "🪦 Egregore · Label initiative",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"initiative\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"initiative\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Initiative\"",
     "trimStrings": [],
     "placement": [
@@ -2283,7 +2376,7 @@
   {
     "id": "8235458e-ce0f-4061-bee7-86870f00444c",
     "scriptName": "🪦 Egregore · Label hypotheses",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"hypotheses\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"hypotheses\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Competing Hypotheses\"",
     "trimStrings": [],
     "placement": [
@@ -2301,7 +2394,7 @@
   {
     "id": "094aa66e-05a2-440f-93df-2ad68c0ef326",
     "scriptName": "🪦 Egregore · Label bias",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"bias\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"bias\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Personal Bias / Incentive\"",
     "trimStrings": [],
     "placement": [
@@ -2319,7 +2412,7 @@
   {
     "id": "5990af9e-8d61-4221-b8cf-d27d007407be",
     "scriptName": "🪦 Egregore · Label stage",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"stage\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"stage\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Cognitive Failure Stage\"",
     "trimStrings": [],
     "placement": [
@@ -2337,7 +2430,7 @@
   {
     "id": "92d0c487-910e-4506-9906-e7294ed9f39d",
     "scriptName": "🪦 Egregore · Label incentive",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"incentive\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"incentive\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Motive / Barrier\"",
     "trimStrings": [],
     "placement": [
@@ -2355,7 +2448,7 @@
   {
     "id": "5dc9a580-7115-4f63-8f83-72ebba05dab6",
     "scriptName": "🪦 Egregore · Label select",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"select\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"select\"(?=\\s*:)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "\"Selected Index (0-based)\"",
     "trimStrings": [],
     "placement": [
@@ -2409,7 +2502,7 @@
   {
     "id": "751a96fa-29ef-4fab-9e21-b3668ac214e8",
     "scriptName": "🪦 Egregore · Named groups",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"([^\"\\r\\n]*)\"\\s*:\\s*[\\[{](?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"([^\"\\r\\n]*)\"\\s*:\\s*[\\[{](?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "MQGROUPSTART$1MQGROUPTITLE",
     "trimStrings": [],
     "placement": [
@@ -2427,8 +2520,26 @@
   {
     "id": "fbcb83f0-2d95-47f1-9005-ae88cf12d1b9",
     "scriptName": "🪦 Egregore · Named string",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"([^\"\\r\\n]*)\"\\s*:\\s*\"([^\"\\r\\n]*)\"(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"([^\"\\r\\n]*)\"\\s*:\\s*\"([^\"\\r\\n]*)\"(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "MQROWSTART$1MQROWLABEL$2MQROWEND",
+    "trimStrings": [],
+    "placement": [
+      2,
+      6
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "4a378844-4622-5dc0-a2ba-e55be470e536",
+    "scriptName": "Egregore RC · Hide null rows (toggle off to show)",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__(?:(?!MQ_EC_JSON_BEGIN_5c7d__|__MQ_EC_JSON_END_5c7d)[\\s\\S])*)\"(?:(?!MQ_EC_JSON_BEGIN_5c7d__|__MQ_EC_JSON_END_5c7d)[^\"\\r\\n])*\"\\s*:\\s*null(?=\\s*(?:[,}\\]]|__MQ_EC_JSON_END_5c7d))(?=(?:(?!MQ_EC_JSON_BEGIN_5c7d__|__MQ_EC_JSON_END_5c7d)[\\s\\S])*__MQ_EC_JSON_END_5c7d)/g",
+    "replaceString": "",
     "trimStrings": [],
     "placement": [
       2,
@@ -2445,7 +2556,7 @@
   {
     "id": "d0c14203-5240-409e-843d-74bdf84e1103",
     "scriptName": "🪦 Egregore · Named primitive",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"([^\"\\r\\n]*)\"\\s*:\\s*(true|false|null|-?\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"([^\"\\r\\n]*)\"\\s*:\\s*(true|false|null|-?\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "MQROWSTART$1MQROWLABEL$2MQROWEND",
     "trimStrings": [],
     "placement": [
@@ -2463,7 +2574,7 @@
   {
     "id": "43e77a53-c4e8-4edb-acbd-b3f2c1e2e48f",
     "scriptName": "🪦 Egregore · Anonymous groups",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)[\\[{](?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=[\\[{])(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)[\\[{](?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "MQGROUPSTARTEntryMQGROUPTITLE",
     "trimStrings": [],
     "placement": [
@@ -2481,7 +2592,7 @@
   {
     "id": "a13a06c7-4469-4343-a317-729972578e5a",
     "scriptName": "🪦 Egregore · Group ends",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)[\\]}](?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=[\\]}])(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)[\\]}](?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "MQGROUPEND",
     "trimStrings": [],
     "placement": [
@@ -2499,7 +2610,7 @@
   {
     "id": "32319108-6616-4071-aa8e-a7f23d52df99",
     "scriptName": "🪦 Egregore · List strings",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"([^\"\\r\\n]*)\"(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\")(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\"([^\"\\r\\n]*)\"(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "MQLISTSTART$1MQLISTEND",
     "trimStrings": [],
     "placement": [
@@ -2517,7 +2628,7 @@
   {
     "id": "f5563e37-4866-4235-bf69-5b7d9e283440",
     "scriptName": "🪦 Egregore · Structural separators",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\\s*,\\s*(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=\\s*,)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)\\s*,\\s*(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "",
     "trimStrings": [],
     "placement": [
@@ -2535,7 +2646,7 @@
   {
     "id": "0386d5ce-6c44-4608-8519-baffd1fa4a3f",
     "scriptName": "🪦 Egregore · Top-level section panels",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQGROUPSTART(🔐\\ Knowledge\\ \\&\\ Secrets|🎭\\ NPC\\ Objectives|🎨\\ Exquisite\\ Corpse|🧠\\ Cognition|⏳\\ Narrative\\ Pacing|Character\\ Collision|Narrative\\ Collision|Atmosphere\\ Collision|Dialogue\\ Collision|Exquisite\\ Corpse\\ Collision|Disclosure\\ weights|Cooperation\\ weights|Character\\ Voices|⏭ Skipped Systems|👥\\ Greek\\ Chorus\\ ·\\ Attention\\ Ledger|🎯\\ Adaptive\\ Direction|◇\\ The\\ Board|◇\\ Board\\ Ascendancy|🕰️\\ Chronology\\ Audit|🎭 Genre Perception|◇ Genre Instincts)MQGROUPTITLE((?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*)MQGROUPEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQGROUPSTART(🔐\\ Knowledge\\ \\&\\ Secrets|🎭\\ NPC\\ Objectives|🎨\\ Exquisite\\ Corpse|🧠\\ Cognition|⏳\\ Narrative\\ Pacing|Character\\ Collision|Narrative\\ Collision|Atmosphere\\ Collision|Dialogue\\ Collision|Exquisite\\ Corpse\\ Collision|Disclosure\\ weights|Cooperation\\ weights|Character\\ Voices|⏭ Skipped Systems|👥\\ Greek\\ Chorus\\ ·\\ Attention\\ Ledger|🎯\\ Adaptive\\ Direction|◇\\ The\\ Board|◇\\ Board\\ Ascendancy|🕰️\\ Chronology\\ Audit|🎭 Genre Perception|◇ Genre Instincts)MQGROUPTITLE((?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*)MQGROUPEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "MQSECTIONSTART$1MQSECTIONTITLE$2MQSECTIONEND",
     "trimStrings": [],
     "placement": [
@@ -2553,7 +2664,7 @@
   {
     "id": "369d8ce2-eb54-4717-9c88-561c48ec5a65",
     "scriptName": "🪦 Egregore · Compact holder lists",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQGROUPSTARTKnown byMQGROUPTITLE((?:\\s*MQLISTSTART(?:(?!MQLISTEND)[\\s\\S])*MQLISTEND)*)\\s*MQGROUPEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQGROUPSTARTKnown byMQGROUPTITLE((?:\\s*MQLISTSTART(?:(?!MQLISTEND)[\\s\\S])*MQLISTEND)*)\\s*MQGROUPEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "MQHOLDSTART$1MQHOLDEND",
     "trimStrings": [],
     "placement": [
@@ -2569,9 +2680,485 @@
     "maxDepth": null
   },
   {
+    "id": "2eec79cf-3ffe-56e3-aa1e-ab927549a57e",
+    "scriptName": "Egregore RC · Reply order · reaction_cue",
+    "findRegex": "/MQ_EC_JSON_BEGIN_5c7d__((?:MQSECTIONSTART(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART(?:(?!MQROWEND)[\\s\\S])*MQROWEND|(?:(?!MQSECTIONSTART|MQGROUPSTART|MQROWSTART|__MQ_EC_JSON_END_5c7d)[\\s\\S]))*?)((?:MQSECTIONSTART✦ Reaction CueMQSECTIONTITLE(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART✦ Reaction CueMQGROUPTITLE(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART✦ Reaction CueMQROWLABEL(?:(?!MQROWEND)[\\s\\S])*MQROWEND))/g",
+    "replaceString": "MQ_EC_JSON_BEGIN_5c7d__$2$1",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "6e23f54d-7c7d-5f6b-ad47-aea3314d2d9c",
+    "scriptName": "Egregore RC · Reply order · skipped",
+    "findRegex": "/MQ_EC_JSON_BEGIN_5c7d__((?:MQSECTIONSTART(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART(?:(?!MQROWEND)[\\s\\S])*MQROWEND|(?:(?!MQSECTIONSTART|MQGROUPSTART|MQROWSTART|__MQ_EC_JSON_END_5c7d)[\\s\\S]))*?)((?:MQSECTIONSTART⏭ Skipped SystemsMQSECTIONTITLE(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART⏭ Skipped SystemsMQGROUPTITLE(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART⏭ Skipped SystemsMQROWLABEL(?:(?!MQROWEND)[\\s\\S])*MQROWEND))/g",
+    "replaceString": "MQ_EC_JSON_BEGIN_5c7d__$2$1",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "58f50ebc-90ad-5127-ad6c-80221a79b876",
+    "scriptName": "Egregore RC · Reply order · ec_collision",
+    "findRegex": "/MQ_EC_JSON_BEGIN_5c7d__((?:MQSECTIONSTART(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART(?:(?!MQROWEND)[\\s\\S])*MQROWEND|(?:(?!MQSECTIONSTART|MQGROUPSTART|MQROWSTART|__MQ_EC_JSON_END_5c7d)[\\s\\S]))*?)((?:MQSECTIONSTARTExquisite Corpse CollisionMQSECTIONTITLE(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTARTExquisite Corpse CollisionMQGROUPTITLE(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTARTExquisite Corpse CollisionMQROWLABEL(?:(?!MQROWEND)[\\s\\S])*MQROWEND))/g",
+    "replaceString": "MQ_EC_JSON_BEGIN_5c7d__$2$1",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "cf53b870-b10a-5d41-a0cb-48e73d401494",
+    "scriptName": "Egregore RC · Reply order · dialogue_collision",
+    "findRegex": "/MQ_EC_JSON_BEGIN_5c7d__((?:MQSECTIONSTART(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART(?:(?!MQROWEND)[\\s\\S])*MQROWEND|(?:(?!MQSECTIONSTART|MQGROUPSTART|MQROWSTART|__MQ_EC_JSON_END_5c7d)[\\s\\S]))*?)((?:MQSECTIONSTARTDialogue CollisionMQSECTIONTITLE(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTARTDialogue CollisionMQGROUPTITLE(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTARTDialogue CollisionMQROWLABEL(?:(?!MQROWEND)[\\s\\S])*MQROWEND))/g",
+    "replaceString": "MQ_EC_JSON_BEGIN_5c7d__$2$1",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "e2a6d5d2-8432-5404-ac6e-26f6c5b277b6",
+    "scriptName": "Egregore RC · Reply order · atmosphere_collision",
+    "findRegex": "/MQ_EC_JSON_BEGIN_5c7d__((?:MQSECTIONSTART(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART(?:(?!MQROWEND)[\\s\\S])*MQROWEND|(?:(?!MQSECTIONSTART|MQGROUPSTART|MQROWSTART|__MQ_EC_JSON_END_5c7d)[\\s\\S]))*?)((?:MQSECTIONSTARTAtmosphere CollisionMQSECTIONTITLE(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTARTAtmosphere CollisionMQGROUPTITLE(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTARTAtmosphere CollisionMQROWLABEL(?:(?!MQROWEND)[\\s\\S])*MQROWEND))/g",
+    "replaceString": "MQ_EC_JSON_BEGIN_5c7d__$2$1",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "0bfd420f-fd79-5ef0-abf8-b7b324a74916",
+    "scriptName": "Egregore RC · Reply order · narrative_collision",
+    "findRegex": "/MQ_EC_JSON_BEGIN_5c7d__((?:MQSECTIONSTART(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART(?:(?!MQROWEND)[\\s\\S])*MQROWEND|(?:(?!MQSECTIONSTART|MQGROUPSTART|MQROWSTART|__MQ_EC_JSON_END_5c7d)[\\s\\S]))*?)((?:MQSECTIONSTARTNarrative CollisionMQSECTIONTITLE(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTARTNarrative CollisionMQGROUPTITLE(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTARTNarrative CollisionMQROWLABEL(?:(?!MQROWEND)[\\s\\S])*MQROWEND))/g",
+    "replaceString": "MQ_EC_JSON_BEGIN_5c7d__$2$1",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "6578e5f5-809e-508a-ab40-c50d7fd44355",
+    "scriptName": "Egregore RC · Reply order · character_collision",
+    "findRegex": "/MQ_EC_JSON_BEGIN_5c7d__((?:MQSECTIONSTART(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART(?:(?!MQROWEND)[\\s\\S])*MQROWEND|(?:(?!MQSECTIONSTART|MQGROUPSTART|MQROWSTART|__MQ_EC_JSON_END_5c7d)[\\s\\S]))*?)((?:MQSECTIONSTARTCharacter CollisionMQSECTIONTITLE(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTARTCharacter CollisionMQGROUPTITLE(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTARTCharacter CollisionMQROWLABEL(?:(?!MQROWEND)[\\s\\S])*MQROWEND))/g",
+    "replaceString": "MQ_EC_JSON_BEGIN_5c7d__$2$1",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "ba73f363-f906-5288-a06e-b11281c0d174",
+    "scriptName": "Egregore RC · Reply order · cooperation_weights",
+    "findRegex": "/MQ_EC_JSON_BEGIN_5c7d__((?:MQSECTIONSTART(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART(?:(?!MQROWEND)[\\s\\S])*MQROWEND|(?:(?!MQSECTIONSTART|MQGROUPSTART|MQROWSTART|__MQ_EC_JSON_END_5c7d)[\\s\\S]))*?)((?:MQSECTIONSTARTCooperation weightsMQSECTIONTITLE(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTARTCooperation weightsMQGROUPTITLE(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTARTCooperation weightsMQROWLABEL(?:(?!MQROWEND)[\\s\\S])*MQROWEND))/g",
+    "replaceString": "MQ_EC_JSON_BEGIN_5c7d__$2$1",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "06c359b8-4f07-5fb7-ae1d-fdaa7141670d",
+    "scriptName": "Egregore RC · Reply order · disclosure_weights",
+    "findRegex": "/MQ_EC_JSON_BEGIN_5c7d__((?:MQSECTIONSTART(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART(?:(?!MQROWEND)[\\s\\S])*MQROWEND|(?:(?!MQSECTIONSTART|MQGROUPSTART|MQROWSTART|__MQ_EC_JSON_END_5c7d)[\\s\\S]))*?)((?:MQSECTIONSTARTDisclosure weightsMQSECTIONTITLE(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTARTDisclosure weightsMQGROUPTITLE(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTARTDisclosure weightsMQROWLABEL(?:(?!MQROWEND)[\\s\\S])*MQROWEND))/g",
+    "replaceString": "MQ_EC_JSON_BEGIN_5c7d__$2$1",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "2150dc72-eb78-5d5a-aaff-736f600e6816",
+    "scriptName": "Egregore RC · Reply order · pacing",
+    "findRegex": "/MQ_EC_JSON_BEGIN_5c7d__((?:MQSECTIONSTART(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART(?:(?!MQROWEND)[\\s\\S])*MQROWEND|(?:(?!MQSECTIONSTART|MQGROUPSTART|MQROWSTART|__MQ_EC_JSON_END_5c7d)[\\s\\S]))*?)((?:MQSECTIONSTART⏳ Narrative PacingMQSECTIONTITLE(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART⏳ Narrative PacingMQGROUPTITLE(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART⏳ Narrative PacingMQROWLABEL(?:(?!MQROWEND)[\\s\\S])*MQROWEND))/g",
+    "replaceString": "MQ_EC_JSON_BEGIN_5c7d__$2$1",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "8c0bb6f6-24fb-54ba-ab68-b3578c8a417e",
+    "scriptName": "Egregore RC · Reply order · cognition",
+    "findRegex": "/MQ_EC_JSON_BEGIN_5c7d__((?:MQSECTIONSTART(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART(?:(?!MQROWEND)[\\s\\S])*MQROWEND|(?:(?!MQSECTIONSTART|MQGROUPSTART|MQROWSTART|__MQ_EC_JSON_END_5c7d)[\\s\\S]))*?)((?:MQSECTIONSTART🧠 CognitionMQSECTIONTITLE(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART🧠 CognitionMQGROUPTITLE(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART🧠 CognitionMQROWLABEL(?:(?!MQROWEND)[\\s\\S])*MQROWEND))/g",
+    "replaceString": "MQ_EC_JSON_BEGIN_5c7d__$2$1",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "70da87f6-c6c5-571e-ae76-1760554ff1ef",
+    "scriptName": "Egregore RC · Reply order · direction",
+    "findRegex": "/MQ_EC_JSON_BEGIN_5c7d__((?:MQSECTIONSTART(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART(?:(?!MQROWEND)[\\s\\S])*MQROWEND|(?:(?!MQSECTIONSTART|MQGROUPSTART|MQROWSTART|__MQ_EC_JSON_END_5c7d)[\\s\\S]))*?)((?:MQSECTIONSTART🎯 Adaptive DirectionMQSECTIONTITLE(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART🎯 Adaptive DirectionMQGROUPTITLE(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART🎯 Adaptive DirectionMQROWLABEL(?:(?!MQROWEND)[\\s\\S])*MQROWEND))/g",
+    "replaceString": "MQ_EC_JSON_BEGIN_5c7d__$2$1",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "9d1436c2-1a9a-577d-a082-4e4dc3e4112b",
+    "scriptName": "Egregore RC · Reply order · genre_instincts",
+    "findRegex": "/MQ_EC_JSON_BEGIN_5c7d__((?:MQSECTIONSTART(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART(?:(?!MQROWEND)[\\s\\S])*MQROWEND|(?:(?!MQSECTIONSTART|MQGROUPSTART|MQROWSTART|__MQ_EC_JSON_END_5c7d)[\\s\\S]))*?)((?:MQSECTIONSTART◇ Genre InstinctsMQSECTIONTITLE(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART◇ Genre InstinctsMQGROUPTITLE(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART◇ Genre InstinctsMQROWLABEL(?:(?!MQROWEND)[\\s\\S])*MQROWEND))/g",
+    "replaceString": "MQ_EC_JSON_BEGIN_5c7d__$2$1",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "1dd1c37c-e2d3-512c-a26e-35711c1196d3",
+    "scriptName": "Egregore RC · Reply order · genre_perception",
+    "findRegex": "/MQ_EC_JSON_BEGIN_5c7d__((?:MQSECTIONSTART(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART(?:(?!MQROWEND)[\\s\\S])*MQROWEND|(?:(?!MQSECTIONSTART|MQGROUPSTART|MQROWSTART|__MQ_EC_JSON_END_5c7d)[\\s\\S]))*?)((?:MQSECTIONSTART🎭 Genre PerceptionMQSECTIONTITLE(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART🎭 Genre PerceptionMQGROUPTITLE(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART🎭 Genre PerceptionMQROWLABEL(?:(?!MQROWEND)[\\s\\S])*MQROWEND))/g",
+    "replaceString": "MQ_EC_JSON_BEGIN_5c7d__$2$1",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "fb0245d2-993e-5d25-a615-3fdd38d5631e",
+    "scriptName": "Egregore RC · Reply order · EC",
+    "findRegex": "/MQ_EC_JSON_BEGIN_5c7d__((?:MQSECTIONSTART(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART(?:(?!MQROWEND)[\\s\\S])*MQROWEND|(?:(?!MQSECTIONSTART|MQGROUPSTART|MQROWSTART|__MQ_EC_JSON_END_5c7d)[\\s\\S]))*?)((?:MQSECTIONSTART🎨 Exquisite CorpseMQSECTIONTITLE(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART🎨 Exquisite CorpseMQGROUPTITLE(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART🎨 Exquisite CorpseMQROWLABEL(?:(?!MQROWEND)[\\s\\S])*MQROWEND))/g",
+    "replaceString": "MQ_EC_JSON_BEGIN_5c7d__$2$1",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "ad4d5962-f525-54b8-ae67-cd30a805550d",
+    "scriptName": "Egregore RC · Reply order · voices",
+    "findRegex": "/MQ_EC_JSON_BEGIN_5c7d__((?:MQSECTIONSTART(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART(?:(?!MQROWEND)[\\s\\S])*MQROWEND|(?:(?!MQSECTIONSTART|MQGROUPSTART|MQROWSTART|__MQ_EC_JSON_END_5c7d)[\\s\\S]))*?)((?:MQSECTIONSTARTCharacter VoicesMQSECTIONTITLE(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTARTCharacter VoicesMQGROUPTITLE(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTARTCharacter VoicesMQROWLABEL(?:(?!MQROWEND)[\\s\\S])*MQROWEND))/g",
+    "replaceString": "MQ_EC_JSON_BEGIN_5c7d__$2$1",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "e4724aa2-b9fb-59a0-a6ff-68a45dba446d",
+    "scriptName": "Egregore RC · Reply order · attempt_outcome",
+    "findRegex": "/MQ_EC_JSON_BEGIN_5c7d__((?:MQSECTIONSTART(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART(?:(?!MQROWEND)[\\s\\S])*MQROWEND|(?:(?!MQSECTIONSTART|MQGROUPSTART|MQROWSTART|__MQ_EC_JSON_END_5c7d)[\\s\\S]))*?)((?:MQSECTIONSTARTAttempt OutcomeMQSECTIONTITLE(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTARTAttempt OutcomeMQGROUPTITLE(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTARTAttempt OutcomeMQROWLABEL(?:(?!MQROWEND)[\\s\\S])*MQROWEND))/g",
+    "replaceString": "MQ_EC_JSON_BEGIN_5c7d__$2$1",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "e2a081e4-b824-5bba-ab4d-eefbd02804fe",
+    "scriptName": "Egregore RC · Reply order · NPCs",
+    "findRegex": "/MQ_EC_JSON_BEGIN_5c7d__((?:MQSECTIONSTART(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART(?:(?!MQROWEND)[\\s\\S])*MQROWEND|(?:(?!MQSECTIONSTART|MQGROUPSTART|MQROWSTART|__MQ_EC_JSON_END_5c7d)[\\s\\S]))*?)((?:MQSECTIONSTART🎭 NPC ObjectivesMQSECTIONTITLE(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART🎭 NPC ObjectivesMQGROUPTITLE(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART🎭 NPC ObjectivesMQROWLABEL(?:(?!MQROWEND)[\\s\\S])*MQROWEND))/g",
+    "replaceString": "MQ_EC_JSON_BEGIN_5c7d__$2$1",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "d4139050-2770-57cb-ae14-196ac4b4a7d6",
+    "scriptName": "Egregore RC · Reply order · attention",
+    "findRegex": "/MQ_EC_JSON_BEGIN_5c7d__((?:MQSECTIONSTART(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART(?:(?!MQROWEND)[\\s\\S])*MQROWEND|(?:(?!MQSECTIONSTART|MQGROUPSTART|MQROWSTART|__MQ_EC_JSON_END_5c7d)[\\s\\S]))*?)((?:MQSECTIONSTART👥 Greek Chorus · Attention LedgerMQSECTIONTITLE(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART👥 Greek Chorus · Attention LedgerMQGROUPTITLE(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART👥 Greek Chorus · Attention LedgerMQROWLABEL(?:(?!MQROWEND)[\\s\\S])*MQROWEND))/g",
+    "replaceString": "MQ_EC_JSON_BEGIN_5c7d__$2$1",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "965d3dbc-e14b-579b-ab7a-8e219be9ab61",
+    "scriptName": "Egregore RC · Reply order · chronology",
+    "findRegex": "/MQ_EC_JSON_BEGIN_5c7d__((?:MQSECTIONSTART(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART(?:(?!MQROWEND)[\\s\\S])*MQROWEND|(?:(?!MQSECTIONSTART|MQGROUPSTART|MQROWSTART|__MQ_EC_JSON_END_5c7d)[\\s\\S]))*?)((?:MQSECTIONSTART🕰️ Chronology AuditMQSECTIONTITLE(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART🕰️ Chronology AuditMQGROUPTITLE(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART🕰️ Chronology AuditMQROWLABEL(?:(?!MQROWEND)[\\s\\S])*MQROWEND))/g",
+    "replaceString": "MQ_EC_JSON_BEGIN_5c7d__$2$1",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "817ca9dc-5047-535b-a790-dc5febcbdc47",
+    "scriptName": "Egregore RC · Reply order · knowledge",
+    "findRegex": "/MQ_EC_JSON_BEGIN_5c7d__((?:MQSECTIONSTART(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART(?:(?!MQROWEND)[\\s\\S])*MQROWEND|(?:(?!MQSECTIONSTART|MQGROUPSTART|MQROWSTART|__MQ_EC_JSON_END_5c7d)[\\s\\S]))*?)((?:MQSECTIONSTART🔐 Knowledge & SecretsMQSECTIONTITLE(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART🔐 Knowledge & SecretsMQGROUPTITLE(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART🔐 Knowledge & SecretsMQROWLABEL(?:(?!MQROWEND)[\\s\\S])*MQROWEND))/g",
+    "replaceString": "MQ_EC_JSON_BEGIN_5c7d__$2$1",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "c377a846-8e9c-5a4b-a396-cc6555770410",
+    "scriptName": "Egregore RC · Reply order · scene_change",
+    "findRegex": "/MQ_EC_JSON_BEGIN_5c7d__((?:MQSECTIONSTART(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART(?:(?!MQROWEND)[\\s\\S])*MQROWEND|(?:(?!MQSECTIONSTART|MQGROUPSTART|MQROWSTART|__MQ_EC_JSON_END_5c7d)[\\s\\S]))*?)((?:MQSECTIONSTART📖 Scene ProgressionMQSECTIONTITLE(?:(?!MQSECTIONSTART|MQSECTIONEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQSECTIONEND|MQGROUPSTART📖 Scene ProgressionMQGROUPTITLE(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])|MQGROUPSTART(?:(?!MQGROUPSTART|MQGROUPEND|__MQ_EC_JSON_END_5c7d)[\\s\\S])*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND)*MQGROUPEND|MQROWSTART📖 Scene ProgressionMQROWLABEL(?:(?!MQROWEND)[\\s\\S])*MQROWEND))/g",
+    "replaceString": "MQ_EC_JSON_BEGIN_5c7d__$2$1",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "19d8fd4a-177d-5900-a2e8-03009a833c26",
+    "scriptName": "Egregore RC · Updated this reply · knowledge",
+    "findRegex": "/(MQSECTIONSTART🔐 Knowledge & Secrets)(MQSECTIONTITLE)/g",
+    "replaceString": "$1{{if {{state.changed::egregore.knowledge}}}} <span class=\"mq-updated\" style=\"display:inline-block;margin-left:.55em;padding:.08em .45em;border:1px solid currentColor;border-radius:3px;font:600 max(12px,.75em) system-ui;vertical-align:middle\">Updated</span>{{/if}}$2",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "0a05d9a9-47cd-5419-a5ee-1da38f17bfbd",
+    "scriptName": "Egregore RC · Updated this reply · attention",
+    "findRegex": "/(MQSECTIONSTART👥 Greek Chorus · Attention Ledger)(MQSECTIONTITLE)/g",
+    "replaceString": "$1{{if {{state.changed::egregore.attention}}}} <span class=\"mq-updated\" style=\"display:inline-block;margin-left:.55em;padding:.08em .45em;border:1px solid currentColor;border-radius:3px;font:600 max(12px,.75em) system-ui;vertical-align:middle\">Updated</span>{{/if}}$2",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "775db754-b0b7-5723-a427-bef5c6e5aeee",
+    "scriptName": "Egregore RC · Updated this reply · NPCs",
+    "findRegex": "/(MQSECTIONSTART🎭 NPC Objectives)(MQSECTIONTITLE)/g",
+    "replaceString": "$1{{if {{state.changed::egregore.NPCs}}}} <span class=\"mq-updated\" style=\"display:inline-block;margin-left:.55em;padding:.08em .45em;border:1px solid currentColor;border-radius:3px;font:600 max(12px,.75em) system-ui;vertical-align:middle\">Updated</span>{{/if}}$2",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "1135effa-a872-5d0b-abf3-b248d4f427ca",
+    "scriptName": "Egregore RC · Updated this reply · voices",
+    "findRegex": "/(MQSECTIONSTARTCharacter Voices)(MQSECTIONTITLE)/g",
+    "replaceString": "$1{{if {{state.changed::egregore.voices}}}} <span class=\"mq-updated\" style=\"display:inline-block;margin-left:.55em;padding:.08em .45em;border:1px solid currentColor;border-radius:3px;font:600 max(12px,.75em) system-ui;vertical-align:middle\">Updated</span>{{/if}}$2",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "60d645a7-ea89-52f6-a210-745458ee2fb9",
+    "scriptName": "Egregore RC · Updated this reply · cognition",
+    "findRegex": "/(MQSECTIONSTART🧠 Cognition)(MQSECTIONTITLE)/g",
+    "replaceString": "$1{{if {{state.changed::egregore.cognition}}}} <span class=\"mq-updated\" style=\"display:inline-block;margin-left:.55em;padding:.08em .45em;border:1px solid currentColor;border-radius:3px;font:600 max(12px,.75em) system-ui;vertical-align:middle\">Updated</span>{{/if}}$2",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "0edad448-da2b-54a8-a878-37ab52820198",
+    "scriptName": "Egregore RC · Updated this reply · pacing",
+    "findRegex": "/(MQSECTIONSTART⏳ Narrative Pacing)(MQSECTIONTITLE)/g",
+    "replaceString": "$1{{if {{state.changed::egregore.pacing}}}} <span class=\"mq-updated\" style=\"display:inline-block;margin-left:.55em;padding:.08em .45em;border:1px solid currentColor;border-radius:3px;font:600 max(12px,.75em) system-ui;vertical-align:middle\">Updated</span>{{/if}}$2",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
     "id": "f24f7a68-67cf-4e21-bc87-65e2c224ebed",
     "scriptName": "🪦 Egregore · Render section start",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQSECTIONSTART(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQSECTIONSTART(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<details class=\"mq-section\"><summary>",
     "trimStrings": [],
     "placement": [
@@ -2589,7 +3176,7 @@
   {
     "id": "69f9596a-0157-411f-892f-3400439a1d15",
     "scriptName": "🪦 Egregore · Render section title",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQSECTIONTITLE(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQSECTIONTITLE(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "</summary><div class=\"mq-section-body\">",
     "trimStrings": [],
     "placement": [
@@ -2607,7 +3194,7 @@
   {
     "id": "dd3e0bc9-665c-4511-b9e9-db6f6731bb2d",
     "scriptName": "🪦 Egregore · Render section end",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQSECTIONEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQSECTIONEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "</div></details>",
     "trimStrings": [],
     "placement": [
@@ -2625,7 +3212,7 @@
   {
     "id": "d89969b2-b829-4358-8d6e-17c247ad695f",
     "scriptName": "🪦 Egregore · Render holder start",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQHOLDSTART(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQHOLDSTART(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div class=\"mq-holders\"><strong>Known by:</strong> ",
     "trimStrings": [],
     "placement": [
@@ -2643,7 +3230,7 @@
   {
     "id": "dfbce9ee-4890-446a-93d0-d3bc6ef3f1a8",
     "scriptName": "🪦 Egregore · Render holder end",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQHOLDEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQHOLDEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "</div>",
     "trimStrings": [],
     "placement": [
@@ -2661,7 +3248,7 @@
   {
     "id": "1001287d-6590-4bf0-98d1-d2089085a51e",
     "scriptName": "🪦 Egregore · Render MQGROUPSTART",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQGROUPSTART(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQGROUPSTART(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div class=\"mq-group\"><div class=\"mq-group-title\">",
     "trimStrings": [],
     "placement": [
@@ -2679,7 +3266,7 @@
   {
     "id": "00512823-ece7-4650-a338-095f7fa2e61e",
     "scriptName": "🪦 Egregore · Render MQGROUPTITLE",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQGROUPTITLE(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQGROUPTITLE(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "</div><div class=\"mq-group-body\">",
     "trimStrings": [],
     "placement": [
@@ -2697,7 +3284,7 @@
   {
     "id": "c75fb124-4c5f-4676-a5ff-595a2dd464ca",
     "scriptName": "🪦 Egregore · Render MQGROUPEND",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQGROUPEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQGROUPEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "</div></div>",
     "trimStrings": [],
     "placement": [
@@ -2715,7 +3302,7 @@
   {
     "id": "1ad7dcd2-3361-4230-9d9b-0717dd1c4e58",
     "scriptName": "🪦 Egregore · Render MQROWSTART",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQROWSTART(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQROWSTART(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div class=\"mq-row\"><strong>",
     "trimStrings": [],
     "placement": [
@@ -2733,7 +3320,7 @@
   {
     "id": "8a66182e-e484-4a7a-8deb-be906e2d3a07",
     "scriptName": "🪦 Egregore · Render MQROWLABEL",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQROWLABEL(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQROWLABEL(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": ":</strong> ",
     "trimStrings": [],
     "placement": [
@@ -2751,7 +3338,7 @@
   {
     "id": "cfd97a02-1257-47eb-9346-6fa1a0f50c05",
     "scriptName": "🪦 Egregore · Render MQROWEND",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQROWEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQROWEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "</div>",
     "trimStrings": [],
     "placement": [
@@ -2769,7 +3356,7 @@
   {
     "id": "f5a83889-b19c-4e13-bb70-c70747394d56",
     "scriptName": "🪦 Egregore · Render MQLISTSTART",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQLISTSTART(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQLISTSTART(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div class=\"mq-item\">",
     "trimStrings": [],
     "placement": [
@@ -2787,7 +3374,7 @@
   {
     "id": "16daf00a-a02f-4fcc-87c5-bf5eb0a30036",
     "scriptName": "🪦 Egregore · Render MQLISTEND",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQLISTEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQLISTEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "</div>",
     "trimStrings": [],
     "placement": [
@@ -2805,7 +3392,7 @@
   {
     "id": "687d4fc7-a390-4b67-b800-de03294976cb",
     "scriptName": "🪦 Egregore · Render selected options",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQSEL_OPEN_71_([\\s\\S]*?)MQOPT_CLOSE_71_(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQSEL_OPEN_71_([\\s\\S]*?)MQOPT_CLOSE_71_(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div class=\"mq-choice mq-selected\">✓ <strong>$1</strong></div>",
     "trimStrings": [],
     "placement": [
@@ -2823,7 +3410,7 @@
   {
     "id": "8bf66d0a-52d1-4435-a180-b601059fb401",
     "scriptName": "🪦 Egregore · Render other options",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQALT_OPEN_71_([\\s\\S]*?)MQOPT_CLOSE_71_(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQALT_OPEN_71_([\\s\\S]*?)MQOPT_CLOSE_71_(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div class=\"mq-choice\">○ $1</div>",
     "trimStrings": [],
     "placement": [
@@ -2841,7 +3428,7 @@
   {
     "id": "4d2db68e-3559-4879-9b57-32cc00f85f4b",
     "scriptName": "🪦 Egregore · Options header",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQOPTS_OPEN_71_(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQOPTS_OPEN_71_(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div class=\"mq-options\"><span style=\"font-size:.76em;letter-spacing:.09em;opacity:.75;text-transform:uppercase\">Possible directions</span>",
     "trimStrings": [],
     "placement": [
@@ -2859,7 +3446,7 @@
   {
     "id": "9583668f-2b4b-489e-b811-62b3d6941f13",
     "scriptName": "🪦 Egregore · Options footer",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQOPTS_CLOSE_71_(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQOPTS_CLOSE_71_(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "</div>",
     "trimStrings": [],
     "placement": [
@@ -2877,7 +3464,7 @@
   {
     "id": "14ee3166-1d5f-4aba-a5e1-177797b69f07",
     "scriptName": "🪦 Egregore · Readable arc names",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(?<=MQARC_OPEN_83_(?:(?!MQARC_TYPE_83_)[\\w -])*|MQPSTART(?:(?!MQPLABEL)[\\w -])*)_(?=(?:(?!MQARC_TYPE_83_|MQPLABEL)[\\w -])*(?:MQARC_TYPE_83_|MQPLABEL))(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=_)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(?<=MQARC_OPEN_83_(?:(?!MQARC_TYPE_83_)[\\w -])*|MQPSTART(?:(?!MQPLABEL)[\\w -])*)_(?=(?:(?!MQARC_TYPE_83_|MQPLABEL)[\\w -])*(?:MQARC_TYPE_83_|MQPLABEL))(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": " ",
     "trimStrings": [],
     "placement": [
@@ -2895,7 +3482,7 @@
   {
     "id": "5b19e568-1a3f-46e5-9fff-71259d1b11f4",
     "scriptName": "🪦 Egregore · Render progress",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQPSTART(.*?)MQPLABEL(\\d+)MQPVALUE(\\d+)MQPEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQPSTART(.*?)MQPLABEL(\\d+)MQPVALUE(\\d+)MQPEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div class=\"mq-weight\"><div class=\"mq-weight-label\"><strong style=\"text-transform:capitalize\">$1</strong> <span class=\"mq-score\">$2/$3 turns</span></div><span class=\"mq-track\" aria-hidden=\"true\"><span class=\"mq-fill\" style=\"width:calc(100% * $2 / max(1, $3))\"></span></span></div>",
     "trimStrings": [],
     "placement": [
@@ -2913,7 +3500,7 @@
   {
     "id": "ece34c01-8221-499a-a1dd-52e6f35de9d3",
     "scriptName": "🪦 Egregore · Render Current Activity occupation",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQMSTARToccupationMQMLABEL(.*?)MQMVAL(\\d+)MQMEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQMSTARToccupationMQMLABEL(.*?)MQMVAL(\\d+)MQMEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div class=\"mq-weight\" style=\"margin:.25em 0\"><div style=\"display:flex;flex-wrap:wrap;align-items:baseline;gap:.3em .65em\"><strong style=\"color:#a18bd4;min-width:5em\">Activity</strong><span style=\"flex:1;min-width:0\">$1</span><b style=\"margin-left:auto;font-variant-numeric:tabular-nums\">$2/10</b></div><div style=\"height:5px;background:#ffffff20;border-radius:8px;overflow:hidden\"><div style=\"height:5px;width:calc($2 * 10%);background:#a18bd4;border-radius:8px\"></div></div></div>",
     "trimStrings": [],
     "placement": [
@@ -2931,7 +3518,7 @@
   {
     "id": "ddf79d02-e003-422d-90cc-a67d959009ae",
     "scriptName": "🪦 Egregore · Render Personal Concern preoccupation",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQMSTARTpreoccupationMQMLABEL(.*?)MQMVAL(\\d+)MQMEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQMSTARTpreoccupationMQMLABEL(.*?)MQMVAL(\\d+)MQMEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div class=\"mq-weight\" style=\"margin:.25em 0\"><div style=\"display:flex;flex-wrap:wrap;align-items:baseline;gap:.3em .65em\"><strong style=\"color:#72a9c4;min-width:5em\">Concern</strong><span style=\"flex:1;min-width:0\">$1</span><b style=\"margin-left:auto;font-variant-numeric:tabular-nums\">$2/10</b></div><div style=\"height:5px;background:#ffffff20;border-radius:8px;overflow:hidden\"><div style=\"height:5px;width:calc($2 * 10%);background:#72a9c4;border-radius:8px\"></div></div></div>",
     "trimStrings": [],
     "placement": [
@@ -2949,7 +3536,7 @@
   {
     "id": "12748e8f-e5e7-4c19-a71b-f522a1396fe1",
     "scriptName": "🪦 Egregore · Render Competing Stimulus interruption",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQMSTARTinterruptionMQMLABEL(.*?)MQMVAL(\\d+)MQMEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQMSTARTinterruptionMQMLABEL(.*?)MQMVAL(\\d+)MQMEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div class=\"mq-weight\" style=\"margin:.25em 0\"><div style=\"display:flex;flex-wrap:wrap;align-items:baseline;gap:.3em .65em\"><strong style=\"color:#d2a16c;min-width:5em\">Stimulus</strong><span style=\"flex:1;min-width:0\">$1</span><b style=\"margin-left:auto;font-variant-numeric:tabular-nums\">$2/10</b></div><div style=\"height:5px;background:#ffffff20;border-radius:8px;overflow:hidden\"><div style=\"height:5px;width:calc($2 * 10%);background:#d2a16c;border-radius:8px\"></div></div></div>",
     "trimStrings": [],
     "placement": [
@@ -2967,7 +3554,7 @@
   {
     "id": "97315a75-1c89-4110-b28e-99a0fdfee7e6",
     "scriptName": "🪦 Egregore · Render Current Focus focus",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQMSTARTfocusMQMLABEL(.*?)MQMVAL(\\d+)MQMEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQMSTARTfocusMQMLABEL(.*?)MQMVAL(\\d+)MQMEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div class=\"mq-weight\" style=\"margin:.25em 0\"><div style=\"display:flex;flex-wrap:wrap;align-items:baseline;gap:.3em .65em\"><strong style=\"color:#a18bd4;min-width:5em\">Focus</strong><span style=\"flex:1;min-width:0\">$1</span><b style=\"margin-left:auto;font-variant-numeric:tabular-nums\">$2/10</b></div><div style=\"height:5px;background:#ffffff20;border-radius:8px;overflow:hidden\"><div style=\"height:5px;width:calc($2 * 10%);background:#a18bd4;border-radius:8px\"></div></div></div>",
     "trimStrings": [],
     "placement": [
@@ -2985,7 +3572,7 @@
   {
     "id": "8631f0cc-2de7-4da9-90fa-33df03fc6a18",
     "scriptName": "🪦 Egregore · Render Competing Stimulus stimulus",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQMSTARTstimulusMQMLABEL(.*?)MQMVAL(\\d+)MQMEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQMSTARTstimulusMQMLABEL(.*?)MQMVAL(\\d+)MQMEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div class=\"mq-weight\" style=\"margin:.25em 0\"><div style=\"display:flex;flex-wrap:wrap;align-items:baseline;gap:.3em .65em\"><strong style=\"color:#d2a16c;min-width:5em\">Stimulus</strong><span style=\"flex:1;min-width:0\">$1</span><b style=\"margin-left:auto;font-variant-numeric:tabular-nums\">$2/10</b></div><div style=\"height:5px;background:#ffffff20;border-radius:8px;overflow:hidden\"><div style=\"height:5px;width:calc($2 * 10%);background:#d2a16c;border-radius:8px\"></div></div></div>",
     "trimStrings": [],
     "placement": [
@@ -3003,7 +3590,7 @@
   {
     "id": "5502e979-770a-4f93-990e-2e3a38c6e401",
     "scriptName": "🪦 Egregore · Render Comprehension",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQCSTARTcomprehensionMQCONE(\\d+)MQCTWO(\\d+)MQCWHY_74_([\\s\\S]*?)MQCWHYB_74_([\\s\\S]*?)MQCEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQCSTARTcomprehensionMQCONE(\\d+)MQCTWO(\\d+)MQCWHY_74_([\\s\\S]*?)MQCWHYB_74_([\\s\\S]*?)MQCEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div class=\"mq-weight\"><strong>Comprehension</strong><div style=\"display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65em;margin:.3em 0 .55em\"><div style=\"min-width:0\"><div style=\"display:flex;justify-content:space-between;gap:.4em;font-size:.86em\"><span>Understanding</span><strong>$1/10</strong></div><div style=\"height:6px;background:rgba(150,150,150,.25);border-radius:8px;overflow:hidden;margin-top:4px\"><div style=\"height:6px;width:calc($1 * 10%);background:#a18bd4;border-radius:8px\"></div></div><div style=\"font-size:.8em;opacity:.8;overflow-wrap:anywhere\">$3</div></div><div style=\"min-width:0\"><div style=\"display:flex;justify-content:space-between;gap:.4em;font-size:.86em\"><span>Difficulty</span><strong>$2/10</strong></div><div style=\"height:6px;background:rgba(150,150,150,.25);border-radius:8px;overflow:hidden;margin-top:4px\"><div style=\"height:6px;width:calc($2 * 10%);background:#d2a16c;border-radius:8px\"></div></div><div style=\"font-size:.8em;opacity:.8;overflow-wrap:anywhere\">$4</div></div></div></div>",
     "trimStrings": [],
     "placement": [
@@ -3021,7 +3608,7 @@
   {
     "id": "15b29377-78fe-47d1-bd82-e29d14278682",
     "scriptName": "🪦 Egregore · Render Accuracy",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQCSTARTaccuracyMQCONE(\\d+)MQCTWO(\\d+)MQCWHY_74_([\\s\\S]*?)MQCWHYB_74_([\\s\\S]*?)MQCEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQCSTARTaccuracyMQCONE(\\d+)MQCTWO(\\d+)MQCWHY_74_([\\s\\S]*?)MQCWHYB_74_([\\s\\S]*?)MQCEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div class=\"mq-weight\"><strong>Accuracy</strong><div style=\"display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65em;margin:.3em 0 .55em\"><div style=\"min-width:0\"><div style=\"display:flex;justify-content:space-between;gap:.4em;font-size:.86em\"><span>Evidence</span><strong>$1/10</strong></div><div style=\"height:6px;background:rgba(150,150,150,.25);border-radius:8px;overflow:hidden;margin-top:4px\"><div style=\"height:6px;width:calc($1 * 10%);background:#a18bd4;border-radius:8px\"></div></div><div style=\"font-size:.8em;opacity:.8;overflow-wrap:anywhere\">$3</div></div><div style=\"min-width:0\"><div style=\"display:flex;justify-content:space-between;gap:.4em;font-size:.86em\"><span>Bias / Assumptions</span><strong>$2/10</strong></div><div style=\"height:6px;background:rgba(150,150,150,.25);border-radius:8px;overflow:hidden;margin-top:4px\"><div style=\"height:6px;width:calc($2 * 10%);background:#d2a16c;border-radius:8px\"></div></div><div style=\"font-size:.8em;opacity:.8;overflow-wrap:anywhere\">$4</div></div></div></div>",
     "trimStrings": [],
     "placement": [
@@ -3039,7 +3626,7 @@
   {
     "id": "b3aa8b39-25b6-4b22-994d-c00e94d90a3b",
     "scriptName": "🪦 Egregore · Render Relevance",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQCSTARTrelevanceMQCONE(\\d+)MQCTWO(\\d+)MQCWHY_74_([\\s\\S]*?)MQCWHYB_74_([\\s\\S]*?)MQCEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQCSTARTrelevanceMQCONE(\\d+)MQCTWO(\\d+)MQCWHY_74_([\\s\\S]*?)MQCWHYB_74_([\\s\\S]*?)MQCEND(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div class=\"mq-weight\"><strong>Relevance</strong><div style=\"display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65em;margin:.3em 0 .55em\"><div style=\"min-width:0\"><div style=\"display:flex;justify-content:space-between;gap:.4em;font-size:.86em\"><span>Contribution Value</span><strong>$1/10</strong></div><div style=\"height:6px;background:rgba(150,150,150,.25);border-radius:8px;overflow:hidden;margin-top:4px\"><div style=\"height:6px;width:calc($1 * 10%);background:#a18bd4;border-radius:8px\"></div></div><div style=\"font-size:.8em;opacity:.8;overflow-wrap:anywhere\">$3</div></div><div style=\"min-width:0\"><div style=\"display:flex;justify-content:space-between;gap:.4em;font-size:.86em\"><span>Conversational Threshold</span><strong>$2/10</strong></div><div style=\"height:6px;background:rgba(150,150,150,.25);border-radius:8px;overflow:hidden;margin-top:4px\"><div style=\"height:6px;width:calc($2 * 10%);background:#d2a16c;border-radius:8px\"></div></div><div style=\"font-size:.8em;opacity:.8;overflow-wrap:anywhere\">$4</div></div></div></div>",
     "trimStrings": [],
     "placement": [
@@ -3057,7 +3644,7 @@
   {
     "id": "79dd3ef1-efff-4ab4-ad76-486680ac9b3f",
     "scriptName": "🪦 Egregore · Render D weights",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQPAIRD_OPEN_71_([\\s\\S]*?)MQPAIR_SUB_71_([\\s\\S]*?)MQPAIR_A_71_(\\d+)MQPAIR_B_71_(\\d+)MQPAIR_M_92_([\\s\\S]*?)MQPAIR_CLOSE_71_(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQPAIRD_OPEN_71_([\\s\\S]*?)MQPAIR_SUB_71_([\\s\\S]*?)MQPAIR_A_71_(\\d+)MQPAIR_B_71_(\\d+)MQPAIR_M_92_([\\s\\S]*?)MQPAIR_CLOSE_71_(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div class=\"mq-group\" style=\"border-bottom:1px solid rgba(150,150,150,.22);padding:.5em 0\"><strong>$1</strong><div style=\"opacity:.85;margin:.15em 0\">$2</div><div style=\"display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65em;margin:.3em 0 .55em\"><div style=\"min-width:0\"><div style=\"display:flex;justify-content:space-between;gap:.4em;font-size:.86em\"><span>Incentive to Reveal</span><strong>$3/10</strong></div><div style=\"height:6px;background:rgba(150,150,150,.25);border-radius:8px;overflow:hidden;margin-top:4px\"><div style=\"height:6px;width:calc($3 * 10%);background:#a18bd4;border-radius:8px\"></div></div></div><div style=\"min-width:0\"><div style=\"display:flex;justify-content:space-between;gap:.4em;font-size:.86em\"><span>Value of Secrecy</span><strong>$4/10</strong></div><div style=\"height:6px;background:rgba(150,150,150,.25);border-radius:8px;overflow:hidden;margin-top:4px\"><div style=\"height:6px;width:calc($4 * 10%);background:#d2a16c;border-radius:8px\"></div></div></div></div></div><div class=\"mq-row\" style=\"opacity:.85\">$5</div>",
     "trimStrings": [],
     "placement": [
@@ -3075,7 +3662,7 @@
   {
     "id": "dbe1a0a7-198a-4b1c-b154-bb70376d8ac0",
     "scriptName": "🪦 Egregore · Render C weights",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQPAIRC_OPEN_71_([\\s\\S]*?)MQPAIR_SUB_71_([\\s\\S]*?)MQPAIR_A_71_(\\d+)MQPAIR_B_71_(\\d+)MQPAIR_M_92_([\\s\\S]*?)MQPAIR_CLOSE_71_(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQPAIRC_OPEN_71_([\\s\\S]*?)MQPAIR_SUB_71_([\\s\\S]*?)MQPAIR_A_71_(\\d+)MQPAIR_B_71_(\\d+)MQPAIR_M_92_([\\s\\S]*?)MQPAIR_CLOSE_71_(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div class=\"mq-group\" style=\"border-bottom:1px solid rgba(150,150,150,.22);padding:.5em 0\"><strong>$1</strong><div style=\"opacity:.85;margin:.15em 0\">$2</div><div style=\"display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65em;margin:.3em 0 .55em\"><div style=\"min-width:0\"><div style=\"display:flex;justify-content:space-between;gap:.4em;font-size:.86em\"><span>Incentive to Cooperate</span><strong>$3/10</strong></div><div style=\"height:6px;background:rgba(150,150,150,.25);border-radius:8px;overflow:hidden;margin-top:4px\"><div style=\"height:6px;width:calc($3 * 10%);background:#a18bd4;border-radius:8px\"></div></div></div><div style=\"min-width:0\"><div style=\"display:flex;justify-content:space-between;gap:.4em;font-size:.86em\"><span>Cost of Cooperation</span><strong>$4/10</strong></div><div style=\"height:6px;background:rgba(150,150,150,.25);border-radius:8px;overflow:hidden;margin-top:4px\"><div style=\"height:6px;width:calc($4 * 10%);background:#d2a16c;border-radius:8px\"></div></div></div></div></div><div class=\"mq-row\" style=\"opacity:.85\">$5</div>",
     "trimStrings": [],
     "placement": [
@@ -3093,7 +3680,7 @@
   {
     "id": "aedba439-ea85-42ec-b8d7-3c6bcf34f15d",
     "scriptName": "🪦 Egregore · Emphasize ＋ Positive prompt",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-group-title\">＋ Positive Prompt</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-group-title\">＋ Positive Prompt</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div class=\"mq-group-title mq-positive\">＋ Positive Prompt</div>",
     "trimStrings": [],
     "placement": [
@@ -3111,7 +3698,7 @@
   {
     "id": "18a8732f-1228-40f3-a8e5-2adf75fb8ed4",
     "scriptName": "🪦 Egregore · Emphasize − Negative prompt",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-group-title\">− Negative Prompt</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-group-title\">− Negative Prompt</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div class=\"mq-group-title mq-negative\">− Negative Prompt</div>",
     "trimStrings": [],
     "placement": [
@@ -3129,7 +3716,7 @@
   {
     "id": "c6b7948c-f4f1-449f-8723-6897e41c5e13",
     "scriptName": "🪦 Egregore · Participation 💬 Engaging",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>Response:</strong>\\s*engage</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>Response:</strong>\\s*engage</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div style=\"margin:.4em 0\"><span style=\"display:inline-block;border:1px solid #a8e0b0;background:rgba(74,139,91,.2);color:#a8e0b0;border-radius:20px;padding:.18em .65em;font-weight:650;font-size:.86em\">💬 Engaging</span></div>",
     "trimStrings": [],
     "placement": [
@@ -3147,7 +3734,7 @@
   {
     "id": "8fc42cb0-bfa2-4289-a254-b718d9a47926",
     "scriptName": "🪦 Egregore · Participation 👁 Noticing",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>Response:</strong>\\s*notice</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>Response:</strong>\\s*notice</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div style=\"margin:.4em 0\"><span style=\"display:inline-block;border:1px solid #f2ce91;background:rgba(178,134,55,.2);color:#f2ce91;border-radius:20px;padding:.18em .65em;font-weight:650;font-size:.86em\">👁 Noticing</span></div>",
     "trimStrings": [],
     "placement": [
@@ -3165,7 +3752,7 @@
   {
     "id": "e8134541-8367-45c6-b0a3-1d1eeee2cc57",
     "scriptName": "🪦 Egregore · Participation ○ Not Engaging",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>Response:</strong>\\s*ignore</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>Response:</strong>\\s*ignore</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div style=\"margin:.4em 0\"><span style=\"display:inline-block;border:1px solid #c5c7d1;background:rgba(140,140,160,.16);color:#c5c7d1;border-radius:20px;padding:.18em .65em;font-weight:650;font-size:.86em\">○ Not Engaging</span></div>",
     "trimStrings": [],
     "placement": [
@@ -3183,7 +3770,7 @@
   {
     "id": "2bd9f893-2861-481c-827e-5f40423dc235",
     "scriptName": "🪦 Egregore · No competing stimulus",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>interruption:</strong>\\s*null</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>interruption:</strong>\\s*null</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div class=\"mq-row\"><strong>Competing Stimulus:</strong> None</div>",
     "trimStrings": [],
     "placement": [
@@ -3201,7 +3788,7 @@
   {
     "id": "fbe826e1-156f-4da6-97d9-35bd09bffa7b",
     "scriptName": "🪦 Egregore · Render hypothesis",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQH_OPEN_92_([\\s\\S]*?)MQH_E_92_(\\d+)MQH_P_92_(-?\\d+)MQH_EWHY_74_([\\s\\S]*?)MQH_PWHY_74_([\\s\\S]*?)MQH_CLOSE_92_(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQH_OPEN_92_([\\s\\S]*?)MQH_E_92_(\\d+)MQH_P_92_(-?\\d+)MQH_EWHY_74_([\\s\\S]*?)MQH_PWHY_74_([\\s\\S]*?)MQH_CLOSE_92_(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div style=\"padding:.4em 0;border-bottom:1px solid rgba(150,150,150,.22)\"><strong>$1</strong><div style=\"display:flex;flex-wrap:wrap;gap:.6em;font-size:.9em\"><span style=\"color:#b9a6ec\">Evidence: $2/10 · $4</span><span style=\"color:#edbd8d\">Personal Plausibility: $3 · $5</span></div><div style=\"height:5px;background:rgba(150,150,150,.25);border-radius:8px\"><div style=\"height:5px;width:calc($2 * 10%);background:#a18bd4;border-radius:8px\"></div></div></div>",
     "trimStrings": [],
     "placement": [
@@ -3219,7 +3806,7 @@
   {
     "id": "ad6b4d16-4ea1-4a67-882c-707e93b850b6",
     "scriptName": "🪦 Egregore · Participation snub",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>Response:</strong>\\s*snub</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>Response:</strong>\\s*snub</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div style=\"margin:.4em 0\"><span style=\"display:inline-block;border:1px solid #f0b5cd;background:rgba(175,70,115,.20);color:#f0b5cd;border-radius:20px;padding:.18em .65em;font-weight:650;font-size:.86em\">🙄 Snubbing</span></div>",
     "trimStrings": [],
     "placement": [
@@ -3237,7 +3824,7 @@
   {
     "id": "31123ebb-7fbd-4836-a7d8-ec4ac5050f5f",
     "scriptName": "🪦 Egregore · Participation incapacitated",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>Response:</strong>\\s*incapacitated</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>Response:</strong>\\s*incapacitated</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div style=\"margin:.4em 0\"><span style=\"display:inline-block;border:1px solid #b9c4ef;background:rgba(90,105,175,.20);color:#b9c4ef;border-radius:20px;padding:.18em .65em;font-weight:650;font-size:.86em\">💤 Incapacitated</span></div>",
     "trimStrings": [],
     "placement": [
@@ -3255,7 +3842,7 @@
   {
     "id": "842f1669-4956-4c40-8e26-78db4509698f",
     "scriptName": "🪦 Egregore · Participation inhibited",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>Response:</strong>\\s*inhibited</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>Response:</strong>\\s*inhibited</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div style=\"margin:.4em 0\"><span style=\"display:inline-block;border:1px solid #efc991;background:rgba(178,134,55,.20);color:#efc991;border-radius:20px;padding:.18em .65em;font-weight:650;font-size:.86em\">🔒 Inhibited</span></div>",
     "trimStrings": [],
     "placement": [
@@ -3273,7 +3860,7 @@
   {
     "id": "4d15b6c8-1cc6-477f-9493-05df73278998",
     "scriptName": "🪦 Egregore · Participation routine",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>Response:</strong>\\s*routine</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>Response:</strong>\\s*routine</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div style=\"margin:.4em 0\"><span style=\"display:inline-block;border:1px solid #a9d6dd;background:rgba(70,130,145,.20);color:#a9d6dd;border-radius:20px;padding:.18em .65em;font-weight:650;font-size:.86em\">⚙ Routine</span></div>",
     "trimStrings": [],
     "placement": [
@@ -3309,7 +3896,7 @@
   {
     "id": "f0131c80-acf6-44ab-bdc4-726506beed86",
     "scriptName": "🪦 Egregore · Omit empty motive",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\" style=\"opacity:\\.85\"></div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\" style=\"opacity:\\.85\"></div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "",
     "trimStrings": [],
     "placement": [
@@ -3327,7 +3914,7 @@
   {
     "id": "a782a6c2-9108-58e8-b66a-3e2583bd09f1",
     "scriptName": "🪦 Egregore · Render conditional arc",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQARC_OPEN_83_((?:(?!MQARC_(?:OPEN|TYPE|STATE|DEP|CLOSE)_83_)[\\s\\S])*?)MQARC_TYPE_83_conditionalMQARC_STATE_83_((?:(?!MQARC_(?:OPEN|TYPE|STATE|DEP|CLOSE)_83_)[\\s\\S])*?)MQARC_DEP_83_((?:(?!MQARC_(?:OPEN|TYPE|STATE|DEP|CLOSE)_83_)[\\s\\S])*?)MQARC_CLOSE_83_(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQARC_OPEN_83_((?:(?!MQARC_(?:OPEN|TYPE|STATE|DEP|CLOSE)_83_)[\\s\\S])*?)MQARC_TYPE_83_conditionalMQARC_STATE_83_((?:(?!MQARC_(?:OPEN|TYPE|STATE|DEP|CLOSE)_83_)[\\s\\S])*?)MQARC_DEP_83_((?:(?!MQARC_(?:OPEN|TYPE|STATE|DEP|CLOSE)_83_)[\\s\\S])*?)MQARC_CLOSE_83_(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div style=\"padding:.55em 0;border-bottom:1px solid #ffffff20\"><div style=\"display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4em\"><strong style=\"text-transform:capitalize\">$1</strong><span style=\"color:#c4a7e7;font-size:.85em\">◇ Conditional</span></div><div style=\"font-size:1.05em;margin:.2em 0\">$2</div><div style=\"opacity:.78;font-size:.9em\">Depends on: $3</div></div>",
     "trimStrings": [],
     "placement": [
@@ -3345,7 +3932,7 @@
   {
     "id": "72b59625-e532-571c-991e-18e77a9373cc",
     "scriptName": "🪦 Egregore · Render deadline arc",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQARC_OPEN_83_((?:(?!MQARC_(?:OPEN|TYPE|STATE|DEP|CLOSE)_83_)[\\s\\S])*?)MQARC_TYPE_83_deadlineMQARC_STATE_83_((?:(?!MQARC_(?:OPEN|TYPE|STATE|DEP|CLOSE)_83_)[\\s\\S])*?)MQARC_DEP_83_((?:(?!MQARC_(?:OPEN|TYPE|STATE|DEP|CLOSE)_83_)[\\s\\S])*?)MQARC_CLOSE_83_(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQARC_OPEN_83_((?:(?!MQARC_(?:OPEN|TYPE|STATE|DEP|CLOSE)_83_)[\\s\\S])*?)MQARC_TYPE_83_deadlineMQARC_STATE_83_((?:(?!MQARC_(?:OPEN|TYPE|STATE|DEP|CLOSE)_83_)[\\s\\S])*?)MQARC_DEP_83_((?:(?!MQARC_(?:OPEN|TYPE|STATE|DEP|CLOSE)_83_)[\\s\\S])*?)MQARC_CLOSE_83_(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div style=\"padding:.55em 0;border-bottom:1px solid #ffffff20\"><div style=\"display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4em\"><strong style=\"text-transform:capitalize\">$1</strong><span style=\"color:#e8bd87;font-size:.85em\">◷ Deadline</span></div><div style=\"font-size:1.05em;margin:.2em 0\">$2</div><div style=\"opacity:.78;font-size:.9em\">Obstacle: $3</div></div>",
     "trimStrings": [],
     "placement": [
@@ -3363,7 +3950,7 @@
   {
     "id": "96a02972-e599-437e-ada2-56bff84488bd",
     "scriptName": "🪦 Egregore · Render closed arc",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQARC_OPEN_83_((?:(?!MQARC_(?:OPEN|TYPE|STATE|DEP|CLOSE)_83_)[\\s\\S])*?)MQARC_TYPE_83_closedMQARC_STATE_83_((?:(?!MQARC_(?:OPEN|TYPE|STATE|DEP|CLOSE)_83_)[\\s\\S])*?)MQARC_DEP_83_((?:(?!MQARC_(?:OPEN|TYPE|STATE|DEP|CLOSE)_83_)[\\s\\S])*?)MQARC_CLOSE_83_(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=M)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)MQARC_OPEN_83_((?:(?!MQARC_(?:OPEN|TYPE|STATE|DEP|CLOSE)_83_)[\\s\\S])*?)MQARC_TYPE_83_closedMQARC_STATE_83_((?:(?!MQARC_(?:OPEN|TYPE|STATE|DEP|CLOSE)_83_)[\\s\\S])*?)MQARC_DEP_83_((?:(?!MQARC_(?:OPEN|TYPE|STATE|DEP|CLOSE)_83_)[\\s\\S])*?)MQARC_CLOSE_83_(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div style=\"padding:.5em 0;border-bottom:1px solid #ffffff20\"><div style=\"display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4em\"><strong style=\"text-transform:capitalize\">$1</strong><span style=\"color:#a9c0af;font-size:.85em;text-transform:capitalize\">◇ $2</span></div><div style=\"opacity:.8;font-size:.9em\">$3</div></div>",
     "trimStrings": [],
     "placement": [
@@ -3381,7 +3968,7 @@
   {
     "id": "0c28ea66-f22d-5a69-a881-1e8ec9fcce12",
     "scriptName": "🪦 Egregore · Move participation into character heading",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(<div class=\"mq-group\"><div class=\"mq-group-title\">)([^<]+)(</div><div class=\"mq-group-body\">)((?:(?!<div class=\"mq-group\"|</details>)[\\s\\S])*?)(<div style=\"margin:\\.4em 0\">(<span style=\"display:inline-block;border:1px solid[^>]*>[^<]*</span>)</div>)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(<div class=\"mq-group\"><div class=\"mq-group-title\">)([^<]+)(</div><div class=\"mq-group-body\">)((?:(?!<div class=\"mq-group\"|</details>)[\\s\\S])*?)(<div style=\"margin:\\.4em 0\">(<span style=\"display:inline-block;border:1px solid[^>]*>[^<]*</span>)</div>)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "$1<span style=\"display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4em\">$2 $6</span>$3$4",
     "trimStrings": [],
     "placement": [
@@ -3399,7 +3986,7 @@
   {
     "id": "f32ef41c-416e-5dbb-bc8f-1c5f644cd918",
     "scriptName": "🪦 Egregore · Tag chips ＋ Positive Prompt",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(?<=<div class=\"mq-group-title(?: mq-(?:positive|negative))?\">＋\\ Positive\\ Prompt</div><div class=\"mq-group-body\">(?:<div class=\"mq-item\">[^<]*</div>|\\s|<span style=\"[^\"<>]*\">[^<]*</span>)*)<div class=\"mq-item\">([^<]*)</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(?<=<div class=\"mq-group-title(?: mq-(?:positive|negative))?\">＋\\ Positive\\ Prompt</div><div class=\"mq-group-body\">(?:<div class=\"mq-item\">[^<]*</div>|\\s|<span style=\"[^\"<>]*\">[^<]*</span>)*)<div class=\"mq-item\">([^<]*)</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<span style=\"display:inline-block;max-width:100%;overflow-wrap:anywhere;margin:.15em .3em .15em 0;padding:.2em .55em;border:1px solid #a5d5b166;border-radius:5px;color:#a5d5b1;background:#a5d5b110\">$1</span>",
     "trimStrings": [],
     "placement": [
@@ -3417,7 +4004,7 @@
   {
     "id": "746278ba-7182-5e76-8d44-747d496bd3b8",
     "scriptName": "🪦 Egregore · Tag chips − Negative Prompt",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(?<=<div class=\"mq-group-title(?: mq-(?:positive|negative))?\">−\\ Negative\\ Prompt</div><div class=\"mq-group-body\">(?:<div class=\"mq-item\">[^<]*</div>|\\s|<span style=\"[^\"<>]*\">[^<]*</span>)*)<div class=\"mq-item\">([^<]*)</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(?<=<div class=\"mq-group-title(?: mq-(?:positive|negative))?\">−\\ Negative\\ Prompt</div><div class=\"mq-group-body\">(?:<div class=\"mq-item\">[^<]*</div>|\\s|<span style=\"[^\"<>]*\">[^<]*</span>)*)<div class=\"mq-item\">([^<]*)</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<span style=\"display:inline-block;max-width:100%;overflow-wrap:anywhere;margin:.15em .3em .15em 0;padding:.2em .55em;border:1px solid #efaaa466;border-radius:5px;color:#efaaa4;background:#efaaa410\">$1</span>",
     "trimStrings": [],
     "placement": [
@@ -3435,7 +4022,7 @@
   {
     "id": "ca269395-5214-5a3e-a3ec-545ae1501f3d",
     "scriptName": "🪦 Egregore · Tag chips Normal for This Setting",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(?<=<div class=\"mq-group-title(?: mq-(?:positive|negative))?\">Normal\\ for\\ This\\ Setting</div><div class=\"mq-group-body\">(?:<div class=\"mq-item\">[^<]*</div>|\\s|<span style=\"[^\"<>]*\">[^<]*</span>)*)<div class=\"mq-item\">([^<]*)</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(?<=<div class=\"mq-group-title(?: mq-(?:positive|negative))?\">Normal\\ for\\ This\\ Setting</div><div class=\"mq-group-body\">(?:<div class=\"mq-item\">[^<]*</div>|\\s|<span style=\"[^\"<>]*\">[^<]*</span>)*)<div class=\"mq-item\">([^<]*)</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<span style=\"display:inline-block;max-width:100%;overflow-wrap:anywhere;margin:.15em .3em .15em 0;padding:.2em .55em;border:1px solid #b8cad666;border-radius:5px;color:#b8cad6;background:#b8cad610\">$1</span>",
     "trimStrings": [],
     "placement": [
@@ -3453,7 +4040,7 @@
   {
     "id": "e129c2ef-2e72-5b91-bc48-3f32684134c7",
     "scriptName": "🪦 Egregore · Tag chips Abnormal for This Setting",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(?<=<div class=\"mq-group-title(?: mq-(?:positive|negative))?\">Abnormal\\ for\\ This\\ Setting</div><div class=\"mq-group-body\">(?:<div class=\"mq-item\">[^<]*</div>|\\s|<span style=\"[^\"<>]*\">[^<]*</span>)*)<div class=\"mq-item\">([^<]*)</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(?<=<div class=\"mq-group-title(?: mq-(?:positive|negative))?\">Abnormal\\ for\\ This\\ Setting</div><div class=\"mq-group-body\">(?:<div class=\"mq-item\">[^<]*</div>|\\s|<span style=\"[^\"<>]*\">[^<]*</span>)*)<div class=\"mq-item\">([^<]*)</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<span style=\"display:inline-block;max-width:100%;overflow-wrap:anywhere;margin:.15em .3em .15em 0;padding:.2em .55em;border:1px solid #e5c48d66;border-radius:5px;color:#e5c48d;background:#e5c48d10\">$1</span>",
     "trimStrings": [],
     "placement": [
@@ -3471,7 +4058,7 @@
   {
     "id": "7d37c7c8-9702-52f6-b667-b8f2ba7c6a08",
     "scriptName": "🪦 Egregore · Tag chips Relevant Genres",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(?<=<div class=\"mq-group-title(?: mq-(?:positive|negative))?\">Relevant\\ Genres</div><div class=\"mq-group-body\">(?:<div class=\"mq-item\">[^<]*</div>|\\s|<span style=\"[^\"<>]*\">[^<]*</span>)*)<div class=\"mq-item\">([^<]*)</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(?<=<div class=\"mq-group-title(?: mq-(?:positive|negative))?\">Relevant\\ Genres</div><div class=\"mq-group-body\">(?:<div class=\"mq-item\">[^<]*</div>|\\s|<span style=\"[^\"<>]*\">[^<]*</span>)*)<div class=\"mq-item\">([^<]*)</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<span style=\"display:inline-block;max-width:100%;overflow-wrap:anywhere;margin:.15em .3em .15em 0;padding:.2em .55em;border:1px solid #c9b5e866;border-radius:5px;color:#c9b5e8;background:#c9b5e810\">$1</span>",
     "trimStrings": [],
     "placement": [
@@ -3489,7 +4076,7 @@
   {
     "id": "3764a72a-1bb3-5b58-b1d3-2f0796ae9716",
     "scriptName": "🪦 Egregore · Subtext Reader Intent",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>(?:Examiner )?Intent:</strong>\\s*([^<]*)</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>(?:Examiner )?Intent:</strong>\\s*([^<]*)</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div style=\"margin:.55em 0\"><div style=\"font-size:.76em;letter-spacing:.12em;text-transform:uppercase;color:#bda8cd;margin-bottom:.22em\">Deeper Creative Desires</div><div style=\"font:italic 1.3em/1.4 Georgia,serif;color:#e6d3f6\">$1</div></div>",
     "trimStrings": [],
     "placement": [
@@ -3507,7 +4094,7 @@
   {
     "id": "be7c3c91-59d1-56ed-8d5c-8d319fa08b2c",
     "scriptName": "🪦 Egregore · Subtext Reader Hook",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>Hook:</strong>\\s*([^<]*)</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>Hook:</strong>\\s*([^<]*)</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div style=\"margin:.55em 0\"><div style=\"font-size:.76em;letter-spacing:.12em;text-transform:uppercase;color:#bda8cd;margin-bottom:.22em\">Examiner’s Focus</div><div style=\"font-size:.95em;opacity:.88\">$1</div></div>",
     "trimStrings": [],
     "placement": [
@@ -3525,7 +4112,7 @@
   {
     "id": "4094ceb1-0631-58ef-a9c5-5fc76a01ae6d",
     "scriptName": "🪦 Egregore · Subtext Reader Transformation",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>Transformation:</strong>\\s*([^<]*)</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>Transformation:</strong>\\s*([^<]*)</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div style=\"margin:.55em 0\"><div style=\"font-size:.76em;letter-spacing:.12em;text-transform:uppercase;color:#bda8cd;margin-bottom:.22em\">Creative Contribution</div><div style=\"font-size:1.06em;color:#e3d2b3\">$1</div></div>",
     "trimStrings": [],
     "placement": [
@@ -3543,7 +4130,7 @@
   {
     "id": "7ae705d0-981a-5f94-a2b7-7bf08656a8bb",
     "scriptName": "🪦 Egregore · Dialogue collision social axes",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>Collision:</strong>\\s*Speech identity:\\s*([^/<]+)\\s*\\/\\s*Circumstance:\\s*([^/<]+)\\s*\\/\\s*Social standing:\\s*([^<]+)</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/gi",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>Collision:</strong>\\s*Speech identity:\\s*([^/<]+)\\s*\\/\\s*Circumstance:\\s*([^/<]+)\\s*\\/\\s*Social standing:\\s*([^<]+)</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/gi",
     "replaceString": "<div style=\"display:flex;flex-wrap:wrap;gap:.35em;justify-content:center;margin:.35em 0\"><span style=\"flex:1 1 8em;min-width:0;padding:.35em .55em;background:#bda2e518;border:1px solid #bda2e555;border-radius:5px;overflow-wrap:anywhere\"><span style=\"display:block;font-size:.72em;letter-spacing:.05em;text-transform:uppercase;color:#bda2e5\">Speech identity</span>$1</span><span style=\"flex:1 1 8em;min-width:0;padding:.35em .55em;background:#e2ae8218;border:1px solid #e2ae8255;border-radius:5px;overflow-wrap:anywhere\"><span style=\"display:block;font-size:.72em;letter-spacing:.05em;text-transform:uppercase;color:#e2ae82\">Circumstance</span>$2</span><span style=\"flex:1 1 8em;min-width:0;padding:.35em .55em;background:#91c5cf18;border:1px solid #91c5cf55;border-radius:5px;overflow-wrap:anywhere\"><span style=\"display:block;font-size:.72em;letter-spacing:.05em;text-transform:uppercase;color:#91c5cf\">Social standing</span>$3</span></div>",
     "trimStrings": [],
     "placement": [
@@ -3561,7 +4148,7 @@
   {
     "id": "393914df-8eeb-5d52-860e-f51fd759a24d",
     "scriptName": "🪦 Egregore · Collision concept triplet",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>Collision:</strong>\\s*([^/<]+)/([^/<]+)/([^<]+)</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>Collision:</strong>\\s*([^/<]+)/([^/<]+)/([^<]+)</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div style=\"display:flex;flex-wrap:wrap;gap:.35em;justify-content:center;margin:.35em 0\"><span style=\"padding:.25em .55em;background:#bda2e522;border-radius:4px\">$1</span><span style=\"padding:.25em .55em;background:#e2ae8222;border-radius:4px\">$2</span><span style=\"padding:.25em .55em;background:#bda2e522;border-radius:4px\">$3</span></div>",
     "trimStrings": [],
     "placement": [
@@ -3579,7 +4166,7 @@
   {
     "id": "c5176033-5c05-5a99-97da-52245a524178",
     "scriptName": "🪦 Egregore · Collision synthesis",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(?<=</span></div>)<div class=\"mq-row\"><strong>Synthesis:</strong>\\s*([^<]*)</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(?<=</span></div>)<div class=\"mq-row\"><strong>Synthesis:</strong>\\s*([^<]*)</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div style=\"text-align:center;margin:.3em 0 .6em\"><span style=\"opacity:.65\">↓</span><div style=\"font:italic 1.25em Georgia,serif;color:#dcc7f3\">$1</div></div>",
     "trimStrings": [],
     "placement": [
@@ -3597,7 +4184,7 @@
   {
     "id": "e0ef7298-ab79-57d2-955d-02d4c54d5cee",
     "scriptName": "🪦 Egregore · Hide empty legacy certifications",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>(?:Echo Free|Player Agency|No Accent Labels|Knowledge Asymmetry|Attempt Outcome):</strong>\\s*(?:null|true)</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>(?:Echo Free|Player Agency|No Accent Labels|Knowledge Asymmetry|Attempt Outcome):</strong>\\s*(?:null|true)</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "",
     "trimStrings": [],
     "placement": [
@@ -3615,7 +4202,7 @@
   {
     "id": "e832a249-a8d8-4433-8f34-8e009a3edbda",
     "scriptName": "🪦 Egregore · Board selected proposal",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(?<=<div class=\"mq-group-title\">Board Proposals</div><div class=\"mq-group-body\">(?:(?!</div></div>)[\\s\\S])*)<div class=\"mq-row\"><strong>([^<]+):</strong>\\s*([^<]*)</div>(?=(?:<div class=\"mq-row\"><strong>[^<]+:</strong>\\s*[^<]*</div>)*</div></div><div class=\"mq-row\"><strong>Selected Member:</strong>\\s*\\1</div>)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(?<=<div class=\"mq-group-title\">Board Proposals</div><div class=\"mq-group-body\">(?:(?!</div></div>)[\\s\\S])*)<div class=\"mq-row\"><strong>([^<]+):</strong>\\s*([^<]*)</div>(?=(?:<div class=\"mq-row\"><strong>[^<]+:</strong>\\s*[^<]*</div>)*</div></div><div class=\"mq-row\"><strong>Selected Member:</strong>\\s*\\1</div>)(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div style=\"display:flex;flex-wrap:wrap;align-items:baseline;gap:.25em .65em;padding:.55em .25em;border-bottom:1px solid #ffffff18;border-left:3px solid #a5d5b1;padding-left:.55em;background:#a5d5b10d\"><strong style=\"color:#d9c6ea;min-width:7em\">◇ $1</strong><span style=\"font-size:.75em;color:#a5d5b1;letter-spacing:.06em\">SELECTED</span><span style=\"flex:1 1 12em;line-height:1.45\">$2</span></div>",
     "trimStrings": [],
     "placement": [
@@ -3633,7 +4220,7 @@
   {
     "id": "9a2fa5d7-d8d0-47b5-a1ae-aa8353ed995a",
     "scriptName": "🪦 Egregore · Board proposal rows",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(?<=<div class=\"mq-group-title\">Board Proposals</div><div class=\"mq-group-body\">(?:(?!</div></div>)[\\s\\S])*)<div class=\"mq-row\"><strong>([^<]+):</strong>\\s*([^<]*)</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)(?<=<div class=\"mq-group-title\">Board Proposals</div><div class=\"mq-group-body\">(?:(?!</div></div>)[\\s\\S])*)<div class=\"mq-row\"><strong>([^<]+):</strong>\\s*([^<]*)</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div style=\"display:flex;flex-wrap:wrap;align-items:baseline;gap:.25em .65em;padding:.55em .25em;border-bottom:1px solid #ffffff18\"><strong style=\"color:#d9c6ea;min-width:7em\">◇ $1</strong><span style=\"flex:1 1 12em;line-height:1.45\">$2</span></div>",
     "trimStrings": [],
     "placement": [
@@ -3651,7 +4238,7 @@
   {
     "id": "9a6c6232-882f-4a8e-b41f-010d07b71aaf",
     "scriptName": "🪦 Egregore · Board synthesis",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>Selected Member:</strong>\\s*([^<]*)</div>\\s*<div class=\"mq-row\"><strong>Synthesis:</strong>\\s*([^<]*)</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>Selected Member:</strong>\\s*([^<]*)</div>\\s*<div class=\"mq-row\"><strong>Synthesis:</strong>\\s*([^<]*)</div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/g",
     "replaceString": "<div style=\"border-left:2px solid #bda8cd;padding:.55em .7em;margin:.5em 0;background:#bda8cd0d\"><div style=\"color:#bda8cd;font-size:.76em;letter-spacing:.08em;text-transform:uppercase\">Combined direction · $1</div><div style=\"font:italic 1.1em/1.45 Georgia,serif;margin-top:.25em\">$2</div></div>",
     "trimStrings": [],
     "placement": [
@@ -3669,7 +4256,7 @@
   {
     "id": "647c00c1-cebd-457e-9dc7-8477f1ccb035",
     "scriptName": "🪦 Egregore · Reaction commitments panel",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-group\"><div class=\"mq-group-title\">✦ Reaction Cue</div><div class=\"mq-group-body\"><div class=\"mq-row\"><strong>rule:</strong>\\s*([^<]*)</div>((?:<div class=\"mq-row\"><strong>[^<]*</strong>[^<]*</div>)*)<div class=\"mq-row\"><strong>end:</strong>\\s*([^<]*)</div></div></div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/gi",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-group\"><div class=\"mq-group-title\">✦ Reaction Cue</div><div class=\"mq-group-body\"><div class=\"mq-row\"><strong>rule:</strong>\\s*([^<]*)</div>((?:<div class=\"mq-row\"><strong>[^<]*</strong>[^<]*</div>)*)<div class=\"mq-row\"><strong>end:</strong>\\s*([^<]*)</div></div></div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/gi",
     "replaceString": "<div style=\"margin:.65em 0;padding:.65em .8em;border-left:2px solid #bda8cd;background:#bda8cd0d;overflow-wrap:anywhere\"><div style=\"color:#bda8cd;font-size:.8em;letter-spacing:.08em;text-transform:uppercase;font-weight:700\">✦ Reaction Commitments</div><div style=\"font-weight:600;margin:.35em 0\">$1</div>$2<div style=\"margin-top:.45em;padding-top:.35em;border-top:1px solid #bda8cd44;font-size:.85em;color:#d9c6ea\">$3</div></div>",
     "trimStrings": [],
     "placement": [
@@ -3687,7 +4274,7 @@
   {
     "id": "24274b41-6590-4b1b-a0e6-defe205723d1",
     "scriptName": "🪦 Egregore · Inline skipped-field fallback",
-    "findRegex": "/(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>([^<]+):<\\/strong>\\s*skipped:\\s*([^<]*)<\\/div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/gi",
+    "findRegex": "/(?=<)(?<=MQ_EC_JSON_BEGIN_5c7d__[\\s\\S]*)<div class=\"mq-row\"><strong>([^<]+):<\\/strong>\\s*skipped:\\s*([^<]*)<\\/div>(?=[\\s\\S]*?__MQ_EC_JSON_END_5c7d)/gi",
     "replaceString": "<div class=\"mq-row\" style=\"opacity:.8\"><strong>$1:</strong> <span style=\"color:#c7b5da\">Skipped · $2</span></div>",
     "trimStrings": [],
     "placement": [
