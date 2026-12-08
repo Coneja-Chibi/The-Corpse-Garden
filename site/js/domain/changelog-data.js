@@ -1,4 +1,6 @@
 import { changeScopes } from './change-scopes.js';
+export const MAX_CHANGELOG_BYTES=4*1024*1024;
+export const MAX_TECHNICAL_BYTES=2*1024*1024;
 const fail=()=>{throw Error('Invalid changelog data');};
 const object=(value,keys)=>{
   if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).some(key=>!keys.includes(key))||keys.some(key=>!Object.hasOwn(value,key)))fail();

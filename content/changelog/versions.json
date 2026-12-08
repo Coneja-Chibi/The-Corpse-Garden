@@ -61,7 +61,7 @@
     "id": "plot-1-6-st",
     "label": "Plot 1.6",
     "date": "2026-12-07",
-    "status": "Current ST release",
+    "status": "Previous ST release",
     "url": null,
     "file": "plot-1-6-st.json",
     "edition": "st"
@@ -70,9 +70,27 @@
     "id": "plot-1-6",
     "label": "Plot 1.6",
     "date": "2026-12-07",
-    "status": "Current RC release",
+    "status": "Previous RC release",
     "url": null,
     "file": "plot-1-6.json",
+    "edition": "rc"
+  },
+  {
+    "id": "plot-1-7-st",
+    "label": "Plot 1.7",
+    "date": "2026-12-07",
+    "status": "Current ST release",
+    "url": null,
+    "file": "plot-1-7-st.json",
+    "edition": "st"
+  },
+  {
+    "id": "plot-1-7",
+    "label": "Plot 1.7",
+    "date": "2026-12-07",
+    "status": "Current RC release",
+    "url": null,
+    "file": "plot-1-7.json",
     "edition": "rc"
   }
 ]

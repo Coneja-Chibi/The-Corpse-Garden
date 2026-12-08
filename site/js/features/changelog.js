@@ -1,16 +1,16 @@
 import { escapeHtml as h } from '../domain/html.js';
-import { decodeChangelog, decodeTechnical } from '../domain/changelog-data.js';
+import { decodeChangelog, decodeTechnical, MAX_CHANGELOG_BYTES, MAX_TECHNICAL_BYTES } from '../domain/changelog-data.js';
 import { frontends } from '../domain/frontends.js';
 import { changeScopes } from '../domain/change-scopes.js';
 import { assetUrl } from '../asset-url.js';
 
 const kinds=[['all','ALL CHANGES'],...changeScopes.map(x=>[x.id,x.label])];
 const scopeLabel=Object.fromEntries(changeScopes.map(x=>[x.id,x.notice]));
-async function readJson(url,signal){
+async function readJson(url,signal,limit=MAX_TECHNICAL_BYTES){
   const response=await fetch(assetUrl(url),{signal});
   if(!response.ok)throw Error('The changelog could not load.');
   const bytes=await response.arrayBuffer();
-  if(bytes.byteLength>2*1024*1024)throw Error('Changelog data exceeds the supported size.');
+  if(bytes.byteLength>limit)throw Error('Changelog data exceeds the supported size.');
   return JSON.parse(new TextDecoder().decode(bytes));
 }
 
@@ -21,7 +21,7 @@ export async function mountChangelog(main,preset,signal){
   }
   try{
     if(preset.changelogUrl!==`data/changelog/${preset.id}.json`)throw Error('Invalid changelog location');
-    const data=decodeChangelog(await readJson(preset.changelogUrl,signal));
+    const data=decodeChangelog(await readJson(preset.changelogUrl,signal,MAX_CHANGELOG_BYTES));
     if(signal.aborted)return;
     const icons=new Map(data.artwork.map(x=>[x.id,x])),versions=new Map(data.versions.map(x=>[x.id,x]));
     const latest=data.versions.at(-1),previous=data.versions.slice(0,-1).findLast(v=>v.edition===latest.edition);

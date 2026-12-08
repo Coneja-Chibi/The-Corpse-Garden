@@ -20,7 +20,7 @@ test('ST and enhanced RC keep independent byte-identical downloads and metadata'
     const sources=await buildEditions(root,output,meta,entry,preset,regex);
     assert.deepEqual(sources.map(x=>x.id),['st','rc']);
     const rc=entry.editions.find(x=>x.id==='rc');
-    assert.equal(rc.promptCount,161);assert.equal(rc.regexCount,243);
+    assert.equal(rc.promptCount,161);assert.equal(rc.regexCount,244);
     assert.equal(entry.editions.find(x=>x.id==='st').downloads,entry.downloads);
     for(const [kind,bytes] of [['preset',rcPreset],['regex',rcRegex]]){
       assert.deepEqual(await readFile(path.join(output,rc.downloads[kind].url)),bytes);
@@ -67,4 +67,23 @@ test('the RC source retains saved memory and adds claims, guarded matching and P
   assert.equal(layout.sections.at(-1).binding.variable,'egregore_claims');
   const edited=new Set(['mq_var_cleanup','psd_metagaming','psd_cognitive_limits','mq_exquisite_corpse','egregore_rc_memory','mq_cot']);
   for(const prompt of previous.preset.prompts)if(!edited.has(prompt.identifier))assert.equal(canonical(preset.prompts.find(x=>x.identifier===prompt.identifier)),canonical(prompt));
+});
+
+test('the cognition release preserves prior rules and separates current thinking from held records',async()=>{
+  const root=fileURLToPath(new URL('../',import.meta.url)),rc=definitions[0].additionalEditions[0];
+  const [preset,regex,previous]=await Promise.all([rc.source,rc.regexSource,'content/changelog/plot-1-6.json'].map(async file=>JSON.parse(await readFile(path.join(root,file),'utf8'))));
+  const added=regex.filter(rule=>!previous.regex.some(old=>old.id===rule.id));
+  assert.equal(added.length,1);
+  assert.equal(added[0].id,'a790bc3c-9cd8-5caa-ae10-0ec090cc790f');
+  assert.equal(added[0].disabled,false);assert.equal(added[0].markdownOnly,true);assert.equal(added[0].promptOnly,false);
+  assert.equal(canonical(regex.filter(rule=>rule.id!==added[0].id)),canonical(previous.regex));
+  const memory=preset.prompts.find(x=>x.identifier==='egregore_rc_memory').content;
+  assert.match(memory,/cognition_current_for_cleanup/);
+  const assembler=preset.prompts.find(x=>x.identifier==='mq_cot').content;
+  assert.match(assembler,/COMPLETE current map/);assert.match(assembler,/supersedes/);
+  const beliefs=JSON.parse(preset.macros_layout).sections.find(x=>x.id==='cognition');
+  assert.equal(beliefs.schema.properties._current.title,'Current thinking');
+  assert.equal(beliefs.schema.properties._history.title,'Held assumptions by character');
+  assert.ok(beliefs.schema.additionalProperties);
+  for(const old of previous.preset.prompts)if(!['egregore_rc_memory','mq_cot'].includes(old.identifier))assert.equal(canonical(preset.prompts.find(x=>x.identifier===old.identifier)),canonical(old));
 });

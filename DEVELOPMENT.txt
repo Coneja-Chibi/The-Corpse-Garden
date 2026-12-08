@@ -6,7 +6,7 @@ npm run check    Run domain/source checks, then build the static site.
 npm run preview  Serve the built dist/ directory at http://127.0.0.1:8770/.
 
 SOURCE OWNERS
-The repository-root preset and regex JSON files are the download authority.
+The current edition pairs under editions/ are the download authority.
 content/presets.mjs owns editorial descriptions and gallery selections.
 scripts/catalogue.mjs derives prompt counts, options, enabled states and hashes.
 scripts/build-site.mjs copies original downloads and generates data into dist/.
@@ -132,14 +132,14 @@ submissions. No review button claims a working service before it is connected.
 
 EGREGORE CHANGE JOURNAL AND EDITIONS
 The #/changes/egregore route is a native site view, linked from the greenhouse.
-content/changelog/notes.mjs, notes-rolecall.mjs and notes-plot-1.6.mjs own
-86 handwritten explanations. versions.json owns the public plot labels and eight
+content/changelog/notes.mjs, notes-rolecall.mjs, notes-plot-1.6.mjs and
+notes-plot-1.7.mjs own 87 handwritten explanations. versions.json owns the public plot labels and ten
 edition snapshots. Public names replace private working titles, including each
 export's name field; authored instructions and unmapped fields are preserved.
-The current ST and RC editions share Plot 1.6. ST changes only its public name.
-RC has 161 prompt blocks and 243 regex rules, including Pushback, Events & Claims,
+The current ST and RC editions share Plot 1.7. ST changes only its public name.
+RC has 161 prompt blocks and 244 regex rules, including Pushback, Events & Claims,
 Exquisite Corpse integration, section order, change labels and null-row hiding.
-Both canonical pairs live under editions/{st,rc}/plot-1.6*.json. The supplied
+Both canonical pairs live under editions/{st,rc}/plot-1.7*.json. The supplied
 regex is copied exactly. Exports are never executed during import or comparison.
 content/presets.mjs owns the current shared plot number and source mapping;
 scripts/editions.mjs derives download URLs, byte counts and hashes. Packet cards
@@ -171,8 +171,8 @@ the sheets needed by the selected comparison. No generated raster was edited.
 
 The primary view shows readable BEFORE/AFTER notes. Exact source loads only
 when its disclosure is opened; it is rendered as escaped text, never executed.
-domain/changelog-data.js validates the fetched model and source records. Each
-fetch is bounded to 2 MiB; routing aborts pending work and removes listeners.
+domain/changelog-data.js validates the fetched model and source records. The summary fetch is bounded to 4 MiB; technical-source
+fetches are bounded to 2 MiB; routing aborts pending work and removes listeners.
 styles/changelog.css is scoped to the quest-board component and loads on demand.
 
 The RC interpretation was checked against RoleCall's public saved-macros,
@@ -225,3 +225,23 @@ unversioned release B still showed A/24/red; versioned B loaded B/23/green after
 normal navigation, without cache disabling or forced reload. Full-site local UI
 verified 23 notices, system-first ordering, no name-change note, filters, exact
 source and matching request versions. Screenshots remain in ignored artifacts/.
+
+Plot 1.7 adds the owner-supplied cognition update: two prompt edits, one Macros
+layout edit and one enabled display rule. The preceding 243 rules are unchanged.
+Current thinking is replaced per turn, held records retain stable IDs and belief
+revision links, and legacy baselines remain. ST changes only its public name.
+notes-plot-1.7.mjs inherits reviewed states from the matching preceding edition;
+it does not independently rewrite older release descriptions. Ten edition
+snapshots produce 100 comparisons. The expanded summary is about 2.9 MiB, so
+summary and technical budgets now have shared build/runtime owners at 4/2 MiB.
+Builds reject oversized output before publishing. The prior 2 MiB summary failure
+was reproduced in the running browser before changing the bound.
+
+Plot 1.7 local verification: all 38 Node checks passed, including actual-source
+cognition preservation and all-pair coverage. All 100 comparisons were exercised
+in the browser. The current comparison has four notes in system/prompt/display
+order; the ST name-only update has none. Exact source loading and the RC guide
+were checked, with no mobile overflow or console errors. All four downloads
+matched catalogue SHA-256 hashes. The RC preset differs from the supplied file
+only in public name; its regex is copied byte-for-byte. This verifies the site
+and exported instructions, not a live RoleCall generation session.

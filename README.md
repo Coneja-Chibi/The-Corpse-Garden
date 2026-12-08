@@ -37,22 +37,23 @@ Some shall will thrive. Some will return to the grave. I just be tryin stuff. (T
 
 ## Downloads
 
-Both editions use the same public release number: **Egregore - Plot 1.6**.
+Both editions use the same public release number: **Egregore - Plot 1.7**.
 
 **SillyTavern (ST), also usable in RoleCall:**
 
-- [Plot 1.6 ST preset](editions/st/plot-1.6.json)
-- [Plot 1.6 ST companion display](editions/st/plot-1.6-regex.json)
+- [Plot 1.7 ST preset](editions/st/plot-1.7.json)
+- [Plot 1.7 ST companion display](editions/st/plot-1.7-regex.json)
 
 **RoleCall (RC):**
 
-- [Plot 1.6 RC preset](editions/rc/plot-1.6.json)
-- [Plot 1.6 RC companion display](editions/rc/plot-1.6-regex.json)
+- [Plot 1.7 RC preset](editions/rc/plot-1.7.json)
+- [Plot 1.7 RC companion display](editions/rc/plot-1.7-regex.json)
 
 Keep each preset with its matching display file. ST retains its existing writing
-and display behavior in this release; RC adds Pushback, its Exquisite Corpse
-integration, Events & Claims, saved-change labels, section ordering and optional
-null-row hiding. Working filenames are private labels, not public release names.
+and display behavior in this release. RC now separates current thinking from
+held assumptions: the reply panel shows active thinking, while Macros > Beliefs
+retains earlier assumptions and belief revisions. The existing Pushback, Events
+& Claims and display tools remain. Working filenames are private labels, not public release names.
 
 The RC edition keeps story notes between replies. Events & Claims separates what
 happened from what someone alleges, with time, causes and available evidence.

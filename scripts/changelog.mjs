@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import notes from '../content/changelog/notes.mjs';
 import { bindNotes, compareForReaders } from '../site/js/domain/changelog.js';
 import { canonical } from '../site/js/domain/version-diff.js';
+import { MAX_CHANGELOG_BYTES, MAX_TECHNICAL_BYTES } from '../site/js/domain/changelog-data.js';
 
 export async function loadChangelog(root) {
   const source = path.join(root,'content/changelog');
@@ -38,10 +39,14 @@ export async function buildChangelog(root, output, editionSources) {
   for (let i=0;i<versions.length;i++) for(let j=0;j<versions.length;j++) {
     const {summary,technical}=compareForReaders(versions,i,j,notes);
     const sourceUrl=`data/changelog/${summary.from}-${summary.to}.json`;
-    await writeFile(path.join(output,sourceUrl),JSON.stringify(technical));
+    const sourceJson=JSON.stringify(technical);
+    if(Buffer.byteLength(sourceJson)>MAX_TECHNICAL_BYTES)throw Error('Technical comparison exceeds its size budget');
+    await writeFile(path.join(output,sourceUrl),sourceJson);
     comparisons.push({...summary,sourceUrl});
   }
   const data={schemaVersion:2,versions:versions.map(({id,label,date,status,url,edition})=>({id,label,date,status,url,edition})),comparisons,artwork:artwork.icons};
-  await writeFile(path.join(directory,'egregore.json'),JSON.stringify(data));
+  const json=JSON.stringify(data);
+  if(Buffer.byteLength(json)>MAX_CHANGELOG_BYTES)throw Error('Changelog summary exceeds its size budget');
+  await writeFile(path.join(directory,'egregore.json'),json);
   console.log(`Built ${notes.length} handwritten changelog notes across ${comparisons.length} version comparisons.`);
 }

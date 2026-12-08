@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { readFile } from 'node:fs/promises';
 import { loadChangelog } from '../scripts/changelog.mjs';
 import { bindNotes, compareForReaders } from '../site/js/domain/changelog.js';
-import { decodeChangelog, decodeTechnical } from '../site/js/domain/changelog-data.js';
+import { decodeChangelog, decodeTechnical, MAX_CHANGELOG_BYTES } from '../site/js/domain/changelog-data.js';
 import { parseRoute } from '../site/js/domain/router.js';
 import { downloads } from '../site/js/components/packet.js';
 import { changeScopes } from '../site/js/domain/change-scopes.js';
@@ -45,6 +45,13 @@ test('all version pairs have human notes for every changed source, including rev
   const stUpdate=compare(3,6).summary;
   assert.deepEqual(stUpdate.entries,[]);
   assert.equal(stUpdate.sourceChanges,0);
+  const cognition=compare(7,9).summary;
+  assert.equal(cognition.sourceChanges,4);
+  assert.deepEqual(cognition.entries.map(x=>x.id).sort(),['egregore_rc_memory','mq_cot','rc-current-cognition','rc-macros-layout']);
+  assert.match(cognition.entries.find(x=>x.id==='mq_cot').after,/complete current-thinking roster/);
+  assert.match(cognition.entries.find(x=>x.id==='rc-current-cognition').after,/Older replies/);
+  assert.deepEqual(compare(6,8).summary.entries,[]);
+  assert.equal(source.versions[8].label,source.versions[9].label);
   assert.throws(()=>decodeTechnical({large:Array.from({length:257},()=>({id:'rule',fields:[]}))},[{id:'large'}]),/Invalid/);
 });
 
@@ -73,6 +80,7 @@ test('the runtime decoder accepts actual legacy artwork IDs but rejects extra ke
   for(let i=0;i<source.versions.length;i++)for(let j=0;j<source.versions.length;j++){const {summary}=compare(i,j);comparisons.push({...summary,sourceUrl:`data/changelog/${summary.from}-${summary.to}.json`});}
   const data={schemaVersion:2,versions:source.versions.map(({id,label,date,status,url,edition})=>({id,label,date,status,url,edition})),comparisons,artwork:source.artwork.icons};
   assert.equal(decodeChangelog(data),data);
+  assert.ok(Buffer.byteLength(JSON.stringify(data))<=MAX_CHANGELOG_BYTES);
   assert.equal(data.artwork.some(x=>x.id==='worldInfoBefore'),true);
   assert.throws(()=>decodeChangelog({...data,extra:true}),/Invalid/);
   assert.throws(()=>decodeChangelog({...data,comparisons:comparisons.slice(1)}),/Invalid/);
@@ -99,6 +107,6 @@ test('frontend labels do not silently offer the ST files as an RC download',()=>
   const pending=html.slice(html.indexOf('edition-download pending'));
   assert.doesNotMatch(pending,/href=|download>/);
   assert.throws(()=>downloads({...preset,edition:'unknown'}),/not configured/);
-  assert.equal(source.versions.filter(x=>x.edition==='st').length,5);
+  assert.equal(source.versions.filter(x=>x.edition==='st').length,6);
   assert.equal(source.versions.at(-1).edition,'rc');
 });
