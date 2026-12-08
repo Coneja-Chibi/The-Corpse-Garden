@@ -208,9 +208,6 @@ const baseNotes = [
  setting('setting-continuation','continue_nudge_prompt','Continuing the same assistant message',
   'The continuation reminder says to continue from the last line in the same voice and scene.',
   'It explicitly says to extend the existing assistant message and not restart its opening metadata blocks. A continuation is distinguished from a new reply to a new player turn.'),
- setting('setting-name','name','The preset’s edition name',
-  'The preset uses the public plot number when imported.',
-  'The preset uses the public plot number when imported.'),
  {id:'setting-categories',title:'Where the controls are organized',kind:'categories',icon:'setting-categories',source:{kind:'extensions',ids:['rolecall']},states:{
   0:'The category tree includes Dialogue & Voice, the separate writing and judgment switches, and the Ensemble modifier.',
   4:'The category tree removes the retired switches and Dialogue & Voice section. Spontaneity moves into Evaluation & Meta. These category changes keep the setup menus aligned with the revised preset.'}},

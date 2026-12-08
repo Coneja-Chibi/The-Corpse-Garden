@@ -1,6 +1,5 @@
 import previous from './plot-1-5.json' with { type: 'json' };
 import current from './plot-1-6.json' with { type: 'json' };
-import versions from './versions.json' with { type: 'json' };
 import artwork from './artwork.json' with { type: 'json' };
 import { compareVersions } from '../../site/js/domain/version-diff.js';
 
@@ -21,7 +20,6 @@ const overrides={
 export function extendNotes(base,versionIds){
   const notes=base.map(note=>{
     const states={...note.states,[latestVersion]:overrides[note.id]??note.states[latestVersion]};
-    if(note.id==='setting-name')for(const v of versions)states[v.id]=`The imported preset is named Egregore - ${v.label}. Public releases use plot numbers rather than private working titles.`;
     const ids=note.source.ids??[...guardIds].filter(id=>artwork.aliases[id]===note.source.icon);
     if(note.source.kind==='regex'&&ids.some(id=>guardIds.has(id)))states[latestVersion]+=' '+guardCopy;
     return {...note,states};

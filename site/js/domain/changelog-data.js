@@ -1,3 +1,4 @@
+import { changeScopes } from './change-scopes.js';
 const fail=()=>{throw Error('Invalid changelog data');};
 const object=(value,keys)=>{
   if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).some(key=>!keys.includes(key))||keys.some(key=>!Object.hasOwn(value,key)))fail();
@@ -39,7 +40,7 @@ export function decodeChangelog(data){
     const entries=new Set();
     for(const e of c.entries){
       object(e,['id','title','kind','scope','sources','icon','type','before','after']);id(e.id);string(e.title,200);string(e.before);string(e.after);
-      if(!['system','prompt','display','setup'].includes(e.scope))fail();
+      if(!changeScopes.some(x=>x.id===e.scope))fail();
       list(e.sources,256);if(!e.sources.length)fail();
       for(const source of e.sources){object(source,['id','name']);id(source.id);string(source.name,300);}
       if(entries.has(e.id)||!art.has(e.icon)||!['prompts','regex','settings','categories'].includes(e.kind)||!['added','removed','edited'].includes(e.type))fail();

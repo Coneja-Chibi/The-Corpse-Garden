@@ -1,4 +1,5 @@
 import { canonical, compareVersions, fields } from './version-diff.js';
+import { changeScopes } from './change-scopes.js';
 
 const collection = (version, kind) => kind === 'prompts' ? version.preset.prompts : version.regex;
 const identifier = (record) => record.identifier ?? record.id;
@@ -44,9 +45,9 @@ function changedSources(note, from, to, diff) {
 
 export function compareForReaders(versions, fromIndex, toIndex, notes) {
   const from = versions[fromIndex], to = versions[toIndex], diff = compareVersions(from, to);
-  const technical = {}, covered = new Set();
+  const technical = {}, covered = new Set(['settings:name']);
   const entries = notes.flatMap(note => {
-    const records = changedSources(note, from, to, diff);
+    const records = changedSources(note, from, to, diff).filter(record=>note.source.kind!=='settings'||record.id!=='name');
     if (!records.length) return [];
     for (const record of records) covered.add(note.source.kind + ':' + record.id);
     technical[note.id] = records;
@@ -69,5 +70,6 @@ export function compareForReaders(versions, fromIndex, toIndex, notes) {
     for (const type of ['added','removed','edited']) for (const record of group[type]) if (!covered.has('prompts:'+identifier(record.after??record))) throw Error('Unexplained prompt inclusion');
   }
   if (diff.orders.added.length || diff.orders.removed.length) throw Error('Unexplained prompt-order group');
-  return { summary: { from:from.id, to:to.id, sourceChanges:diff.total, before:{prompts:from.preset.prompts.length,regex:from.regex.length}, after:{prompts:to.preset.prompts.length,regex:to.regex.length}, entries }, technical };
+  entries.sort((a,b)=>changeScopes.findIndex(x=>x.id===a.scope)-changeScopes.findIndex(x=>x.id===b.scope));
+  return { summary: { from:from.id, to:to.id, sourceChanges:diff.total-diff.settings.filter(x=>x.key==='name').length, before:{prompts:from.preset.prompts.length,regex:from.regex.length}, after:{prompts:to.preset.prompts.length,regex:to.regex.length}, entries }, technical };
 }

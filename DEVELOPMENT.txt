@@ -133,7 +133,7 @@ submissions. No review button claims a working service before it is connected.
 EGREGORE CHANGE JOURNAL AND EDITIONS
 The #/changes/egregore route is a native site view, linked from the greenhouse.
 content/changelog/notes.mjs, notes-rolecall.mjs and notes-plot-1.6.mjs own
-87 handwritten explanations. versions.json owns the public plot labels and eight
+86 handwritten explanations. versions.json owns the public plot labels and eight
 edition snapshots. Public names replace private working titles, including each
 export's name field; authored instructions and unmapped fields are preserved.
 The current ST and RC editions share Plot 1.6. ST changes only its public name.
@@ -209,3 +209,8 @@ The latest prompt notes explicitly identify the added/removed instructions.
 Gold-and-wood scrollbars cover the journal page, notice list and source panels;
 controls retain native scrolling and keyboard behavior. All 64 comparisons,
 filters, exact-source loading and the mobile horizontal list were browser-checked.
+
+Reader comparisons order notices by the shared change-scopes catalogue: systems,
+prompt edits, display, then setup. Preset name metadata is excluded from reader
+notes and relevant-source totals; a name-only update shows no differences. Raw
+version comparison and archived exports retain the name for source fidelity.

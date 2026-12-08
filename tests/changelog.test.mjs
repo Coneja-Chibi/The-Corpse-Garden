@@ -7,6 +7,7 @@ import { bindNotes, compareForReaders } from '../site/js/domain/changelog.js';
 import { decodeChangelog, decodeTechnical } from '../site/js/domain/changelog-data.js';
 import { parseRoute } from '../site/js/domain/router.js';
 import { downloads } from '../site/js/components/packet.js';
+import { changeScopes } from '../site/js/domain/change-scopes.js';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const source=await loadChangelog(root);
@@ -16,6 +17,9 @@ test('all version pairs have human notes for every changed source, including rev
   for(let i=0;i<source.versions.length;i++)for(let j=0;j<source.versions.length;j++){
     const forward=compare(i,j),reverse=compare(j,i);
     assert.equal(forward.summary.sourceChanges,reverse.summary.sourceChanges);
+    const scopes=forward.summary.entries.map(x=>changeScopes.findIndex(scope=>scope.id===x.scope));
+    assert.deepEqual(scopes,[...scopes].sort((a,b)=>a-b));
+    assert.ok(forward.summary.entries.every(x=>x.id!=='setting-name'));
     if(i===j){assert.equal(forward.summary.entries.length,0);continue;}
     for(const entry of forward.summary.entries){
       const inverted=reverse.summary.entries.find(x=>x.id===entry.id);
@@ -25,9 +29,9 @@ test('all version pairs have human notes for every changed source, including rev
     }
     assert.equal(decodeTechnical(forward.technical,forward.summary.entries),forward.technical);
   }
-  assert.equal(compare(3,4).summary.sourceChanges,95);
-  assert.equal(compare(3,4).summary.entries.length,67);
-  assert.equal(compare(4,5).summary.sourceChanges,12);
+  assert.equal(compare(3,4).summary.sourceChanges,94);
+  assert.equal(compare(3,4).summary.entries.length,66);
+  assert.equal(compare(4,5).summary.sourceChanges,11);
   assert.equal(compare(4,5).summary.entries.find(x=>x.id==='rc-remember-memory').icon,'display-recover-contained');
   const latest=compare(5,7).summary;
   assert.ok(latest.entries.some(x=>x.id==='mq_exquisite_corpse'));
@@ -39,7 +43,8 @@ test('all version pairs have human notes for every changed source, including rev
   assert.ok(latest.entries.some(x=>x.id==='rc-hide-null-rows'));
   assert.equal(source.versions[6].label,source.versions[7].label);
   const stUpdate=compare(3,6).summary;
-  assert.deepEqual(stUpdate.entries.map(x=>x.id),['setting-name']);
+  assert.deepEqual(stUpdate.entries,[]);
+  assert.equal(stUpdate.sourceChanges,0);
   assert.throws(()=>decodeTechnical({large:Array.from({length:257},()=>({id:'rule',fields:[]}))},[{id:'large'}]),/Invalid/);
 });
 

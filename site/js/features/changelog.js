@@ -1,9 +1,10 @@
 import { escapeHtml as h } from '../domain/html.js';
 import { decodeChangelog, decodeTechnical } from '../domain/changelog-data.js';
 import { frontends } from '../domain/frontends.js';
+import { changeScopes } from '../domain/change-scopes.js';
 
-const kinds=[['all','ALL CHANGES'],['system','SYSTEMS'],['prompt','PROMPT EDITS'],['display','DISPLAY'],['setup','SETUP']];
-const scopeLabel={system:'SYSTEM CHANGE',prompt:'PROMPT EDIT',display:'DISPLAY CHANGE',setup:'SETUP CHANGE'};
+const kinds=[['all','ALL CHANGES'],...changeScopes.map(x=>[x.id,x.label])];
+const scopeLabel=Object.fromEntries(changeScopes.map(x=>[x.id,x.notice]));
 async function readJson(url,signal){
   const response=await fetch(url,{signal});
   if(!response.ok)throw Error('The changelog could not load.');
@@ -23,7 +24,7 @@ export async function mountChangelog(main,preset,signal){
     if(signal.aborted)return;
     const icons=new Map(data.artwork.map(x=>[x.id,x])),versions=new Map(data.versions.map(x=>[x.id,x]));
     const latest=data.versions.at(-1),previous=data.versions.slice(0,-1).findLast(v=>v.edition===latest.edition);
-    const state={from:previous.id,to:latest.id,kind:'all',id:'psd_echo',edition:'all'};
+    const state={from:previous.id,to:latest.id,kind:'all',id:undefined,edition:'all'};
     const technical=new Map();
     const pair=()=>data.comparisons.find(x=>x.from===state.from&&x.to===state.to);
     const visible=()=>pair().entries.filter(x=>state.kind==='all'||x.scope===state.kind);

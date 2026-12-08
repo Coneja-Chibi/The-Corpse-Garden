@@ -1,7 +1,6 @@
 export const persistentVersion='plot-1-5';
 export const persistentOverrides={
   mq_cot:'The assessment is split into this turn’s transient decisions and a separate memory delta. Only changed knowledge, people, attention, voices, beliefs and open threads need to be emitted. RoleCall merges those updates into saved state; omitted records remain stored. Explicit JSON Patch edits handle corrections and deletions. The original writing rules and switches still govern what the model computes.',
-  'setting-name':'The imported preset uses its public plot number.',
   'setting-categories':'The export is explicitly marked as a RoleCall edition. Its Final Assembly category includes Saved state immediately before the JSON submission assembler. The existing category consolidation remains in place.',
 };
 
