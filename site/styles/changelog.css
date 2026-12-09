@@ -61,6 +61,18 @@
 .quest-board .tone-green { --notice-color:#456b30; --notice-deep:#36532d; --notice-light:#b5ca78; --notice-paper:#f1dda4; --notice-ink:#fff1c5; }
 .quest-board .tone-coral { --notice-color:#a24b27; --notice-deep:#82412c; --notice-light:#efb16b; --notice-paper:#f7dfab; --notice-ink:#fff0be; }
 .quest-board .tone-gold { --notice-color:#93631f; --notice-deep:#805521; --notice-light:#f1ce72; --notice-paper:#f8e4b5; --notice-ink:#fff3cc; }
+.quest-board [data-change=removed] {
+  --notice-color: #54514d;
+  --notice-deep: #43403c;
+  --notice-light: #c7bfb0;
+  --notice-paper: #e7dfd1;
+  --notice-ink: #fff6e7;
+}
+.quest-board [data-change=removed] :is(.quest-notice-art,.quest-selected-art) .quest-art {
+  filter: grayscale(1);
+  opacity: .78;
+  mask-image: linear-gradient(#000 46%, #0005);
+}
 .quest-board .quest-notice { display: flex; flex-direction: column; align-items: stretch; gap: 0; position: relative; min-width: 0; min-height: 241px; padding: 0; border: 2px solid #78532d; background: var(--notice-paper); color: #483321; box-shadow: 3px 5px #4b301e66,inset 0 -4px #c7a36a; transform: rotate(-1deg); text-align: center; transition: transform .12s; }
 .quest-board .quest-notice:nth-child(2n) { transform: rotate(1deg); }
 .quest-board .quest-notice:hover { background: var(--notice-paper); transform: translateY(-3px) rotate(0); }
