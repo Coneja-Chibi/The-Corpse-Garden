@@ -36,7 +36,11 @@ function changedSources(note, from, to, diff) {
     const order = kind === 'prompts' ? [...new Set([...from.preset.prompt_order, ...to.preset.prompt_order].map(x => x.character_id))].flatMap(character => {
       const before = from.preset.prompt_order.find(x => x.character_id === character)?.order.find(x => x.identifier === id);
       const after = to.preset.prompt_order.find(x => x.character_id === character)?.order.find(x => x.identifier === id);
-      return canonical(before) === canonical(after) ? [] : [{ key: 'Prompt inclusion / ' + character, before: sourceText(before), after: sourceText(after) }];
+      const moved=diff.orderChanges.find(group=>group.character===character)?.moved.find(x=>x.id===id);
+      return [
+        ...(canonical(before) === canonical(after) ? [] : [{ key:'Prompt inclusion / '+character,before:sourceText(before),after:sourceText(after) }]),
+        ...(moved ? [{ key:'Prompt order / '+character,before:String(moved.before+1),after:String(moved.after+1) }] : []),
+      ];
     }) : [];
     if (changed || moved || order.length) records.push({ id, fields: [...(changed ? rawFields(a,b) : []), ...(moved ? [{ key:'Position', before:String(moved.before+1), after:String(moved.after+1) }] : []), ...order] });
   }
@@ -60,13 +64,14 @@ export function compareForReaders(versions, fromIndex, toIndex, notes) {
   });
   for (const kind of ['prompts','regex']) {
     for (const type of ['added','removed','edited','moved']) for (const record of diff[kind][type]) {
-      const id = identifier(record.after ?? record);
+      const id = identifier(type==='edited'?record.after:record);
       if (!covered.has(kind+':'+id)) throw Error('Unexplained source change '+kind+':'+id);
     }
   }
   for (const kind of ['settings','extensions']) for (const field of diff[kind]) if (!covered.has(kind+':'+field.key)) throw Error('Unexplained setting '+field.key);
   for (const group of diff.orderChanges) {
-    if (group.metadata.length || group.moved.length) throw Error('Unexplained prompt-order metadata or movement');
+    if (group.metadata.length) throw Error('Unexplained prompt-order metadata');
+    for (const {id} of group.moved) if (!covered.has('prompts:'+id)) throw Error('Unexplained prompt-order movement '+id);
     for (const type of ['added','removed','edited']) for (const record of group[type]) if (!covered.has('prompts:'+identifier(record.after??record))) throw Error('Unexplained prompt inclusion');
   }
   if (diff.orders.added.length || diff.orders.removed.length) throw Error('Unexplained prompt-order group');

@@ -20,7 +20,7 @@ test('ST and enhanced RC keep independent byte-identical downloads and metadata'
     const sources=await buildEditions(root,output,meta,entry,preset,regex);
     assert.deepEqual(sources.map(x=>x.id),['st','rc']);
     const rc=entry.editions.find(x=>x.id==='rc');
-    assert.equal(rc.promptCount,161);assert.equal(rc.regexCount,244);
+    assert.equal(rc.promptCount,149);assert.equal(rc.regexCount,493);
     assert.equal(entry.editions.find(x=>x.id==='st').downloads,entry.downloads);
     for(const [kind,bytes] of [['preset',rcPreset],['regex',rcRegex]]){
       assert.deepEqual(await readFile(path.join(output,rc.downloads[kind].url)),bytes);
@@ -30,8 +30,8 @@ test('ST and enhanced RC keep independent byte-identical downloads and metadata'
     const html=downloads(entry,{customize:true});
     const publicName=`${meta.name} - Plot ${meta.plot}`;
     assert.equal(JSON.parse(preset).name,publicName);
-    assert.equal(JSON.parse(rcPreset).name,publicName);
-    assert.ok(html.includes(`download="${publicName} - RC.json"`));
+    assert.equal(JSON.parse(rcPreset).name,`${meta.name} - Plot ${rc.plot}`);
+    assert.ok(html.includes(`download="${meta.name} - Plot ${rc.plot} - RC.json"`));
     assert.ok(html.includes(`download="${publicName} - ST.json"`));
     assert.match(html,/Customize ST packet/);assert.match(html,/Download RC preset/);assert.match(html,/RC display regex/);
     assert.doesNotMatch(html,/edition-download pending/);
@@ -44,8 +44,8 @@ test('ST and enhanced RC keep independent byte-identical downloads and metadata'
 });
 
 test('the RC source retains saved memory and adds claims, guarded matching and Pushback',async()=>{
-  const root=fileURLToPath(new URL('../',import.meta.url)),rc=definitions[0].additionalEditions[0];
-  const [preset,regex,previous]=await Promise.all([rc.source,rc.regexSource,'content/changelog/plot-1-5.json'].map(async file=>JSON.parse(await readFile(path.join(root,file),'utf8'))));
+  const root=fileURLToPath(new URL('../',import.meta.url));
+  const [{preset,regex},previous]=await Promise.all(['content/changelog/plot-1-6.json','content/changelog/plot-1-5.json'].map(async file=>JSON.parse(await readFile(path.join(root,file),'utf8'))));
   const captures=regex.filter(x=>x.rolecall?.capture);
   assert.deepEqual(captures.map(x=>[x.rolecall.capture.variable,x.rolecall.capture.operation]),[['egregore','merge'],['egregore','patch'],['egregore_claims','merge']]);
   for(const rule of captures.slice(0,2)){assert.equal(rule.rolecall.capture.snapshot,true);assert.equal(rule.rolecall.capture.mode,'json');assert.equal(rule.rolecall.capture.identity,'id');}
@@ -70,8 +70,8 @@ test('the RC source retains saved memory and adds claims, guarded matching and P
 });
 
 test('the cognition release preserves prior rules and separates current thinking from held records',async()=>{
-  const root=fileURLToPath(new URL('../',import.meta.url)),rc=definitions[0].additionalEditions[0];
-  const [preset,regex,previous]=await Promise.all([rc.source,rc.regexSource,'content/changelog/plot-1-6.json'].map(async file=>JSON.parse(await readFile(path.join(root,file),'utf8'))));
+  const root=fileURLToPath(new URL('../',import.meta.url));
+  const [{preset,regex},previous]=await Promise.all(['content/changelog/plot-1-7.json','content/changelog/plot-1-6.json'].map(async file=>JSON.parse(await readFile(path.join(root,file),'utf8'))));
   const added=regex.filter(rule=>!previous.regex.some(old=>old.id===rule.id));
   assert.equal(added.length,1);
   assert.equal(added[0].id,'a790bc3c-9cd8-5caa-ae10-0ec090cc790f');

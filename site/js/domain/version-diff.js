@@ -27,7 +27,12 @@ function moved(a,b) {
  const dp=Array.from({length:commonA.length+1},()=>new Uint16Array(commonB.length+1));
  for(let i=commonA.length-1;i>=0;i--)for(let j=commonB.length-1;j>=0;j--)dp[i][j]=commonA[i]===commonB[j]?1+dp[i+1][j+1]:Math.max(dp[i+1][j],dp[i][j+1]);
  const kept=new Set();let i=0,j=0;
- while(i<commonA.length&&j<commonB.length){if(commonA[i]===commonB[j]){kept.add(commonA[i]);i++;j++;}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++;}
+ while(i<commonA.length&&j<commonB.length){
+  if(commonA[i]===commonB[j]){kept.add(commonA[i]);i++;j++;continue;}
+  const skipA=dp[i+1][j],skipB=dp[i][j+1];
+  if(skipA>skipB||(skipA===skipB&&commonA[i]<commonB[j]))i++;
+  else j++;
+ }
  return commonB.filter(x=>!kept.has(x)).map(id=>({id,before:a.indexOf(id),after:b.indexOf(id)}));
 }
 export function compareVersions(from,to) {

@@ -5,8 +5,9 @@ export default [
     editionDescription: "SillyTavern edition. Also works in RoleCall.",
     additionalEditions: [{
       id: "rc",
-      source: "editions/rc/plot-1.7.json",
-      regexSource: "editions/rc/plot-1.7-regex.json",
+      plot: "1.8",
+      source: "editions/rc/plot-1.8.json",
+      regexSource: "editions/rc/plot-1.8-regex.json",
       description: "Keeps story notes between replies, including secrets, people, beliefs and unfinished threads. Read or correct them in RoleCall’s Macros tab.",
       guideUrl: "#/guide/rc",
     }],

@@ -10,9 +10,13 @@ export async function loadChangelog(root) {
   const source = path.join(root,'content/changelog');
   const read = async file => JSON.parse(await readFile(path.join(source,file),'utf8'));
   const [metadata, artwork] = await Promise.all([read('versions.json'),read('artwork.json')]);
-  const versions = await Promise.all(metadata.map(async meta => ({...meta,...await read(meta.file)})));
+  const versions = await Promise.all(metadata.map(async meta => {
+    if(meta.file)return {...meta,...await read(meta.file)};
+    const [preset,regex]=await Promise.all([meta.presetSource,meta.regexSource].map(async file=>JSON.parse(await readFile(path.join(root,file),'utf8'))));
+    return {...meta,preset,regex};
+  }));
   for (const v of versions) if (!Array.isArray(v.preset?.prompts) || !Array.isArray(v.preset.prompt_order) || !Array.isArray(v.regex)) throw Error('Invalid changelog source '+v.id);
-  const bound = bindNotes(notes, artwork, versions);
+  const bound = bindNotes(notes(versions), artwork, versions);
   return {versions,artwork,notes:bound};
 }
 

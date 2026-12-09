@@ -52,6 +52,13 @@ test('all version pairs have human notes for every changed source, including rev
   assert.match(cognition.entries.find(x=>x.id==='rc-current-cognition').after,/Older replies/);
   assert.deepEqual(compare(6,8).summary.entries,[]);
   assert.equal(source.versions[8].label,source.versions[9].label);
+  const selective=compare(9,10).summary;
+  assert.deepEqual(selective.after,{prompts:149,regex:493});
+  for(const id of ['mq_exquisite_corpse','psd_adaptive_direction','rc-collision-controls','psd_anticliche','psd_bonus','psd_meta_inverse_scaling']){
+    assert.equal(selective.entries.find(entry=>entry.id===id)?.type,'removed');
+  }
+  assert.equal(selective.entries.find(entry=>entry.id==='psd_consequence_integrity')?.type,'added');
+  assert.match(selective.entries.find(entry=>entry.id==='rc-macros-layout').after,/old variable/);
   assert.throws(()=>decodeTechnical({large:Array.from({length:257},()=>({id:'rule',fields:[]}))},[{id:'large'}]),/Invalid/);
 });
 

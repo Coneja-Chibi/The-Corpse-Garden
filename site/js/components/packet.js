@@ -21,9 +21,10 @@ export function downloads(preset, { compact = false, customize = false, onlyEdit
   const editions=preset.editions||[{id:preset.edition,description:preset.editionDescription,downloads:preset.downloads}];
   return `<div class="edition-downloads" aria-label="Preset editions">${frontends.filter(x=>!onlyEdition||x.id===onlyEdition).map(frontend=>{
     const available=editions.find(x=>x.id===frontend.id),customizable=customize&&frontend.id===preset.edition;
-    const filename=preset.plot?`${preset.name} - Plot ${preset.plot} - ${frontend.short}`:null;
+    const plot=available?.plot??preset.plot;
+    const filename=plot?`${preset.name} - Plot ${plot} - ${frontend.short}`:null;
     const actions=available?`<div class="download-actions ${compact?'compact':''}">${customizable?`<button class="pixel-button" data-start-customizer>Customize ${frontend.short} packet</button>`:''}<a class="${customizable?'secondary-link':'pixel-button'}" href="${h(assetUrl(available.downloads.preset.url))}" download${filename?`="${h(filename)}.json"`:''}>Download ${customizable?'original ':''}${frontend.short} preset</a><a class="secondary-link" href="${h(assetUrl(available.downloads.regex.url))}" download${filename?`="${h(filename)} regex.json"`: ''}>${frontend.short} display regex</a></div><p class="download-meta">Preset ${bytes(available.downloads.preset.bytes)} · Regex ${bytes(available.downloads.regex.bytes)}</p>`:'<p>The download files for this edition have not been added yet.</p>';
-    return `<section class="edition-download ${available?'available':'pending'}"><h3>${frontend.name} <span>${frontend.short}</span></h3>${preset.plot?`<p class="download-meta">${h(preset.name)} · Plot ${h(preset.plot)}</p>`:''}${available?.description?`<p class="edition-description">${h(available.description)}</p>`:''}${actions}${available?.guideUrl?`<a class="small-link" href="${h(available.guideUrl)}">How RC saved memory works</a>`:''}</section>`;
+    return `<section class="edition-download ${available?'available':'pending'}"><h3>${frontend.name} <span>${frontend.short}</span></h3>${plot?`<p class="download-meta">${h(preset.name)} · Plot ${h(plot)}</p>`:''}${available?.description?`<p class="edition-description">${h(available.description)}</p>`:''}${actions}${available?.guideUrl?`<a class="small-link" href="${h(available.guideUrl)}">How RC saved memory works</a>`:''}</section>`;
   }).join('')}</div>`;
 }
 const ingredientBadges = (ingredient) => (ingredient.badges || [])

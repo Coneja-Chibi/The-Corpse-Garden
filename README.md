@@ -37,7 +37,7 @@ Some shall will thrive. Some will return to the grave. I just be tryin stuff. (T
 
 ## Downloads
 
-Both editions use the same public release number: **Egregore - Plot 1.7**.
+The current RoleCall release is **Plot 1.8**. The SillyTavern download remains **Plot 1.7**.
 
 **SillyTavern (ST), also usable in RoleCall:**
 
@@ -46,14 +46,10 @@ Both editions use the same public release number: **Egregore - Plot 1.7**.
 
 **RoleCall (RC):**
 
-- [Plot 1.7 RC preset](editions/rc/plot-1.7.json)
-- [Plot 1.7 RC companion display](editions/rc/plot-1.7-regex.json)
+- [Plot 1.8 RC preset](editions/rc/plot-1.8.json)
+- [Plot 1.8 RC companion display](editions/rc/plot-1.8-regex.json)
 
-Keep each preset with its matching display file. ST retains its existing writing
-and display behavior in this release. RC now separates current thinking from
-held assumptions: the reply panel shows active thinking, while Macros > Beliefs
-retains earlier assumptions and belief revisions. The existing Pushback, Events
-& Claims and display tools remain. Working filenames are private labels, not public release names.
+Keep each preset with its matching display file. Plot 1.8 adds a shared Events & Claims ledger, saved evidence references, and Consequence Integrity. It retires Exquisite Corpse, Semantic Collision, and Creative Contrast in RC. See the [change journal](https://coneja-chibi.github.io/The-Corpse-Garden/#/changes/egregore) for prompt-by-prompt changes and upgrade notes.
 
 The RC edition keeps story notes between replies. Events & Claims separates what
 happened from what someone alleges, with time, causes and available evidence.

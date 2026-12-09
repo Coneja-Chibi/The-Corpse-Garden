@@ -88,9 +88,19 @@
     "id": "plot-1-7",
     "label": "Plot 1.7",
     "date": "2026-12-07",
-    "status": "Current RC release",
+    "status": "Previous RC release",
     "url": null,
     "file": "plot-1-7.json",
+    "edition": "rc"
+  },
+  {
+    "id": "plot-1-8",
+    "label": "Plot 1.8",
+    "date": "2026-12-09",
+    "status": "Current RC release",
+    "url": null,
+    "presetSource": "editions/rc/plot-1.8.json",
+    "regexSource": "editions/rc/plot-1.8-regex.json",
     "edition": "rc"
   }
 ]
