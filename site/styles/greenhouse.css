@@ -211,6 +211,20 @@
   font-size: 10px;
   margin-left: 9px;
 }
+.ingredient-edition {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.ingredient-edition select {
+  min-height: 36px;
+  padding: 4px 10px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--line);
+}
 .plant-ingredient-grid {
   display: grid;
   grid-template-columns: 1.25fr 1fr;

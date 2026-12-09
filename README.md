@@ -37,7 +37,7 @@ Some shall will thrive. Some will return to the grave. I just be tryin stuff. (T
 
 ## Downloads
 
-The current RoleCall release is **Plot 1.8**. The SillyTavern download remains **Plot 1.7**.
+The current RoleCall release is **Plot 2.0**. The SillyTavern download remains **Plot 1.7**.
 
 **SillyTavern (ST), also usable in RoleCall:**
 
@@ -46,10 +46,10 @@ The current RoleCall release is **Plot 1.8**. The SillyTavern download remains *
 
 **RoleCall (RC):**
 
-- [Plot 1.8 RC preset](editions/rc/plot-1.8.json)
-- [Plot 1.8 RC companion display](editions/rc/plot-1.8-regex.json)
+- [Plot 2.0 RC preset](editions/rc/plot-2.0.json)
+- [Plot 2.0 RC companion display](editions/rc/plot-2.0-regex.json)
 
-Keep each preset with its matching display file. Plot 1.8 adds a shared Events & Claims ledger, saved evidence references, and Consequence Integrity. It retires Exquisite Corpse, Semantic Collision, and Creative Contrast in RC. See the [change journal](https://coneja-chibi.github.io/The-Corpse-Garden/#/changes/egregore) for prompt-by-prompt changes and upgrade notes.
+Keep each preset with its matching display file. Plot 2.0 adds a shared Events & Claims ledger, saved evidence references, and Consequence Integrity. It retires Exquisite Corpse, Semantic Collision, and Creative Contrast in RC. See the [change journal](https://coneja-chibi.github.io/The-Corpse-Garden/#/changes/egregore) for prompt-by-prompt changes and upgrade notes.
 
 The RC edition keeps story notes between replies. Events & Claims separates what
 happened from what someone alleges, with time, causes and available evidence.

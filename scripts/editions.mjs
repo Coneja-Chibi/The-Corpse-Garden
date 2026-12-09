@@ -21,7 +21,7 @@ export async function buildEditions(root,output,meta,entry,preset,regex){
     if(!Array.isArray(p.prompts)||!Array.isArray(p.prompt_order)||!Array.isArray(r)||p.prompts.length>2000||r.length>2000)throw Error('Invalid edition source');
     const downloads={preset:fileInfo(`downloads/${meta.id}-${edition.id}.json`,buffers[0]),regex:fileInfo(`downloads/${meta.id}-${edition.id}-regex.json`,buffers[1])};
     await Promise.all([writeFile(path.join(output,downloads.preset.url),buffers[0]),writeFile(path.join(output,downloads.regex.url),buffers[1])]);
-    editions.push({id:edition.id,plot:edition.plot,description:edition.description,guideUrl:edition.guideUrl,downloads,promptCount:p.prompts.length,regexCount:r.length});
+    editions.push({id:edition.id,plot:edition.plot,ingredients:edition.ingredients,description:edition.description,guideUrl:edition.guideUrl,downloads,promptCount:p.prompts.length,regexCount:r.length});
     sources.push({id:edition.id,preset:buffers[0],regex:buffers[1]});
   }
   entry.editions=editions;

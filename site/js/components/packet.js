@@ -29,14 +29,14 @@ export function downloads(preset, { compact = false, customize = false, onlyEdit
 }
 const ingredientBadges = (ingredient) => (ingredient.badges || [])
   .map(badge => `<span class="ingredient-badge" data-tone="${h(badge.tone)}">${h(badge.label)}</span>`).join("");
-export function ingredientList(preset, active) {
-  return preset.ingredients
+export function ingredientList(ingredients, active) {
+  return ingredients
     .map(
       (i) =>
-        `<button class="ingredient ${active === i.id ? "selected" : ""}" data-ingredient="${h(i.id)}" aria-pressed="${active === i.id}"><img class="ingredient-art" src="${h(i.art)}" width="56" height="56" alt=""><span>${h(i.name)}${ingredientBadges(i)}<small>${h(i.short)}</small></span><span class="ingredient-arrow" aria-hidden="true">›</span></button>`,
+      `<button class="ingredient ${active === i.id ? "selected" : ""}" data-ingredient="${h(i.id)}" aria-pressed="${active === i.id}"><img class="ingredient-art" src="${h(assetUrl(i.art))}" width="56" height="56" alt=""><span>${h(i.name)}${ingredientBadges(i)}<small>${h(i.short)}</small></span><span class="ingredient-arrow" aria-hidden="true">›</span></button>`,
     )
     .join("");
 }
 export function ingredientDetail(ingredient) {
-  return `<div class="detail-art"><img class="ingredient-art" src="${h(ingredient.art)}" width="160" height="160" alt=""></div><p class="eyebrow">INSIDE THE PACKET</p><h3>${h(ingredient.name)}</h3>${ingredientBadges(ingredient)}<p>${h(ingredient.description)}</p><section class="ingredient-origin"><h4>Why I made it</h4><p>${h(ingredient.origin)}</p></section>`;
+  return `<div class="detail-art"><img class="ingredient-art" src="${h(assetUrl(ingredient.art))}" width="160" height="160" alt=""></div><p class="eyebrow">INSIDE THE PACKET</p><h3>${h(ingredient.name)}</h3>${ingredientBadges(ingredient)}<p>${h(ingredient.description)}</p><section class="ingredient-origin"><h4>${ingredient.example?'At the table':'Why I made it'}</h4><p>${h(ingredient.example??ingredient.origin)}</p></section>`;
 }

@@ -1,4 +1,4 @@
-const plot='plot-1-8';
+const plot='plot-2-0';
 const updates={
   mq_readme:'The introductory note now lists selective memory, information spread and consequences. It calls out the retirement of Exquisite Corpse and Semantic Collision and asks readers to import the matching RC regex pack.',
   mq_exquisite_corpse:'Removed Exquisite Corpse Mode. The preset no longer makes a separate pass to infer what the player secretly wants from a contribution. The Board still chooses a creative direction.',

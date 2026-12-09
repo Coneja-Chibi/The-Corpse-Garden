@@ -4,15 +4,28 @@ import { loadCustomization } from "./customization-source.js";
 import { resolvedPreview } from "../components/resolved-preview.js";
 import { escapeHtml as h } from '../domain/html.js';
 import { ingredientList, ingredientDetail } from '../components/packet.js';
+import { frontends } from '../domain/frontends.js';
 
 export function createLibrary(root, preset, { signal, modal, customization }) {
   const panel = root.querySelector('#library-panel');
+  const ingredientEditions = (preset.editions??[])
+    .filter(edition=>edition.id===preset.edition||edition.ingredients?.length);
+  let ingredientEdition=ingredientEditions.at(-1);
+  const ingredients=()=>ingredientEdition?.ingredients??preset.ingredients;
   let selected = 'ingredients',
     prompts = null,
     sourceMode = 'resolved',
     query = '',
     galleryIndex = 0;
   const tabs = [...root.querySelectorAll('[data-library-tab]')];
+  function renderIngredients(){
+    const list=ingredients(), first=list[0];
+    const picker=ingredientEditions.length>1?`<label class="ingredient-edition">Ingredients for <select data-ingredient-edition>${ingredientEditions.map(edition=>{
+      const label=frontends.find(frontend=>frontend.id===edition.id).short;
+      return `<option value="${h(edition.id)}" ${edition===ingredientEdition?'selected':''}>${h(label)} · Plot ${h(edition.plot??preset.plot)}</option>`;
+    }).join('')}</select></label>`:'';
+    panel.innerHTML=`${picker}<div class="plant-ingredient-grid"><div class="panel">${ingredientList(list,first.id)}</div><aside class="panel ingredient-detail" aria-live="polite">${ingredientDetail(first)}</aside></div>`;
+  }
   function gallery() {
     const item = preset.gallery[galleryIndex];
     panel.innerHTML = `<div class="gallery-layout"><aside class="panel"><p class="eyebrow">REAL PRESET SCREENSHOTS</p><h3>In the wild</h3><div class="gallery-choices">${preset.gallery.map((image, i) => `<button data-gallery="${i}" aria-pressed="${i === galleryIndex}">${h(image.title)}</button>`).join('')}</div><p class="fine">From the repository's Egregore gallery. These are output and editor examples, not generated previews.</p></aside><figure class="panel gallery-figure"><figcaption>${h(item.title)}</figcaption><button data-enlarge="${galleryIndex}" aria-label="Enlarge ${h(item.title)}"><img src="${h(item.url)}" alt="${h(item.alt)}" loading="lazy" decoding="async"></button><span class="fine">Select the image to enlarge it.</span></figure></div>`;
@@ -74,8 +87,7 @@ export function createLibrary(root, preset, { signal, modal, customization }) {
       button.tabIndex = active ? 0 : -1;
     }
     panel.setAttribute('aria-labelledby', `tab-${tab}`);
-    if (tab === 'ingredients')
-      panel.innerHTML = `<div class="plant-ingredient-grid"><div class="panel">${ingredientList(preset, preset.ingredients[0].id)}</div><aside class="panel ingredient-detail" aria-live="polite">${ingredientDetail(preset.ingredients[0])}</aside></div>`;
+    if (tab === 'ingredients') renderIngredients();
     else if (tab === 'gallery') gallery();
     else if (tab === 'source') source();
     else {
@@ -104,7 +116,7 @@ export function createLibrary(root, preset, { signal, modal, customization }) {
       }
       const ingredient = event.target.closest('[data-ingredient]');
       if (ingredient) {
-        const item = preset.ingredients.find(
+        const item = ingredients().find(
           (i) => i.id === ingredient.dataset.ingredient,
         );
         if (!item) return;
@@ -132,7 +144,11 @@ export function createLibrary(root, preset, { signal, modal, customization }) {
   root.addEventListener(
     'change',
     (event) => {
-      if (event.target.matches('[data-tokenizer]')) {
+      if (event.target.matches('[data-ingredient-edition]')) {
+        ingredientEdition=ingredientEditions.find(edition=>edition.id===event.target.value);
+        renderIngredients();
+        panel.querySelector('[data-ingredient-edition]')?.focus({preventScroll:true});
+      } else if (event.target.matches('[data-tokenizer]')) {
         customization.tokenizer = event.target.value;
         refreshChoices();
       }

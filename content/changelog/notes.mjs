@@ -1,5 +1,5 @@
 import { cognitionNotes } from './notes-plot-1.7.mjs';
-import { selectiveNotes } from './notes-plot-1.8.mjs';
+import { selectiveNotes } from './notes-plot-2.0.mjs';
 import { persistentVersion, persistentOverrides, persistentNotes } from './notes-rolecall.mjs';
 import { latestVersion, extendNotes } from './notes-plot-1.6.mjs';
 const reviewedVersions=['plot-1','plot-1-1','plot-1-2','plot-1-3','plot-1-4',persistentVersion,'plot-1-6-st',latestVersion];

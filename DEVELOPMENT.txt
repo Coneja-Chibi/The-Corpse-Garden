@@ -132,19 +132,19 @@ submissions. No review button claims a working service before it is connected.
 
 EGREGORE CHANGE JOURNAL AND EDITIONS
 The #/changes/egregore route is a native site view, linked from the greenhouse.
-content/changelog/notes.mjs, notes-rolecall.mjs, notes-plot-1.6.mjs and
-notes-plot-1.7.mjs own 87 handwritten explanations. versions.json owns the public plot labels and ten
-edition snapshots. Public names replace private working titles, including each
+content/changelog/notes.mjs and the release note modules own the handwritten
+explanations. versions.json owns the public plot labels and history. Public
+names replace private working titles, including each
 export's name field; authored instructions and unmapped fields are preserved.
-The current ST and RC editions share Plot 1.7. ST changes only its public name.
-RC has 161 prompt blocks and 244 regex rules, including Pushback, Events & Claims,
-Exquisite Corpse integration, section order, change labels and null-row hiding.
-Both canonical pairs live under editions/{st,rc}/plot-1.7*.json. The supplied
-regex is copied exactly. Exports are never executed during import or comparison.
-content/presets.mjs owns the current shared plot number and source mapping;
-scripts/editions.mjs derives download URLs, byte counts and hashes. Packet cards
-use that shared number for suggested filenames. Historical snapshots preserve
-behavioral source; only their public name field was standardized.
+ST Plot 1.7 and RC Plot 2.0 have independent canonical download pairs under
+editions/. RC has 149 prompt blocks and 493 regex rules. It adds the unified
+Events & Claims ledger and retires Exquisite Corpse, Semantic Collision and
+Creative Contrast. The supplied regex is copied exactly. Exports are never
+executed during import or comparison. content/presets.mjs owns source mappings
+and current plot labels. scripts/editions.mjs derives download URLs, byte counts
+and hashes. Packet cards use the edition's plot for suggested filenames.
+content/ingredients-rc.mjs owns the RC ingredient descriptions and links to its
+new pixel art. The greenhouse opens on RC ingredients and offers an ST selector.
 
 domain/frontends.js owns the RoleCall/RC and SillyTavern/ST names and URLs.
 components/packet.js owns the separate ST and RC download cards. The website
@@ -154,7 +154,7 @@ instructions. The guide explains capture commits, merge and patch, snapshot
 hydration for the original dashboard, saved-state prompt retrieval, Macros pages,
 schemas, editing/review, and selected-swipe/branch checkpoints.
 
-scripts/changelog.mjs derives all 36 comparisons from the archived sources.
+scripts/changelog.mjs derives 121 version comparisons from the sources.
 domain/version-diff.js owns raw comparisons; domain/changelog.js binds those
 changes to handwritten explanations, including prompt-order inclusion changes.
 Reader notes are pinned to reviewed version IDs. Adding another RC or ST release
@@ -171,7 +171,7 @@ the sheets needed by the selected comparison. No generated raster was edited.
 
 The primary view shows readable BEFORE/AFTER notes. Exact source loads only
 when its disclosure is opened; it is rendered as escaped text, never executed.
-domain/changelog-data.js validates the fetched model and source records. The summary fetch is bounded to 4 MiB; technical-source
+domain/changelog-data.js validates the fetched model and source records. The summary fetch is bounded to 6 MiB; technical-source
 fetches are bounded to 2 MiB; routing aborts pending work and removes listeners.
 styles/changelog.css is scoped to the quest-board component and loads on demand.
 
