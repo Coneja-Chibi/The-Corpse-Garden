@@ -25,10 +25,10 @@ test("every actual setup option has an explanation and a resolved preview withou
   const options = model.steps.flatMap((step) =>
     step.groups.flatMap((group) => group.options),
   );
-  assert.equal(options.length, 120);
+  assert.equal(options.length, 92);
   assert.deepEqual(
     new Set(options.map((option) => option.id)),
-    new Set(Object.keys(explanations)),
+    new Set(before.prompts.map(prompt => prompt.identifier).filter(id => Object.hasOwn(explanations,id))),
   );
   for (const option of options) {
     assert.ok(option.explanation.length >= 60, option.id);
@@ -53,19 +53,19 @@ test("switch previews show the source's resulting instructions and follow curren
   assert.match(model.preview("mq_control_user"), /full_control/);
   assert.match(
     model.preview("mq_board_patient"),
-    /The Patient \| The unripe event/,
+    /The Patient .* Allow developments to take their natural time/,
   );
-  assert.doesNotMatch(model.preview("mq_board_patient"), /The Adversary \|/);
+  assert.doesNotMatch(model.preview("mq_board_patient"), /The Adversary/);
   assert.match(model.preview("genre_cozy"), /Cozy \| Small stakes/);
   assert.match(
-    model.preview("mq_sc_dialogue"),
-    /Competing conversational intentions/,
+    model.preview("psd_pushback"),
+    /consequential user-asserted/,
   );
   assert.match(model.preview("mq_board_disp_fond"), /Favors the Examiner/);
-  assert.match(model.preview("psd_handoff"), /End your turn/);
+  assert.match(model.preview("psd_handoff"), /Never author or determine/);
   model.set("mq_control_user", true);
-  assert.match(model.preview("psd_handoff"), /You can direct \[player name\]/);
-  assert.doesNotMatch(model.preview("psd_handoff"), /End your turn/);
+  assert.match(model.preview("psd_handoff"), /Direct \[player name\]/);
+  assert.doesNotMatch(model.preview("psd_handoff"), /Never author or determine/);
   model.set("mq_tense_past", true);
   assert.match(model.preview("mq_pov_1st"), /tense = "past"/);
   assert.match(model.preview("mq_pov_1st"), /narrate as "I\."/);

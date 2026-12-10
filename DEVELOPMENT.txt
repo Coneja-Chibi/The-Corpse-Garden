@@ -6,7 +6,7 @@ npm run check    Run domain/source checks, then build the static site.
 npm run preview  Serve the built dist/ directory at http://127.0.0.1:8770/.
 
 SOURCE OWNERS
-The current edition pairs under editions/ are the download authority.
+The current preset, regex and Quick Reply files under editions/ are the download authority.
 content/presets.mjs owns editorial descriptions and gallery selections.
 scripts/catalogue.mjs derives prompt counts, options, enabled states and hashes.
 scripts/build-site.mjs copies original downloads and generates data into dist/.
@@ -136,8 +136,10 @@ content/changelog/notes.mjs and the release note modules own the handwritten
 explanations. versions.json owns the public plot labels and history. Public
 names replace private working titles, including each
 export's name field; authored instructions and unmapped fields are preserved.
-ST Plot 1.7 and RC Plot 2.0 have independent canonical download pairs under
-editions/. RC has 149 prompt blocks and 493 regex rules. It adds the unified
+ST and RC Plot 2.0 have independent canonical downloads under editions/.
+ST has 149 prompt blocks and 475 regex rules, including its optimized bundled
+display styles. Its Quick Reply set owns memory replay and the dashboard.
+RC has 149 prompt blocks and 493 regex rules. It adds the unified
 Events & Claims ledger and retires Exquisite Corpse, Semantic Collision and
 Creative Contrast. The supplied regex is copied exactly. Exports are never
 executed during import or comparison. content/presets.mjs owns source mappings
@@ -150,18 +152,19 @@ domain/frontends.js owns the RoleCall/RC and SillyTavern/ST names and URLs.
 components/packet.js owns the separate ST and RC download cards. The website
 customizer is explicitly labeled ST. The existing setup screenshots remain ST
 guidance. #/guide/rc is the dedicated saved-state guide; #/guide/st retains ST
-instructions. The guide explains capture commits, merge and patch, snapshot
-hydration for the original dashboard, saved-state prompt retrieval, Macros pages,
-schemas, editing/review, and selected-swipe/branch checkpoints.
+instructions for bundled regex, the Quick Reply set and its memory dashboard.
+The RC guide explains saving notes, reading companion panels and editing in
+Macros, including what happens when a reader selects a different swipe or branch.
 
-scripts/changelog.mjs derives 121 version comparisons from the sources.
+scripts/changelog.mjs derives 144 version comparisons from the sources.
 domain/version-diff.js owns raw comparisons; domain/changelog.js binds those
 changes to handwritten explanations, including prompt-order inclusion changes.
 Reader notes are pinned to reviewed version IDs. Adding another RC or ST release
 requires reviewing the descriptions for that release; a missing explanation or
 unowned source change fails the build. Each edition's latest archive must match
-its canonical source pair. The existing ST download URLs and files are retained;
-RC uses downloads/egregore-rc.json and downloads/egregore-rc-regex.json.
+its canonical preset and regex. The existing ST URLs serve Plot 2.0, and
+downloads/egregore-st-quick-replies.json serves its memory tools. RC uses
+downloads/egregore-rc.json and downloads/egregore-rc-regex.json.
 
 The approved A/D pixel artwork lives in assets/changelog/. artwork.json owns
 its measured frames, aliases and approved PNG hashes; the build rejects stale
@@ -171,7 +174,7 @@ the sheets needed by the selected comparison. No generated raster was edited.
 
 The primary view shows readable BEFORE/AFTER notes. Exact source loads only
 when its disclosure is opened; it is rendered as escaped text, never executed.
-domain/changelog-data.js validates the fetched model and source records. The summary fetch is bounded to 6 MiB; technical-source
+domain/changelog-data.js validates the fetched model and source records. The summary fetch is bounded to 8 MiB; technical-source
 fetches are bounded to 2 MiB; routing aborts pending work and removes listeners.
 styles/changelog.css is scoped to the quest-board component and loads on demand.
 

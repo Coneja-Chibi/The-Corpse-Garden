@@ -79,7 +79,7 @@
     "id": "plot-1-7-st",
     "label": "Plot 1.7",
     "date": "2026-12-07",
-    "status": "Current ST release",
+    "status": "Previous ST release",
     "url": null,
     "file": "plot-1-7-st.json",
     "edition": "st"
@@ -92,6 +92,16 @@
     "url": null,
     "file": "plot-1-7.json",
     "edition": "rc"
+  },
+  {
+    "id": "plot-2-0-st",
+    "label": "Plot 2.0",
+    "date": "2026-12-09",
+    "status": "Current ST release",
+    "url": null,
+    "presetSource": "editions/st/plot-2.0.json",
+    "regexSource": "editions/st/plot-2.0-regex.json",
+    "edition": "st"
   },
   {
     "id": "plot-2-0",

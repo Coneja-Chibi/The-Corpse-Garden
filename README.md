@@ -37,19 +37,22 @@ Some shall will thrive. Some will return to the grave. I just be tryin stuff. (T
 
 ## Downloads
 
-The current RoleCall release is **Plot 2.0**. The SillyTavern download remains **Plot 1.7**.
+Both editions are on **Plot 2.0**. Each uses its frontend's own memory tools.
 
-**SillyTavern (ST), also usable in RoleCall:**
+**SillyTavern (ST)**
 
-- [Plot 1.7 ST preset](editions/st/plot-1.7.json)
-- [Plot 1.7 ST companion display](editions/st/plot-1.7-regex.json)
+- [Plot 2.0 ST preset with bundled display regex](editions/st/plot-2.0.json)
+- [Plot 2.0 ST Quick Replies for memory and the dashboard](editions/st/plot-2.0-quick-replies.json)
+- [Plot 2.0 ST standalone regex for manual installs](editions/st/plot-2.0-regex.json)
+- [SillyTavern setup guide](https://coneja-chibi.github.io/The-Corpse-Garden/#/guide/st)
 
-**RoleCall (RC):**
+**RoleCall (RC)**
 
 - [Plot 2.0 RC preset](editions/rc/plot-2.0.json)
 - [Plot 2.0 RC companion display](editions/rc/plot-2.0-regex.json)
+- [RoleCall setup guide](https://coneja-chibi.github.io/The-Corpse-Garden/#/guide/rc)
 
-Keep each preset with its matching display file. Plot 2.0 adds a shared Events & Claims ledger, saved evidence references, and Consequence Integrity. It retires Exquisite Corpse, Semantic Collision, and Creative Contrast in RC. See the [change journal](https://coneja-chibi.github.io/The-Corpse-Garden/#/changes/egregore) for prompt-by-prompt changes and upgrade notes.
+Both editions include Events & Claims and Consequence Integrity. RC resolves saved evidence references through its own memory tools. Plot 2.0 retires Exquisite Corpse, Semantic Collision, and Creative Contrast. See the [change journal](https://coneja-chibi.github.io/The-Corpse-Garden/#/changes/egregore) for prompt-by-prompt changes and upgrade notes.
 
 The RC edition keeps story notes between replies. Events & Claims separates what
 happened from what someone alleges, with time, causes and available evidence.

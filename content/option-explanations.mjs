@@ -1,5 +1,7 @@
 // Editorial summaries; prompt text remains owned by the source preset.
 export default {
+  psd_pushback:
+    "Lets the narrator resolve consequential attempts using what the character can do, what stands in their way, and what the story has already established.",
   mq_control_user:
     "Lets the AI write your character's actions, dialogue and thoughts as well as the other characters. Leave this off if you want to control your own character and decide what they do next.",
   mq_ooc_scoring:

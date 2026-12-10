@@ -52,7 +52,12 @@ test('all version pairs have human notes for every changed source, including rev
   assert.match(cognition.entries.find(x=>x.id==='rc-current-cognition').after,/Older replies/);
   assert.deepEqual(compare(6,8).summary.entries,[]);
   assert.equal(source.versions[8].label,source.versions[9].label);
-  const selective=compare(9,10).summary;
+  const index=id=>source.versions.findIndex(version=>version.id===id);
+  const selective=compare(9,index('plot-2-0')).summary;
+  const deltas=compare(index('plot-1-7-st'),index('plot-2-0-st')).summary;
+  assert.deepEqual(deltas.after,{prompts:149,regex:475});
+  assert.match(deltas.entries.find(x=>x.id==='st-memory-notices').after,/Edit notices/);
+  assert.match(deltas.entries.find(x=>x.id==='egregore_rc_memory').after,/Quick Replies/);
   assert.deepEqual(selective.after,{prompts:149,regex:493});
   for(const id of ['mq_exquisite_corpse','psd_adaptive_direction','rc-collision-controls','psd_anticliche','psd_bonus','psd_meta_inverse_scaling']){
     assert.equal(selective.entries.find(entry=>entry.id===id)?.type,'removed');
@@ -114,6 +119,6 @@ test('frontend labels do not silently offer the ST files as an RC download',()=>
   const pending=html.slice(html.indexOf('edition-download pending'));
   assert.doesNotMatch(pending,/href=|download>/);
   assert.throws(()=>downloads({...preset,edition:'unknown'}),/not configured/);
-  assert.equal(source.versions.filter(x=>x.edition==='st').length,6);
+  assert.equal(source.versions.filter(x=>x.edition==='st').length,7);
   assert.equal(source.versions.at(-1).edition,'rc');
 });

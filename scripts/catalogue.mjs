@@ -91,14 +91,14 @@ export function derivePreset(meta, presetBytes, regexBytes) {
     .map((p) => ({ id: p.id, name: p.name, enabled: p.enabled }));
   addTokenCounts(preset, prompts);
   const slug = meta.id;
-  const { source, regexSource, gallery, ingredients, additionalEditions, ...editorial } = meta;
+  const { source, regexSource, quickRepliesSource, gallery, ingredients, additionalEditions, ...editorial } = meta;
   const entry = {
     ...editorial,
     ingredients: ingredients.map(({ match, ...i }) => ({
       ...i,
       sourceIds: prompts
         .filter((p) =>
-          `${p.name} ${p.content}`.toLowerCase().includes(match.toLowerCase()),
+          match && `${p.name} ${p.content}`.toLowerCase().includes(match.toLowerCase()),
         )
         .map((p) => p.id),
     })),

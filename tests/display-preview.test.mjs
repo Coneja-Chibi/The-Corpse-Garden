@@ -12,6 +12,7 @@ const presetBytes = await readFile(new URL("../" + definitions[0].source, import
 const regexBytes = await readFile(new URL("../" + definitions[0].regexSource, import.meta.url));
 const scripts = JSON.parse(regexBytes);
 const source = JSON.parse(presetBytes);
+const legacyScripts = JSON.parse(await readFile(new URL("../editions/st/plot-1.7-regex.json", import.meta.url)));
 
 test("reply documents start with every example disclosure expanded", () => {
   const document = displayDocument('<details class="outer"><summary>Assessment</summary><details class="inner"><summary>Objectives</summary>Example</details></details>');
@@ -29,31 +30,33 @@ test("replacement semantics preserve full matches, captures and literal dollars 
   assert.throws(() => applyDisplayRegex("a".repeat(10001), scripts), /too large/);
 });
 
-test("actual Greek Chorus fixtures produce the original dashboard, labels and meters", () => {
+test("actual Greek Chorus fixtures produce the current dashboard, labels and meters", () => {
   const option = source.prompts.find(p => p.identifier === "psd_ensemble_chorus");
   const example = optionDisplayExample(option, scripts);
   assert.match(example.raw, /"occ":\["Sorting seed packets",7\]/);
   assert.ok(!example.raw.includes('"NPCs"'));
   assert.match(example.html, /mq-board-assessment/);
   assert.match(example.html, /Greek Chorus/);
-  assert.match(example.html, /class="mq-weight"/);
+  assert.match(example.html, /class="mq-v8-meter"/);
   assert.match(example.html, /width:calc\(7 \* 10%\)/);
   assert.match(example.html, /width:calc\(3 \* 10%\)/);
   assert.ok(!example.html.includes("MQ_EC_JSON_BEGIN"));
   assert.ok(!example.html.includes("<think>"));
-  assert.equal(optionDisplayExample(source.prompts.find(p => p.identifier === "psd_craft"), scripts), null);
+  assert.equal(optionDisplayExample(source.prompts.find(p => p.identifier === "psd_subtlety"), scripts), null);
   const world = source.prompts.find(p => p.identifier === "psd_world_consistency");
-  assert.equal(optionDisplayExample(world, scripts), null);
-  assert.doesNotMatch(world.content, /mq_eval_outcome|continuity.*ledger/i);
-  assert.match(world.content, /Movement and obstacles matter/);
+  const outcome = optionDisplayExample(world, scripts);
+  assert.match(outcome.raw, /"attempt_outcome":"partial"/);
+  assert.match(outcome.html, /ATTEMPT OUTCOME/);
+  assert.match(outcome.html, /Partial success/);
 });
 
-test("NPC goals have their own cards and scalar attention is labeled Focus", () => {
+test("NPC goals and attention both have a visible readout", () => {
   const raw = '<think>{"NPCs":{"Ivo":{"want":"Find the missing seed","attention":"The empty packet"}},"attention":{"Mara":{"occ":["Sorting seeds",7],"rsp":"rtn"}}}</think>';
   const html = applyDisplayRegex(raw, scripts);
-  assert.match(html, /class="mq-section mq-npc-objectives"/);
-  assert.match(html, /<strong>Focus:<\/strong> The empty packet/);
-  assert.equal((html.match(/Greek Chorus · Attention Ledger/g) || []).length, 1);
+  assert.match(html, /<summary>[^<]*NPC Objectives<\/summary>/);
+  assert.match(html, /Find the missing seed/);
+  assert.match(html, /The empty packet/);
+  assert.equal((html.match(/<summary>[^<]*Greek Chorus · Attention Ledger<\/summary>/g) || []).length, 1);
 });
 
 test("cognition marks the chosen hypothesis and preserves both score scales", () => {
@@ -64,7 +67,7 @@ test("cognition marks the chosen hypothesis and preserves both score scales", ()
       { select, hypotheses },
       { hypotheses, bias: "Prior experience", select },
     ]) {
-      const html = applyDisplayRegex(`<think>${JSON.stringify({ cognition: { Ivo: fields } })}</think>`, scripts);
+      const html = applyDisplayRegex(`<think>${JSON.stringify({ cognition: { Ivo: fields } })}</think>`, legacyScripts);
       const chosen = /class="mq-hypothesis-selected"><span class="mq-current-belief">Current belief<\/span><div class="mq-hypothesis"><strong class="mq-hypothesis-title">([^<]+)</.exec(html)?.[1];
       assert.equal(chosen, `Hypothesis ${select}`);
       assert.equal((html.match(/class="mq-hypothesis-selected"/g) || []).length, 1);
@@ -73,11 +76,21 @@ test("cognition marks the chosen hypothesis and preserves both score scales", ()
       assert.match(html, /width:calc\(\(-1 \+ 10\) \* 5%\)/);
     }
   }
-  const unresolved = applyDisplayRegex('<think>{"cognition":{"Ivo":{"hypotheses":[["First",2,-10],["Second",4,10]]}}}</think>', scripts);
+  const unresolved = applyDisplayRegex('<think>{"cognition":{"Ivo":{"hypotheses":[["First",2,-10],["Second",4,10]]}}}</think>', legacyScripts);
   assert.ok(!unresolved.includes('class="mq-hypothesis-selected"'));
   assert.match(unresolved, /width:calc\(\(-10 \+ 10\) \* 5%\)/);
-  const invalid = applyDisplayRegex('<think>{"cognition":{"Ivo":{"hypotheses":[["First",2,-10],["Second",4,10]],"select":7}}}</think>', scripts);
+  const invalid = applyDisplayRegex('<think>{"cognition":{"Ivo":{"hypotheses":[["First",2,-10],["Second",4,10]],"select":7}}}</think>', legacyScripts);
   assert.ok(!invalid.includes('class="mq-hypothesis-selected"'));
+});
+
+test("Plot 2.0 shows current cognition with its selected belief and both score scales", () => {
+  const option = source.prompts.find(p => p.identifier === "psd_cognitive_limits");
+  const example = optionDisplayExample(option, scripts);
+  assert.match(example.raw, /"_current"/);
+  assert.match(example.html, /ADOPTED BELIEF<\/div><div class="mq-v8-hyp-title">Someone moved it/);
+  assert.match(example.html, /Evidence · 7\/10/);
+  assert.match(example.html, /Personal plausibility/);
+  assert.match(displayDocument(example.html), /<style>\.mq-board-assessment/);
 });
 
 test("every published example is the same raw fixture transformed by the original rules", () => {

@@ -5,7 +5,7 @@ const shots = {
   preset: ["st-preset-import.png", "Chat Completion Presets with egregore selected and import controls visible", "Open AI Response Configuration. Use Import preset beside Chat Completion Presets, then select egregore from the list."],
   board: ["st-board-choices.png", "The Board prompt list showing three enabled personalities", "The Patient, The Adversary and The Absurdist are enabled in this example. Use the toggles to keep exactly three Board personalities enabled, then choose one disposition further down."],
   regex: ["st-regex-import.png", "Regex import dialog with Preset Scripts selected", "Under Extensions, open Regex and choose Import. Select the display file, choose Preset Scripts, and confirm with OK to attach it to the current preset."],
-  enabled: ["st-regex-enabled.png", "Preset Scripts enabled with imported Egregore display rules", "Make sure the switch beside Preset Scripts is on. This allows the current preset's display rules to run; the individual enabled rules should also remain on."],
+  enabled: ["st-regex-enabled.png", "Preset Scripts switch enabled in the Regex extension", "Make sure the switch beside Preset Scripts is on so the selected preset’s display rules can run."],
 };
 
 export function guideScreenshot(id) {

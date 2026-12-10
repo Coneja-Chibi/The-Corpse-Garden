@@ -24,20 +24,21 @@ test("actual source categories drive setup and unchanged defaults round-trip sem
     [...new Set(model.steps.map((step) => step.section))],
     [
       "Core Controls",
+      "PSD+ · Writing Competencies",
+      "PSD- · Writing Defects",
+      "Specialty Systems",
       "The Board",
-      "PSD Writing Competencies",
       "Stackable Genres",
       "Narrative Modifiers",
       "Writing Parameters",
       "Content Settings",
     ],
   );
-  assert.equal(model.steps.length, 19);
+  assert.equal(model.steps.length, 18);
   assert.ok(model.steps.every((step) => step.groups.length === 1));
   assert.ok(model.steps.every((step) => step.introduction.length >= 60));
-  assert.deepEqual(model.steps.filter((step) => step.section === "PSD Writing Competencies").map((step) => step.title), [
-    "Continuity & Outcomes", "World & Character", "Ensemble & Creative Direction", "Semantic Collision",
-    "Turn & Agency", "Prose & Craft", "Dialogue & Voice", "Evaluation & Meta",
+  assert.deepEqual(model.steps.filter((step) => step.section === "Specialty Systems").map((step) => step.title), [
+    "Specialty Systems", "World & Character", "Attention & Chronology", "Outcomes & Pacing",
   ]);
   assert.deepEqual(model.export(), source);
 });

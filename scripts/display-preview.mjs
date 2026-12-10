@@ -7,17 +7,22 @@ export function applyDisplayRegex(raw, scripts) {
   let result = raw;
   for (const script of scripts) {
     if (script.disabled || !script.placement.includes(2) || !script.markdownOnly) continue;
-    if (script.substituteRegex !== 0 || script.trimStrings.length ||
-        script.minDepth !== null || script.maxDepth !== null ||
-        script.replaceString.includes("{{"))
+    const pattern = script.substituteRegex === 2
+      ? script.findRegex.replaceAll("{{user}}", "Fixture Player")
+      : script.findRegex;
+    if (![0, 2].includes(script.substituteRegex) || pattern.includes("{{") || script.trimStrings.length ||
+        script.minDepth !== null || script.maxDepth !== null)
       throw Error(`Unsupported display fixture rule: ${script.scriptName}`);
-    const end = script.findRegex.lastIndexOf("/");
-    if (!script.findRegex.startsWith("/") || end < 1) throw Error("Invalid display regex.");
-    const regex = new RegExp(script.findRegex.slice(1, end), script.findRegex.slice(end + 1));
-    result = result.replace(regex, (...captures) => script.replaceString.replace(
-      /\$(\d+)|\$<([^>]+)>/g,
-      (_, index, name) => (index ? captures[Number(index)] : captures.at(-1)?.[name]) || "",
-    ));
+    const end = pattern.lastIndexOf("/");
+    if (!pattern.startsWith("/") || end < 1) throw Error("Invalid display regex.");
+    const regex = new RegExp(pattern.slice(1, end), pattern.slice(end + 1));
+    result = result.replace(regex, (...captures) => {
+      if (script.replaceString.includes("{{")) throw Error(`Unsupported display fixture rule: ${script.scriptName}`);
+      return script.replaceString.replace(
+        /\$(\d+)|\$<([^>]+)>/g,
+        (_, index, name) => (index ? captures[Number(index)] : captures.at(-1)?.[name]) || "",
+      );
+    });
     if (result.length > 200000) throw Error("Display fixture output is too large.");
   }
   return result;
@@ -39,5 +44,7 @@ export function optionDisplayExample(option, scripts) {
 
 export function displayDocument(html) {
   html = html.replace(/<details(?=[\s>])/g, "<details open");
+  html = html.replace(/<custom-style>([^<]+)<\/custom-style>/g,
+    (_, css) => `<style>${decodeURIComponent(css).replaceAll('</', '<\\/')}</style>`);
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Egregore display example</title><style>body{margin:0;padding:12px;background:#24212b;color:#e9e4ed;font:15px/1.6 Arial,sans-serif;overflow-wrap:anywhere}summary{min-height:24px}:focus-visible{outline:2px solid #dcc7f3;outline-offset:2px}</style></head><body>${html}</body></html>`;
 }

@@ -36,7 +36,7 @@ test("source markers become headings with README guides while instructions stay 
   assert.equal(filtered.count, 0);
   const search = originalBlocks(prompts, "Repetition");
   assert.match(search.html, /class="source-section" open/);
-  assert.match(search.html, /<h4>PSD Writing Competencies<\/h4>/);
-  assert.match(search.html, /<h5>Continuity &amp; Outcomes<\/h5>/);
+  assert.match(search.html, /<h4>PSD- · Writing Defects<\/h4>/);
+  assert.match(search.html, /<h5>Attention &amp; Chronology<\/h5>/);
   assert.match(search.html, /<summary>Repetition/);
 });

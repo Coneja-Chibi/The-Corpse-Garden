@@ -4,7 +4,7 @@ export default {
   mq_eval_echo: { reaction_cue: { rule: "No incredulous questions or repetition", Mara: "Closes the seed ledger and points to the open door.", end: "No incredulous questions or repetition" } },
   mq_eval_knowledge: { knowledge: { secrets_held: [{ secret: "The missing seed is in the blue drawer", holders: ["Mara"] }], misbeliefs: ["Ivo: the seed has already been planted"] } },
   mq_eval_disclosure_weight: { disclosure_weights: [["Mara", "missing seed", 4, 8, "Protect a promise to its owner"]] },
-  mq_eval_cognition: { cognition: { Ivo: { hypotheses: [["Someone moved it", 7, 6, "empty packet", "shared workbench"], ["It was planted", 2, 4, "fresh soil", "usual routine"]], select: 0 } } },
+  mq_eval_cognition: { cognition: { _current: { Ivo: { hypotheses: [["Someone moved it", 7, 6, "empty packet", "shared workbench"], ["It was planted", 2, 4, "fresh soil", "usual routine"]], select: 0 } } } },
   mq_eval_pacing: { pacing: { "Find the missing seed": "2/8", "Closing time": ["deadline", "ten minutes", "An unfinished inventory"] } },
   mq_eval_outcome: { attempt_outcome: "partial" },
   mq_eval_ensemble: { NPCs: { Mara: { want: "Finish the inventory before closing", initiative: "Moves the ledger away from the damp window" }, Ivo: { want: "Find the missing seed", attention: "The empty packet" } } },

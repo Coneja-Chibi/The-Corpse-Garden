@@ -13,8 +13,8 @@ import { canonical } from '../site/js/domain/version-diff.js';
 test('ST and enhanced RC keep independent byte-identical downloads and metadata',async()=>{
   const root=fileURLToPath(new URL('../',import.meta.url)),meta=definitions[0];
   const output=await mkdtemp(path.join(tmpdir(),'egregore-editions-'));
-  const [preset,regex,rcPreset,rcRegex]=await Promise.all([meta.source,meta.regexSource,meta.additionalEditions[0].source,meta.additionalEditions[0].regexSource].map(file=>readFile(path.join(root,file))));
-  const entry={name:meta.name,plot:meta.plot,edition:'st',promptCount:178,regexCount:206,downloads:{preset:{url:'downloads/egregore.json',bytes:preset.length},regex:{url:'downloads/egregore-regex.json',bytes:regex.length}}};
+  const [preset,regex,quickReplies,rcPreset,rcRegex]=await Promise.all([meta.source,meta.regexSource,meta.quickRepliesSource,meta.additionalEditions[0].source,meta.additionalEditions[0].regexSource].map(file=>readFile(path.join(root,file))));
+  const entry={name:meta.name,plot:meta.plot,edition:'st',promptCount:149,regexCount:475,downloads:{preset:{url:'downloads/egregore.json',bytes:preset.length},regex:{url:'downloads/egregore-regex.json',bytes:regex.length}}};
   try{
     await mkdir(path.join(output,'downloads'));
     const sources=await buildEditions(root,output,meta,entry,preset,regex);
@@ -26,6 +26,13 @@ test('ST and enhanced RC keep independent byte-identical downloads and metadata'
       assert.deepEqual(await readFile(path.join(output,rc.downloads[kind].url)),bytes);
       assert.equal(rc.downloads[kind].sha256,createHash('sha256').update(bytes).digest('hex'));
     }
+    assert.equal(rc.plot,meta.plot);
+    const qr=entry.downloads.quickReplies;
+    assert.deepEqual(await readFile(path.join(output,qr.url)),quickReplies);
+    assert.equal(qr.sha256,createHash('sha256').update(quickReplies).digest('hex'));
+    assert.equal(rc.downloads.quickReplies,undefined);
+    assert.deepEqual(JSON.parse(preset).extensions.regex_scripts,JSON.parse(regex));
+    assert.equal(JSON.parse(quickReplies).name,'Egregore Plot 2 ST Deltas');
     assert.notDeepEqual(rcPreset,preset);assert.notDeepEqual(rcRegex,regex);
     const html=downloads(entry,{customize:true});
     const publicName=`${meta.name} - Plot ${meta.plot}`;
@@ -33,6 +40,7 @@ test('ST and enhanced RC keep independent byte-identical downloads and metadata'
     assert.equal(JSON.parse(rcPreset).name,`${meta.name} - Plot ${rc.plot}`);
     assert.ok(html.includes(`download="${meta.name} - Plot ${rc.plot} - RC.json"`));
     assert.ok(html.includes(`download="${publicName} - ST.json"`));
+    assert.match(html,/ST Quick Replies/);
     assert.match(html,/Customize ST packet/);assert.match(html,/Download RC preset/);assert.match(html,/RC display regex/);
     assert.doesNotMatch(html,/edition-download pending/);
     assert.notEqual(rc.downloads.preset.url,entry.downloads.preset.url);
